@@ -494,94 +494,352 @@
     }
 
     /* ----------------------------------------------------
-       SECTION 2: 4-CORE CPAAS PRODUCT SUITE (White Background)
+       SECTION 2: ZIGZAG SLOPED PRODUCT SHOWCASE & SIDE BRANDING
        ---------------------------------------------------- */
     .products-section {
-      padding: clamp(80px, 9vw, 120px) clamp(20px, 4.5vw, 60px);
+      padding: clamp(86px, 9.5vw, 130px) clamp(20px, 5vw, 72px);
       background: #ffffff;
-      text-align: center;
+      position: relative;
+      overflow: hidden;
     }
 
+    /* Subtle Vertical Edge Side Branding */
+    .side-brand-rail {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      writing-mode: vertical-rl;
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: rgba(2, 27, 68, 0.14);
+      pointer-events: none;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      z-index: 1;
+    }
+
+    .side-brand-rail::before,
+    .side-brand-rail::after {
+      content: "";
+      width: 1px;
+      height: 70px;
+      background: rgba(2, 27, 68, 0.14);
+    }
+
+    .side-brand-rail.left  { left: 20px; transform: translateY(-50%) rotate(180deg); }
+    .side-brand-rail.right { right: 20px; }
+
     .section-title-wrap {
-      max-width: 800px;
-      margin: 0 auto clamp(40px, 5vw, 60px);
+      max-width: 780px;
+      margin: 0 auto clamp(54px, 6.5vw, 84px);
+      text-align: center;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #021b44;
+      background: rgba(2, 27, 68, 0.06);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
     }
 
     .section-title {
       font-family: 'Archivo', sans-serif;
       font-weight: 900;
-      font-size: clamp(2.2rem, 3.8vw, 3.4rem);
+      font-size: clamp(2.1rem, 3.6vw, 3.2rem);
       letter-spacing: -0.03em;
       color: #021b44;
       line-height: 1.1;
     }
 
     .section-subtitle {
-      font-size: clamp(1rem, 1.4vw, 1.2rem);
+      font-size: clamp(0.98rem, 1.3vw, 1.14rem);
       font-weight: 600;
-      color: rgba(2, 27, 68, 0.7);
-      margin-top: 14px;
+      color: rgba(2, 27, 68, 0.65);
+      margin-top: 12px;
       line-height: 1.6;
     }
 
-    .product-grid {
-      max-width: 1200px;
+    /* Zigzag Stack Container */
+    .zigzag-stack {
+      max-width: 1140px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 24px;
-    }
-
-    .product-card {
-      background: #ffffff;
-      border: 1.5px solid rgba(2, 27, 68, 0.08);
-      border-radius: 24px;
-      padding: 36px 28px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 8px 30px rgba(2, 27, 68, 0.04);
+      gap: clamp(56px, 7vw, 92px);
       position: relative;
+      z-index: 2;
     }
 
-    .product-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 20px 48px rgba(2, 27, 68, 0.12);
-      border-color: #021b44;
-    }
-
-    .prod-icon-box {
-      width: 76px;
-      height: 76px;
-      border-radius: 20px;
-      display: flex;
+    .zigzag-row {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: clamp(32px, 5vw, 76px);
       align-items: center;
-      justify-content: center;
-      margin-bottom: 22px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
     }
 
-    .prod-icon-box.sms { background: linear-gradient(135deg, #e0f2fe, #bae6fd); }
-    .prod-icon-box.rcs { background: linear-gradient(135deg, #fef08a, #fee2e2); }
-    .prod-icon-box.wa  { background: linear-gradient(135deg, #dcfce7, #bbf7d0); }
-    .prod-icon-box.obd { background: linear-gradient(135deg, #ffedd5, #fed7aa); }
+    .zigzag-row.reverse {
+      grid-template-columns: 0.92fr 1.08fr;
+    }
 
-    .product-card h3 {
+    /* Sloped Weather-Style Product Card */
+    .slope-card {
+      position: relative;
+      width: 100%;
+      max-width: 540px;
+      aspect-ratio: 540 / 248;
+      margin-top: 26px;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: default;
+    }
+
+    .zigzag-row.reverse .slope-card {
+      margin-left: auto;
+    }
+
+    .slope-card:hover {
+      transform: translateY(-7px);
+    }
+
+    .slope-card-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 24px 36px rgba(2, 27, 68, 0.24));
+      transition: filter 0.35s ease;
+    }
+
+    .slope-card:hover .slope-card-bg {
+      filter: drop-shadow(0 30px 46px rgba(2, 27, 68, 0.34));
+    }
+
+    /* Pop-Out Floating 3D Emblem */
+    .slope-pop-icon {
+      position: absolute;
+      top: -36px;
+      right: 26px;
+      width: clamp(112px, 12.5vw, 152px);
+      height: clamp(112px, 12.5vw, 152px);
+      z-index: 4;
+      filter: drop-shadow(0 16px 24px rgba(2, 27, 68, 0.32));
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .slope-card.mirror .slope-pop-icon {
+      right: auto;
+      left: 26px;
+    }
+
+    .slope-card:hover .slope-pop-icon {
+      transform: translateY(-10px) scale(1.06);
+    }
+
+    /* Card Inner Typography (Matching Clean Weather-Widget Hierarchy) */
+    .slope-card-content {
+      position: relative;
+      z-index: 3;
+      height: 100%;
+      padding: 30px 34px 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      color: #ffffff;
+    }
+
+    .slope-card.mirror .slope-card-content {
+      text-align: right;
+    }
+
+    .slope-metric {
       font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.6rem, 4.3vw, 3.7rem);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      margin-top: 6px;
+    }
+
+    .slope-metric span {
+      font-size: 0.45em;
       font-weight: 800;
-      font-size: 1.25rem;
-      color: #021b44;
-      margin-bottom: 8px;
+      color: #38bdf8;
+      margin-left: 4px;
+      vertical-align: middle;
+      letter-spacing: 0.02em;
+    }
+
+    .slope-meta-line {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: clamp(0.76rem, 0.95vw, 0.86rem);
+      font-weight: 600;
+      color: rgba(224, 242, 254, 0.72);
+      letter-spacing: 0.02em;
+      margin-top: auto;
+      margin-bottom: 10px;
+    }
+
+    .slope-footer {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .slope-card.mirror .slope-footer {
+      flex-direction: row-reverse;
+    }
+
+    .slope-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.02rem, 1.35vw, 1.2rem);
+      color: #ffffff;
       letter-spacing: -0.01em;
     }
 
-    .product-card p {
-      font-size: 0.92rem;
-      color: rgba(2, 27, 68, 0.65);
-      line-height: 1.5;
+    .slope-status {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: clamp(0.84rem, 1.05vw, 0.95rem);
+      color: #38bdf8;
+      white-space: nowrap;
+    }
+
+    /* Editorial Side Branding Block */
+    .side-brand-info {
+      position: relative;
+      text-align: left;
+      padding: 8px 6px;
+    }
+
+    .zigzag-row.reverse .side-brand-info {
+      text-align: right;
+    }
+
+    .brand-ghost-num {
+      position: absolute;
+      top: -34px;
+      left: -6px;
+      font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-size: 5.5rem;
+      line-height: 1;
+      color: rgba(2, 27, 68, 0.045);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .zigzag-row.reverse .brand-ghost-num {
+      left: auto;
+      right: -6px;
+    }
+
+    .brand-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #0284c7;
+      margin-bottom: 10px;
+    }
+
+    .brand-eyebrow-bar {
+      width: 24px;
+      height: 2px;
+      background: #021b44;
+      border-radius: 2px;
+    }
+
+    .side-brand-info h3 {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-size: clamp(1.55rem, 2.3vw, 2.1rem);
+      color: #021b44;
+      letter-spacing: -0.025em;
+      line-height: 1.18;
+      margin-bottom: 12px;
+    }
+
+    .side-brand-info p {
+      font-size: 0.98rem;
+      color: rgba(2, 27, 68, 0.68);
+      line-height: 1.65;
       font-weight: 500;
+      max-width: 440px;
+      margin-bottom: 18px;
+    }
+
+    .zigzag-row.reverse .side-brand-info p {
+      margin-left: auto;
+    }
+
+    .brand-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .zigzag-row.reverse .brand-chips {
+      justify-content: flex-end;
+    }
+
+    .brand-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #021b44;
+      background: #f1f5f9;
+      border: 1px solid rgba(2, 27, 68, 0.1);
+      padding: 6px 13px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+    }
+
+    .brand-chip:hover {
+      background: #021b44;
+      color: #ffffff;
+    }
+
+    .brand-stamp {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(2, 27, 68, 0.42);
+    }
+
+    .brand-stamp-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #021b44;
     }
 
     /* ----------------------------------------------------
@@ -1195,6 +1453,12 @@
     }
 
     /* Responsive adjustments */
+    @media (max-width: 1180px) {
+      .side-brand-rail {
+        display: none;
+      }
+    }
+
     @media (max-width: 1080px) {
       .kpi-bar {
         grid-template-columns: repeat(3, 1fr);
@@ -1202,7 +1466,7 @@
       .kpi-item:not(:last-child)::after {
         display: none;
       }
-      .product-grid, .industries-grid {
+      .industries-grid {
         grid-template-columns: repeat(2, 1fr);
       }
       .benefits-grid {
@@ -1216,12 +1480,41 @@
       }
     }
 
+    @media (max-width: 860px) {
+      .zigzag-row,
+      .zigzag-row.reverse {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .zigzag-row.reverse .slope-card {
+        order: -1;
+        margin-left: 0;
+      }
+      .slope-card {
+        margin: 26px auto 0;
+      }
+      .side-brand-info,
+      .zigzag-row.reverse .side-brand-info {
+        text-align: left;
+      }
+      .zigzag-row.reverse .side-brand-info p {
+        margin-left: 0;
+      }
+      .zigzag-row.reverse .brand-chips {
+        justify-content: flex-start;
+      }
+      .zigzag-row.reverse .brand-ghost-num {
+        right: auto;
+        left: -6px;
+      }
+    }
+
     @media (max-width: 768px) {
       .kpi-bar {
         grid-template-columns: repeat(2, 1fr);
         padding: 20px 16px 12px;
       }
-      .product-grid, .industries-grid, .benefits-grid {
+      .industries-grid, .benefits-grid {
         grid-template-columns: 1fr;
       }
       .footer-container {
@@ -1229,6 +1522,18 @@
       }
       .center-nav {
         display: none;
+      }
+      .slope-card-content {
+        padding: 22px 24px 18px;
+      }
+      .slope-pop-icon {
+        width: 96px;
+        height: 96px;
+        top: -26px;
+        right: 18px;
+      }
+      .slope-card.mirror .slope-pop-icon {
+        left: 18px;
       }
     }
   </style>
@@ -1353,65 +1658,341 @@
 
 
   <!-- ==========================================
-       SECTION 2: 4-CORE CPAAS PRODUCT SUITE
+       SECTION 2: ZIGZAG SLOPED PRODUCT SHOWCASE & SIDE BRANDING
        ========================================== -->
   <section class="products-section" id="services">
+    <!-- Vertical Edge Branding Rails -->
+    <div class="side-brand-rail left" aria-hidden="true">IMMENSE SMART SOLUTIONS</div>
+    <div class="side-brand-rail right" aria-hidden="true">ENTERPRISE CPAAS SUITE</div>
+
     <div class="section-title-wrap">
-      <h2 class="section-title">4-Core CPaaS Product Suite</h2>
+      <div class="section-kicker">● 4-CORE DIRECT INFRASTRUCTURE</div>
+      <h2 class="section-title">Built for Mission-Critical Delivery</h2>
       <p class="section-subtitle">
-        Enterprise communication infrastructure built for scale, 100% TRAI DLT compliance, and sub-second deliverability across India & globally.
+        Carrier-grade SMS, Google RCS, WhatsApp Cloud API, and OBD &amp; SMPP engineered for zero-lag Indian &amp; global enterprise scale.
       </p>
     </div>
 
-    <div class="product-grid">
-      <!-- Card 1: Bulk SMS -->
-      <div class="product-card">
-        <div class="prod-icon-box sms">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    <div class="zigzag-stack">
+
+      <!-- ROW 1: LEFT -> BULK SMS & DLT | RIGHT -> SIDE BRANDING -->
+      <div class="zigzag-row">
+        <div class="slope-card">
+          <svg class="slope-card-bg" viewBox="0 0 540 248" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="navyCardGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0d357a"/>
+                <stop offset="55%" stop-color="#021b44"/>
+                <stop offset="100%" stop-color="#01122e"/>
+              </linearGradient>
+              <linearGradient id="navyRim1" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="rgba(56,189,248,0.55)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0.12)"/>
+              </linearGradient>
+            </defs>
+            <path d="M 8,54 Q 8,8 56,17 L 494,92 Q 532,99 532,138 L 532,204 Q 532,240 496,240 L 44,240 Q 8,240 8,204 Z"
+                  fill="url(#navyCardGrad1)" stroke="url(#navyRim1)" stroke-width="1.5"/>
           </svg>
+
+          <!-- Floating 3D SMS + Lightning Icon -->
+          <div class="slope-pop-icon">
+            <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="smsBubble" x1="20" y1="16" x2="132" y2="112" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="100%" stop-color="#cfe8ff"/>
+                </linearGradient>
+                <linearGradient id="smsBolt" x1="65" y1="54" x2="104" y2="148" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#fde047"/>
+                  <stop offset="100%" stop-color="#f59e0b"/>
+                </linearGradient>
+              </defs>
+              <!-- Back soft bubble -->
+              <rect x="24" y="22" width="112" height="78" rx="32" fill="url(#smsBubble)" stroke="#93c5fd" stroke-width="3"/>
+              <path d="M46 96 L32 114 L64 98 Z" fill="#dbeafe"/>
+              <!-- Message text lines -->
+              <rect x="46" y="46" width="54" height="8" rx="4" fill="#021b44" opacity="0.85"/>
+              <rect x="46" y="64" width="34" height="8" rx="4" fill="#0284c7" opacity="0.7"/>
+              <!-- Glossy Lightning Bolt popping down -->
+              <path d="M98 54 L66 102 H88 L76 146 L122 90 H98 L110 54 Z" fill="url(#smsBolt)" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+              <!-- Speed Sparks -->
+              <circle cx="38" cy="126" r="5" fill="#38bdf8"/>
+              <circle cx="52" cy="138" r="3.5" fill="#38bdf8"/>
+              <circle cx="128" cy="124" r="4.5" fill="#38bdf8"/>
+            </svg>
+          </div>
+
+          <div class="slope-card-content">
+            <div class="slope-metric">&lt;2.5s<span>OTP</span></div>
+            <div class="slope-meta-line">SLA: 99.99% &nbsp;·&nbsp; Peak: 15,000 TPS</div>
+            <div class="slope-footer">
+              <div class="slope-name">Bulk SMS &amp; DLT</div>
+              <div class="slope-status">Direct 1-Hop Route</div>
+            </div>
+          </div>
         </div>
-        <h3>Bulk SMS & DLT</h3>
-        <p>Transactional, Promotional, and Service routes with automated DLT Entity ID scrubbing and sub-3s OTP speed.</p>
+
+        <div class="side-brand-info">
+          <div class="brand-ghost-num">01</div>
+          <div class="brand-eyebrow">
+            <span class="brand-eyebrow-bar"></span>
+            01 / BULK SMS &amp; DLT
+          </div>
+          <h3>Sub-3 Second OTPs &amp; Nationwide Bulk Scale</h3>
+          <p>
+            Transactional, Promotional, and Service Explicit routes with automated 0.4ms TRAI DLT entity &amp; template scrubbing directly over Airtel, Jio, Vi &amp; BSNL binds.
+          </p>
+          <div class="brand-chips">
+            <span class="brand-chip">Auto-DLT Scrubbing</span>
+            <span class="brand-chip">Multi-Carrier Failover</span>
+            <span class="brand-chip">Instant DLR Webhooks</span>
+          </div>
+          <div class="brand-stamp">
+            <span class="brand-stamp-dot"></span>
+            IMMENSE DIRECT GATEWAY
+          </div>
+        </div>
       </div>
 
-      <!-- Card 2: Google RCS -->
-      <div class="product-card">
-        <div class="prod-icon-box rcs">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ea580c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
-            <polyline points="2 17 12 22 22 17"></polyline>
-            <polyline points="2 12 12 17 22 12"></polyline>
-          </svg>
+      <!-- ROW 2: LEFT -> SIDE BRANDING | RIGHT -> GOOGLE RCS (MIRRORED) -->
+      <div class="zigzag-row reverse">
+        <div class="side-brand-info">
+          <div class="brand-ghost-num">02</div>
+          <div class="brand-eyebrow">
+            02 / GOOGLE RCS BUSINESS
+            <span class="brand-eyebrow-bar"></span>
+          </div>
+          <h3>Verified Brand Identity &amp; Rich Interactive Cards</h3>
+          <p>
+            Upgrade plain SMS into verified brand experiences inside native Android Messages with official brand logo, verified checkmark, media carousels, and 1-tap action buttons.
+          </p>
+          <div class="brand-chips">
+            <span class="brand-chip">Google Verified Tick</span>
+            <span class="brand-chip">Rich Carousels</span>
+            <span class="brand-chip">Auto SMS Fallback</span>
+          </div>
+          <div class="brand-stamp">
+            IMMENSE RCS HUB
+            <span class="brand-stamp-dot"></span>
+          </div>
         </div>
-        <h3>Google RCS Business</h3>
-        <p>Verified brand checkmarks, rich media carousels, instant 1-tap action buttons, and verified sender identity.</p>
+
+        <div class="slope-card mirror">
+          <svg class="slope-card-bg" viewBox="0 0 540 248" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="navyCardGrad2" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#0d357a"/>
+                <stop offset="55%" stop-color="#021b44"/>
+                <stop offset="100%" stop-color="#01122e"/>
+              </linearGradient>
+              <linearGradient id="navyRim2" x1="100%" y1="0%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="rgba(56,189,248,0.55)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0.12)"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(540, 0) scale(-1, 1)">
+              <path d="M 8,54 Q 8,8 56,17 L 494,92 Q 532,99 532,138 L 532,204 Q 532,240 496,240 L 44,240 Q 8,240 8,204 Z"
+                    fill="url(#navyCardGrad2)" stroke="url(#navyRim2)" stroke-width="1.5"/>
+            </g>
+          </svg>
+
+          <!-- Floating 3D RCS Rich Card + Verified Badge Icon -->
+          <div class="slope-pop-icon">
+            <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="rcsCardFront" x1="20" y1="20" x2="128" y2="132" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="100%" stop-color="#dbeafe"/>
+                </linearGradient>
+                <linearGradient id="rcsBadge" x1="90" y1="74" x2="146" y2="134" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="100%" stop-color="#0284c7"/>
+                </linearGradient>
+              </defs>
+              <!-- Back stacked carousel card -->
+              <rect x="44" y="18" width="88" height="96" rx="20" fill="#93c5fd" opacity="0.7" transform="rotate(8 88 66)"/>
+              <!-- Main rich media card -->
+              <rect x="24" y="26" width="94" height="104" rx="22" fill="url(#rcsCardFront)" stroke="#ffffff" stroke-width="3"/>
+              <!-- Media image header -->
+              <rect x="36" y="38" width="70" height="42" rx="12" fill="#021b44"/>
+              <circle cx="56" cy="56" r="7" fill="#38bdf8"/>
+              <path d="M40 76 L62 58 L78 70 L90 60 L102 76 Z" fill="#0ea5e9" opacity="0.85"/>
+              <!-- Interactive CTA bar -->
+              <rect x="36" y="90" width="46" height="8" rx="4" fill="#021b44" opacity="0.75"/>
+              <rect x="36" y="104" width="70" height="14" rx="7" fill="#0284c7"/>
+              <!-- Verified Shield Checkmark -->
+              <circle cx="118" cy="108" r="26" fill="url(#rcsBadge)" stroke="#ffffff" stroke-width="4"/>
+              <path d="M107 108 L115 116 L130 100" stroke="#ffffff" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="slope-card-content">
+            <div class="slope-metric">3.5×<span>CTR</span></div>
+            <div class="slope-meta-line">Verified Tick &nbsp;·&nbsp; Rich Media &amp; CTA</div>
+            <div class="slope-footer">
+              <div class="slope-name">Google RCS Business</div>
+              <div class="slope-status">Official Jibe Hub</div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <!-- Card 3: Meta WhatsApp -->
-      <div class="product-card">
-        <div class="prod-icon-box wa">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+      <!-- ROW 3: LEFT -> WHATSAPP CLOUD API | RIGHT -> SIDE BRANDING -->
+      <div class="zigzag-row">
+        <div class="slope-card">
+          <svg class="slope-card-bg" viewBox="0 0 540 248" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="navyCardGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0d357a"/>
+                <stop offset="55%" stop-color="#021b44"/>
+                <stop offset="100%" stop-color="#01122e"/>
+              </linearGradient>
+              <linearGradient id="navyRim3" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="rgba(56,189,248,0.55)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0.12)"/>
+              </linearGradient>
+            </defs>
+            <path d="M 8,54 Q 8,8 56,17 L 494,92 Q 532,99 532,138 L 532,204 Q 532,240 496,240 L 44,240 Q 8,240 8,204 Z"
+                  fill="url(#navyCardGrad3)" stroke="url(#navyRim3)" stroke-width="1.5"/>
           </svg>
+
+          <!-- Floating 3D WhatsApp Cloud API Icon -->
+          <div class="slope-pop-icon">
+            <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="waSphere" x1="26" y1="20" x2="132" y2="136" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#4ade80"/>
+                  <stop offset="100%" stop-color="#15803d"/>
+                </linearGradient>
+              </defs>
+              <!-- Outer glossy white ring -->
+              <circle cx="80" cy="76" r="56" fill="#ffffff" opacity="0.96"/>
+              <path d="M40 112 L26 142 L58 128 Z" fill="#ffffff"/>
+              <!-- Green core -->
+              <circle cx="80" cy="76" r="46" fill="url(#waSphere)"/>
+              <path d="M46 108 L36 130 L60 119 Z" fill="#16a34a"/>
+              <!-- Crisp phone handset glyph -->
+              <path d="M64 56 C61 56 58 60 58 64 C58 76 74 96 90 100 C95 101 100 98 102 94 L95 86 C93 84 90 85 88 87 C85 89 78 85 73 79 C70 75 68 70 70 67 C72 65 73 62 71 60 Z"
+                    fill="#ffffff"/>
+              <!-- Floating Blue/Cyan Verified Star -->
+              <circle cx="124" cy="40" r="18" fill="#021b44" stroke="#ffffff" stroke-width="3.5"/>
+              <path d="M116 40 L122 46 L133 34" stroke="#38bdf8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="slope-card-content">
+            <div class="slope-metric">98%<span>OPEN</span></div>
+            <div class="slope-meta-line">Green Tick &nbsp;·&nbsp; Flows &amp; 1-Tap Pay</div>
+            <div class="slope-footer">
+              <div class="slope-name">WhatsApp Cloud API</div>
+              <div class="slope-status">Official Meta Tier-4</div>
+            </div>
+          </div>
         </div>
-        <h3>Meta WhatsApp Cloud API</h3>
-        <p>Official Tier-4 partner speed, automated WhatsApp Flows, catalogs, green badge onboarding, and 1-click Pay.</p>
+
+        <div class="side-brand-info">
+          <div class="brand-ghost-num">03</div>
+          <div class="brand-eyebrow">
+            <span class="brand-eyebrow-bar"></span>
+            03 / WHATSAPP CLOUD API
+          </div>
+          <h3>Automated WhatsApp Commerce, Flows &amp; Support</h3>
+          <p>
+            Launch verified green-tick business accounts, interactive in-chat product catalogs, native WhatsApp Flows, AI chatbots, and instant UPI payment checkout.
+          </p>
+          <div class="brand-chips">
+            <span class="brand-chip">Official Green Badge</span>
+            <span class="brand-chip">WhatsApp Flows</span>
+            <span class="brand-chip">Zero Markup Cloud API</span>
+          </div>
+          <div class="brand-stamp">
+            <span class="brand-stamp-dot"></span>
+            IMMENSE META PARTNER
+          </div>
+        </div>
       </div>
 
-      <!-- Card 4: OBD Voice & IVR -->
-      <div class="product-card">
-        <div class="prod-icon-box obd">
-          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
-            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
-            <line x1="12" y1="19" x2="12" y2="23"></line>
-            <line x1="8" y1="23" x2="16" y2="23"></line>
-          </svg>
+      <!-- ROW 4: LEFT -> SIDE BRANDING | RIGHT -> OBD & SMPP (MIRRORED) -->
+      <div class="zigzag-row reverse">
+        <div class="side-brand-info">
+          <div class="brand-ghost-num">04</div>
+          <div class="brand-eyebrow">
+            04 / OBD VOICE &amp; DIRECT SMPP
+            <span class="brand-eyebrow-bar"></span>
+          </div>
+          <h3>High-Concurrency Voice Blasts &amp; Carrier SMPP Binds</h3>
+          <p>
+            Enterprise Outbound Dialer (OBD), smart multi-level IVR, number masking, and dedicated low-latency SMPP v3.4/v5.0 connections built for aggregators and high-volume apps.
+          </p>
+          <div class="brand-chips">
+            <span class="brand-chip">SMPP v3.4 / v5.0</span>
+            <span class="brand-chip">Multi-Level IVR</span>
+            <span class="brand-chip">HD Voice &amp; Recording</span>
+          </div>
+          <div class="brand-stamp">
+            IMMENSE VOICE &amp; SMPP CORE
+            <span class="brand-stamp-dot"></span>
+          </div>
         </div>
-        <h3>Smart Cloud OBD & IVR</h3>
-        <p>High-volume outbound voice dialer, multi-level IVR, call masking, and dual-channel agent call recording.</p>
+
+        <div class="slope-card mirror">
+          <svg class="slope-card-bg" viewBox="0 0 540 248" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="navyCardGrad4" x1="100%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#0d357a"/>
+                <stop offset="55%" stop-color="#021b44"/>
+                <stop offset="100%" stop-color="#01122e"/>
+              </linearGradient>
+              <linearGradient id="navyRim4" x1="100%" y1="0%" x2="0%" y2="0%">
+                <stop offset="0%" stop-color="rgba(56,189,248,0.55)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0.12)"/>
+              </linearGradient>
+            </defs>
+            <g transform="translate(540, 0) scale(-1, 1)">
+              <path d="M 8,54 Q 8,8 56,17 L 494,92 Q 532,99 532,138 L 532,204 Q 532,240 496,240 L 44,240 Q 8,240 8,204 Z"
+                    fill="url(#navyCardGrad4)" stroke="url(#navyRim4)" stroke-width="1.5"/>
+            </g>
+          </svg>
+
+          <!-- Floating 3D OBD Voice Wave + SMPP Node Icon -->
+          <div class="slope-pop-icon">
+            <svg viewBox="0 0 160 160" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="obdOrb" x1="22" y1="22" x2="134" y2="132" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="100%" stop-color="#bae6fd"/>
+                </linearGradient>
+                <linearGradient id="obdAccent" x1="40" y1="40" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="100%" stop-color="#0284c7"/>
+                </linearGradient>
+              </defs>
+              <!-- Glossy Server/Voice Base Disc -->
+              <rect x="20" y="24" width="116" height="104" rx="34" fill="url(#obdOrb)" stroke="#ffffff" stroke-width="3"/>
+              <!-- Animated-look Voice Equalizer Bars -->
+              <rect x="42" y="64" width="10" height="24" rx="5" fill="#021b44"/>
+              <rect x="59" y="48" width="10" height="56" rx="5" fill="url(#obdAccent)"/>
+              <rect x="76" y="38" width="10" height="76" rx="5" fill="#021b44"/>
+              <rect x="93" y="52" width="10" height="48" rx="5" fill="url(#obdAccent)"/>
+              <rect x="110" y="62" width="10" height="28" rx="5" fill="#021b44"/>
+              <!-- SMPP Direct Link Pill -->
+              <rect x="44" y="114" width="76" height="24" rx="12" fill="#021b44" stroke="#38bdf8" stroke-width="2.5"/>
+              <circle cx="60" cy="126" r="4" fill="#22c55e"/>
+              <rect x="70" y="123" width="36" height="6" rx="3" fill="#ffffff"/>
+            </svg>
+          </div>
+
+          <div class="slope-card-content">
+            <div class="slope-metric">100K+<span>CALLS</span></div>
+            <div class="slope-meta-line">SMPP v3.4/5.0 &nbsp;·&nbsp; SIP &amp; IVR Trunks</div>
+            <div class="slope-footer">
+              <div class="slope-name">OBD Voice &amp; SMPP</div>
+              <div class="slope-status">Dedicated Carrier Binds</div>
+            </div>
+          </div>
+        </div>
       </div>
+
     </div>
   </section>
 
