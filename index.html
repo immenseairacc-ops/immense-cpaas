@@ -2120,43 +2120,66 @@
     }
 
     /* ----------------------------------------------------
-       SECTION 4: SECTOR-WISE INTERACTIVE INDUSTRIES SHOWCASE
+       SECTION 4: LEFT SECTORS | CENTER PREVIEW | RIGHT SECTORS
        ---------------------------------------------------- */
     .industries-section {
-      padding: clamp(86px, 9.5vw, 126px) clamp(20px, 4.5vw, 60px);
+      padding: clamp(86px, 9.5vw, 126px) clamp(18px, 3.8vw, 52px);
       background: #ffffff;
       text-align: center;
     }
 
-    /* Interactive 7-Sector Pill Bar */
-    .sector-tabs-bar {
-      max-width: 1120px;
-      margin: 0 auto 38px;
+    .sector-lcr-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 244px minmax(0, 1fr) 244px;
+      gap: clamp(18px, 2.4vw, 30px);
+      align-items: center;
+    }
+
+    .sector-side-col {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
+      flex-direction: column;
+      gap: 14px;
     }
 
     .sector-tab-btn {
-      display: inline-flex;
+      width: 100%;
+      display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 11px 18px;
-      border-radius: 999px;
-      background: #f4f7fc;
-      border: 1.5px solid rgba(2, 27, 68, 0.1);
+      justify-content: space-between;
+      gap: 10px;
+      padding: 15px 16px;
+      border-radius: 18px;
+      background: #f5f8fd;
+      border: 1.5px solid rgba(2, 27, 68, 0.09);
       color: #021b44;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 800;
+      text-align: left;
       cursor: pointer;
       transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
+    .sector-tab-btn .stab-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      line-height: 1.25;
+    }
+
+    .sector-tab-btn .stab-arrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      opacity: 0.35;
+      flex-shrink: 0;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
     .sector-tab-btn:hover {
-      background: #e6effc;
-      border-color: rgba(2, 27, 68, 0.28);
+      background: #eaf2ff;
+      border-color: rgba(2, 27, 68, 0.26);
       transform: translateY(-2px);
     }
 
@@ -2164,216 +2187,60 @@
       background: #021b44;
       color: #ffffff;
       border-color: #021b44;
-      box-shadow: 0 12px 26px rgba(2, 27, 68, 0.22);
-      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(2, 27, 68, 0.22);
     }
 
-    /* Main 2-Column Sector Spotlight Card */
-    .sector-stage-card {
-      max-width: 1120px;
-      margin: 0 auto;
-      background: linear-gradient(145deg, #f8fbff 0%, #ffffff 55%, #f1f6ff 100%);
-      border: 1.5px solid rgba(2, 27, 68, 0.1);
-      border-radius: 32px;
-      padding: clamp(28px, 4vw, 48px);
-      box-shadow: 0 24px 60px rgba(2, 27, 68, 0.08);
-      display: grid;
-      grid-template-columns: 1.25fr 0.85fr;
-      gap: clamp(28px, 4vw, 56px);
-      align-items: center;
+    .sector-tab-btn.active .stab-arrow {
+      opacity: 1;
+      color: #38bdf8;
+    }
+
+    /* CENTER HERO PREVIEW STAGE */
+    .sector-center-preview {
+      background: linear-gradient(155deg, #f8fbff 0%, #ffffff 55%, #f0f6ff 100%);
+      border: 1.5px solid rgba(2, 27, 68, 0.11);
+      border-radius: 30px;
+      padding: clamp(22px, 2.8vw, 32px);
+      box-shadow: 0 26px 64px rgba(2, 27, 68, 0.09);
       text-align: left;
     }
 
+    .sector-visual-col,
     .sector-info-col {
-      transition: opacity 0.22s ease, transform 0.26s ease;
+      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .sector-info-col.switching,
-    .sector-phone-col.switching {
+    .sector-visual-col.switching,
+    .sector-info-col.switching {
       opacity: 0;
       transform: translate3d(0, 10px, 0);
-    }
-
-    .sector-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(2, 27, 68, 0.07);
-      color: #021b44;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 14px;
-    }
-
-    .sector-headline {
-      font-family: 'Archivo', sans-serif;
-      font-size: clamp(1.65rem, 2.7vw, 2.35rem);
-      font-weight: 900;
-      color: #021b44;
-      line-height: 1.15;
-      letter-spacing: -0.025em;
-      margin-bottom: 14px;
-    }
-
-    .sector-desc {
-      font-size: 0.96rem;
-      line-height: 1.65;
-      color: #334155;
-      margin-bottom: 22px;
-      max-width: 540px;
-    }
-
-    .sector-usecases {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-
-    .sector-uc-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: #021b44;
-    }
-
-    .sector-uc-check {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: #021b44;
-      color: #ffffff;
-      font-size: 11px;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .sector-kpi-row {
-      display: flex;
-      gap: 14px;
-      flex-wrap: wrap;
-      margin-bottom: 24px;
-    }
-
-    .sector-kpi-pill {
-      background: #ffffff;
-      border: 1.5px solid rgba(2, 27, 68, 0.1);
-      border-radius: 16px;
-      padding: 12px 18px;
-      min-width: 155px;
-      box-shadow: 0 8px 20px rgba(2, 27, 68, 0.05);
-    }
-
-    .sector-kpi-pill strong {
-      display: block;
-      font-family: 'Archivo', sans-serif;
-      font-size: 1.45rem;
-      font-weight: 900;
-      color: #021b44;
-      line-height: 1.1;
-    }
-
-    .sector-kpi-pill span {
-      display: block;
-      font-size: 0.74rem;
-      font-weight: 700;
-      color: #64748b;
-      margin-top: 3px;
-    }
-
-    .sector-footer-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .sector-channel-tags {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .sector-ch-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: #0369a1;
-      background: #e0f2fe;
-      padding: 5px 10px;
-      border-radius: 999px;
-    }
-
-    .sector-cta-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 22px;
-      border-radius: 999px;
-      background: #021b44;
-      color: #ffffff;
-      text-decoration: none;
-      font-size: 0.85rem;
-      font-weight: 800;
-      box-shadow: 0 12px 26px rgba(2, 27, 68, 0.22);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .sector-cta-btn:hover {
-      background: #0a2d6b;
-      transform: translateY(-2px);
-    }
-
-    /* Right Column: Custom Sector-Native Visual Scene Stage */
-    .sector-visual-col {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .sector-visual-col.switching {
-      opacity: 0;
-      transform: translate3d(0, 14px, 0) scale(0.97);
     }
 
     .sector-scene-box {
       position: relative;
       width: 100%;
-      max-width: 390px;
-      min-height: 360px;
-      border-radius: 28px;
+      min-height: 270px;
+      border-radius: 22px;
       background:
-        radial-gradient(circle at 78% 22%, rgba(56, 189, 248, 0.24) 0%, rgba(2, 27, 68, 0) 58%),
+        radial-gradient(circle at 78% 22%, rgba(56, 189, 248, 0.26) 0%, rgba(2, 27, 68, 0) 58%),
         linear-gradient(150deg, #0b2d6b 0%, #021b44 100%);
       border: 1.5px solid rgba(56, 189, 248, 0.28);
-      box-shadow: 0 26px 56px rgba(2, 27, 68, 0.24);
-      padding: 24px 22px;
+      box-shadow: 0 18px 40px rgba(2, 27, 68, 0.22);
+      padding: 18px 20px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
+      margin-bottom: 20px;
     }
 
     .sector-scene-svg {
       width: 100%;
-      max-width: 330px;
+      max-width: 310px;
       height: auto;
       display: block;
-      filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.28));
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      filter: drop-shadow(0 12px 22px rgba(0, 0, 0, 0.28));
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .sector-scene-box:hover .sector-scene-svg {
@@ -2381,16 +2248,17 @@
     }
 
     .sector-live-toast {
-      margin-top: 16px;
+      margin-top: 12px;
       width: 100%;
+      max-width: 440px;
       background: rgba(255, 255, 255, 0.96);
-      border-radius: 14px;
-      padding: 10px 13px;
+      border-radius: 13px;
+      padding: 9px 13px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
       text-align: left;
     }
 
@@ -2440,10 +2308,157 @@
       flex-shrink: 0;
     }
 
-    @media (max-width: 860px) {
-      .sector-stage-card {
+    .sector-kicker {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(2, 27, 68, 0.07);
+      color: #021b44;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .sector-headline {
+      font-family: 'Archivo', sans-serif;
+      font-size: clamp(1.32rem, 2vw, 1.72rem);
+      font-weight: 900;
+      color: #021b44;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+
+    .sector-desc {
+      font-size: 0.88rem;
+      line-height: 1.58;
+      color: #334155;
+      margin-bottom: 16px;
+    }
+
+    .sector-usecases {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 16px;
+    }
+
+    .sector-uc-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #021b44;
+    }
+
+    .sector-uc-check {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #021b44;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sector-kpi-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .sector-kpi-pill {
+      flex: 1;
+      min-width: 140px;
+      background: #ffffff;
+      border: 1.5px solid rgba(2, 27, 68, 0.09);
+      border-radius: 14px;
+      padding: 10px 14px;
+    }
+
+    .sector-kpi-pill strong {
+      display: block;
+      font-family: 'Archivo', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #021b44;
+      line-height: 1.1;
+    }
+
+    .sector-kpi-pill span {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .sector-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .sector-channel-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .sector-ch-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .sector-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: #021b44;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.8rem;
+      font-weight: 800;
+      box-shadow: 0 10px 22px rgba(2, 27, 68, 0.2);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .sector-cta-btn:hover {
+      background: #0a2d6b;
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 980px) {
+      .sector-lcr-shell {
         grid-template-columns: 1fr;
-        text-align: left;
+        gap: 16px;
+      }
+      .sector-side-col {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .sector-center-preview {
+        order: 3;
       }
     }
 
@@ -3519,72 +3534,87 @@
 
 
   <!-- ==========================================
-       SECTION 4: SECTOR-WISE INTERACTIVE INDUSTRIES SHOWCASE
+       SECTION 4: LEFT SECTORS | CENTER PREVIEW | RIGHT SECTORS
        ========================================== -->
   <section class="industries-section" id="industries">
     <div class="section-title-wrap">
       <div class="section-kicker">● TAILORED ENTERPRISE WORKFLOWS</div>
       <h2 class="section-title">Industries We Serve</h2>
       <p class="section-subtitle">
-        Select your sector below to explore automated Bulk SMS, Google RCS, WhatsApp API &amp; Voice workflows built for your industry.
+        Click any sector on the left or right to preview custom automated CPaaS workflows in the center stage.
       </p>
     </div>
 
-    <!-- 7-Sector Interactive Tabs -->
-    <div class="sector-tabs-bar" id="sectorTabsBar" role="tablist" aria-label="Industries We Serve">
-      <button type="button" class="sector-tab-btn active" data-sector="realestate">🏢 Real Estate</button>
-      <button type="button" class="sector-tab-btn" data-sector="fintech">💳 Finance &amp; Fintech</button>
-      <button type="button" class="sector-tab-btn" data-sector="ecommerce">🛍️ E-commerce</button>
-      <button type="button" class="sector-tab-btn" data-sector="media">🎬 Media &amp; Entertainment</button>
-      <button type="button" class="sector-tab-btn" data-sector="logistics">🚚 Logistics &amp; Transportation</button>
-      <button type="button" class="sector-tab-btn" data-sector="education">🎓 Education</button>
-      <button type="button" class="sector-tab-btn" data-sector="travel">✈️ Travel &amp; Tourism</button>
-    </div>
+    <div class="sector-lcr-shell">
+      <!-- LEFT COLUMN SECTORS -->
+      <div class="sector-side-col" role="tablist" aria-label="Industries Left">
+        <button type="button" class="sector-tab-btn active" data-sector="realestate">
+          <span class="stab-label">🏢 Real Estate</span>
+          <span class="stab-arrow">→</span>
+        </button>
+        <button type="button" class="sector-tab-btn" data-sector="fintech">
+          <span class="stab-label">💳 Finance &amp; Fintech</span>
+          <span class="stab-arrow">→</span>
+        </button>
+        <button type="button" class="sector-tab-btn" data-sector="ecommerce">
+          <span class="stab-label">🛍️ E-commerce</span>
+          <span class="stab-arrow">→</span>
+        </button>
+        <button type="button" class="sector-tab-btn" data-sector="media">
+          <span class="stab-label">🎬 Media &amp; Entertainment</span>
+          <span class="stab-arrow">→</span>
+        </button>
+      </div>
 
-    <!-- Dynamic Sector Spotlight Stage -->
-    <div class="sector-stage-card">
-      <div class="sector-info-col" id="sectorInfoCol">
-        <div class="sector-kicker" id="sectorKicker">SECTOR 01 · REAL ESTATE</div>
-        <h3 class="sector-headline" id="sectorHeadline">Convert Property Leads &amp; Site Visits 3.4× Faster</h3>
-        <p class="sector-desc" id="sectorDesc">
-          Automatically send 3BHK floor plans, 360° virtual tours, and instant site-visit booking confirmations the second a buyer scans your QR or submits a portal lead.
-        </p>
-
-        <div class="sector-usecases" id="sectorUseCases">
-          <div class="sector-uc-item"><span class="sector-uc-check">✓</span><span>Instant WhatsApp brochure &amp; floor plan PDF delivery</span></div>
-          <div class="sector-uc-item"><span class="sector-uc-check">✓</span><span>Verified Google RCS 360° property carousel cards</span></div>
-          <div class="sector-uc-item"><span class="sector-uc-check">✓</span><span>Automated OBD voice &amp; SMS site-visit reminders</span></div>
-        </div>
-
-        <div class="sector-kpi-row" id="sectorKpis">
-          <div class="sector-kpi-pill"><strong>3.4×</strong><span>Higher Site Visits</span></div>
-          <div class="sector-kpi-pill"><strong>&lt;1.8s</strong><span>Instant Lead Reply</span></div>
-        </div>
-
-        <div class="sector-footer-row">
-          <div class="sector-channel-tags" id="sectorChannels">
-            <span class="sector-ch-tag">WhatsApp API</span>
-            <span class="sector-ch-tag">Google RCS</span>
-            <span class="sector-ch-tag">OBD Voice</span>
+      <!-- CENTER HERO PREVIEW STAGE -->
+      <div class="sector-center-preview">
+        <div class="sector-visual-col" id="sectorVisualCol">
+          <div class="sector-scene-box">
+            <div id="sectorSceneMount" style="width:100%;display:flex;justify-content:center;"></div>
+            <div class="sector-live-toast">
+              <div class="sector-toast-left">
+                <span class="sector-toast-dot"></span>
+                <div>
+                  <strong id="secToastTitle">Signature Towers · Verified</strong>
+                  <span id="secToastSub">3BHK Floor Plan &amp; VIP Site Visit Sent</span>
+                </div>
+              </div>
+              <span class="sector-toast-badge" id="secToastTag">1.38s ✓</span>
+            </div>
           </div>
-          <a href="#contact" class="sector-cta-btn">Explore Sector Solution →</a>
+        </div>
+
+        <div class="sector-info-col" id="sectorInfoCol">
+          <div class="sector-kicker" id="sectorKicker">SECTOR 01 · REAL ESTATE</div>
+          <h3 class="sector-headline" id="sectorHeadline">Convert Property Leads &amp; Site Visits 3.4× Faster</h3>
+          <p class="sector-desc" id="sectorDesc">
+            Automatically send 3BHK floor plans, 360° virtual tours, and instant site-visit booking confirmations the second a buyer scans your QR or submits a portal lead.
+          </p>
+
+          <div class="sector-usecases" id="sectorUseCases"></div>
+          <div class="sector-kpi-row" id="sectorKpis"></div>
+
+          <div class="sector-footer-row">
+            <div class="sector-channel-tags" id="sectorChannels"></div>
+            <a href="#contact" class="sector-cta-btn">Explore Sector Solution →</a>
+          </div>
         </div>
       </div>
 
-      <div class="sector-visual-col" id="sectorVisualCol">
-        <div class="sector-scene-box">
-          <div id="sectorSceneMount" style="width:100%;display:flex;justify-content:center;"></div>
-          <div class="sector-live-toast">
-            <div class="sector-toast-left">
-              <span class="sector-toast-dot"></span>
-              <div>
-                <strong id="secToastTitle">Signature Towers · Verified</strong>
-                <span id="secToastSub">3BHK Floor Plan &amp; VIP Site Visit Sent</span>
-              </div>
-            </div>
-            <span class="sector-toast-badge" id="secToastTag">1.38s ✓</span>
-          </div>
-        </div>
+      <!-- RIGHT COLUMN SECTORS -->
+      <div class="sector-side-col" role="tablist" aria-label="Industries Right">
+        <button type="button" class="sector-tab-btn" data-sector="logistics">
+          <span class="stab-arrow">←</span>
+          <span class="stab-label">🚚 Logistics &amp; Transportation</span>
+        </button>
+        <button type="button" class="sector-tab-btn" data-sector="education">
+          <span class="stab-arrow">←</span>
+          <span class="stab-label">🎓 Education</span>
+        </button>
+        <button type="button" class="sector-tab-btn" data-sector="travel">
+          <span class="stab-arrow">←</span>
+          <span class="stab-label">✈️ Travel &amp; Tourism</span>
+        </button>
       </div>
     </div>
   </section>
