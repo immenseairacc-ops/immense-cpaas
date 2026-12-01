@@ -986,16 +986,16 @@
     }
 
     /* ----------------------------------------------------
-       SECTION 3: CONNECTED PANEL -> OPERATOR -> PHONE PIPELINE
+       SECTION 3: ENHANCED CONNECTED PANEL -> OPERATOR -> PHONE PIPELINE
        ---------------------------------------------------- */
     .telco-section {
       background:
-        radial-gradient(circle at 50% 45%, rgba(16, 76, 178, 0.34) 0%, rgba(2, 27, 68, 0) 64%),
+        radial-gradient(ellipse 68% 55% at 50% 48%, rgba(18, 86, 200, 0.34) 0%, rgba(2, 27, 68, 0) 68%),
         radial-gradient(rgba(56, 189, 248, 0.14) 1px, transparent 1px),
         #021b44;
-      background-size: 100% 100%, 28px 28px, 100% 100%;
+      background-size: 100% 100%, 26px 26px, 100% 100%;
       color: #ffffff;
-      padding: clamp(86px, 9.5vw, 130px) clamp(18px, 4vw, 56px);
+      padding: clamp(86px, 9.5vw, 132px) clamp(18px, 4vw, 52px);
       text-align: center;
       position: relative;
       overflow: hidden;
@@ -1004,7 +1004,7 @@
     .telco-section .section-kicker {
       color: #7dd3fc;
       background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      border: 1px solid rgba(56, 189, 248, 0.3);
     }
 
     .telco-section .section-title {
@@ -1012,64 +1012,152 @@
     }
 
     .telco-section .section-subtitle {
-      color: rgba(224, 242, 254, 0.75);
+      color: rgba(224, 242, 254, 0.78);
+    }
+
+    /* Live 3-Stage Journey Stepper Above Pipeline */
+    .pipeline-stepper {
+      max-width: 960px;
+      margin: 34px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .step-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: rgba(224, 242, 254, 0.66);
+      letter-spacing: 0.04em;
+      transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .step-chip .step-num {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.64rem;
+      font-weight: 800;
+    }
+
+    .step-chip.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.62);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.22);
+    }
+
+    .step-chip.active .step-num {
+      background: #38bdf8;
+      color: #021b44;
+    }
+
+    .step-chip.done {
+      background: rgba(74, 222, 128, 0.15);
+      border-color: rgba(74, 222, 128, 0.58);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(74, 222, 128, 0.22);
+    }
+
+    .step-chip.done .step-num {
+      background: #4ade80;
+      color: #021b44;
+    }
+
+    .step-arrow {
+      color: rgba(125, 211, 252, 0.55);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
     }
 
     /* 3-Column Connected Pipeline: Immense Panel -> Direct Operators -> User Phone */
     .telco-pipeline {
-      max-width: 1180px;
-      margin: 48px auto 0;
+      max-width: 1200px;
+      margin: 34px auto 0;
       position: relative;
       display: grid;
-      grid-template-columns: 270px 300px 265px;
+      grid-template-columns: 282px 306px 274px;
       justify-content: space-between;
       align-items: center;
-      min-height: 460px;
+      min-height: 486px;
     }
 
-    /* Full-Stage Connecting Fiber Cables Overlay */
+    /* Full-Stage Connecting Fiber Cables + Flying Packet SVG */
     .fiber-svg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       pointer-events: none;
-      z-index: 2;
+      z-index: 3;
       overflow: visible;
+    }
+
+    .cable-halo {
+      fill: none;
+      stroke: rgba(56, 189, 248, 0);
+      stroke-width: 10;
+      stroke-linecap: round;
+      transition: stroke 0.28s ease;
+    }
+
+    .cable-halo.active {
+      stroke: rgba(56, 189, 248, 0.18);
+    }
+
+    .cable-halo.boost {
+      stroke: rgba(74, 222, 128, 0.22);
     }
 
     .cable-track {
       fill: none;
-      stroke: rgba(56, 189, 248, 0.28);
-      stroke-width: 2.2;
-      transition: stroke 0.28s ease, stroke-width 0.28s ease;
+      stroke: rgba(56, 189, 248, 0.24);
+      stroke-width: 2;
+      transition: stroke 0.26s ease, stroke-width 0.26s ease;
     }
 
     .cable-track.active {
-      stroke: rgba(56, 189, 248, 0.85);
-      stroke-width: 3;
+      stroke: rgba(56, 189, 248, 0.88);
+      stroke-width: 2.8;
     }
 
     .cable-track.warn {
-      stroke: rgba(245, 158, 11, 0.55);
+      stroke: rgba(245, 158, 11, 0.72);
+      stroke-width: 2.4;
       stroke-dasharray: 6 6;
     }
 
     .cable-track.boost {
-      stroke: rgba(74, 222, 128, 0.9);
-      stroke-width: 3.2;
+      stroke: rgba(74, 222, 128, 0.94);
+      stroke-width: 3;
     }
 
     .cable-flow {
       fill: none;
       stroke: #7dd3fc;
-      stroke-width: 2.8;
+      stroke-width: 2.6;
       stroke-linecap: round;
-      stroke-dasharray: 22 140;
-      opacity: 0.42;
-      animation: cableMove 2.2s linear infinite;
+      stroke-dasharray: 18 148;
+      opacity: 0.35;
+      animation: cableMove 2.3s linear infinite;
       animation-play-state: paused;
-      transition: stroke 0.25s ease, opacity 0.25s ease, stroke-width 0.25s ease;
+      transition: stroke 0.24s ease, opacity 0.24s ease, stroke-width 0.24s ease;
     }
 
     .telco-section.in-view .cable-flow {
@@ -1078,8 +1166,8 @@
 
     .cable-flow.active {
       stroke: #ffffff;
-      stroke-width: 3.6;
-      opacity: 1;
+      stroke-width: 3.4;
+      opacity: 0.95;
       animation-duration: 1.05s;
     }
 
@@ -1090,49 +1178,122 @@
 
     .cable-flow.boost {
       stroke: #4ade80;
-      stroke-width: 3.8;
+      stroke-width: 3.6;
       opacity: 1;
-      animation-duration: 0.85s;
+      animation-duration: 0.82s;
     }
 
     @keyframes cableMove {
-      from { stroke-dashoffset: 162; }
+      from { stroke-dashoffset: 166; }
       to   { stroke-dashoffset: 0; }
+    }
+
+    .cable-zone-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      fill: rgba(125, 211, 252, 0.62);
+      letter-spacing: 0.08em;
+      text-anchor: middle;
     }
 
     /* Hardware Connector Plug Ports */
     .conn-port {
       position: absolute;
-      width: 13px;
-      height: 13px;
+      width: 14px;
+      height: 14px;
       border-radius: 50%;
       background: #38bdf8;
       border: 2.5px solid #021b44;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
-      z-index: 8;
-      transition: background 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.32);
+      z-index: 9;
+      transition: background 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
     }
 
     .conn-port.right { right: -7px; top: 50%; transform: translateY(-50%); }
     .conn-port.left  { left: -7px;  top: 50%; transform: translateY(-50%); }
 
-    /* STAGE 1: IMMENSE / OWN PANEL CARD */
+    .conn-port.port-flash {
+      background: #ffffff;
+      box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.55);
+      transform: translateY(-50%) scale(1.25);
+    }
+
+    .conn-port.port-hit {
+      background: #4ade80;
+      box-shadow: 0 0 0 7px rgba(74, 222, 128, 0.52);
+      transform: translateY(-50%) scale(1.28);
+    }
+
+    /* Mobile-only Vertical Connector Badges */
+    .mobile-flow-bridge {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #7dd3fc;
+    }
+
+    /* STAGE 1: IMMENSE / OWN PANEL CONSOLE CARD */
     .panel-node {
       position: relative;
       z-index: 5;
-      background: linear-gradient(155deg, #0d3373 0%, #031c47 100%);
-      border: 1.8px solid rgba(56, 189, 248, 0.45);
+      background: linear-gradient(155deg, #0e3880 0%, #041d4a 100%);
+      border: 1.8px solid rgba(56, 189, 248, 0.48);
       border-radius: 22px;
-      padding: 22px 20px;
+      padding: 20px 19px;
       text-align: left;
-      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.38);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .panel-node.dispatch-glow {
+      border-color: #7dd3fc;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.42), 0 0 32px rgba(56, 189, 248, 0.34);
+    }
+
+    .panel-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 11px;
+      background: rgba(2, 18, 46, 0.62);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      margin-bottom: 14px;
+    }
+
+    .panel-mode-btn {
+      border: none;
+      background: transparent;
+      color: rgba(224, 242, 254, 0.68);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 6px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .panel-mode-btn.active {
+      background: #ffffff;
+      color: #021b44;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
     }
 
     .panel-brand-row {
       display: flex;
       align-items: center;
       gap: 11px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       padding-bottom: 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
@@ -1145,12 +1306,13 @@
       padding: 2px;
       object-fit: contain;
       flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24);
     }
 
     .panel-brand-row strong {
       display: block;
       font-family: 'Archivo', sans-serif;
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 900;
       color: #ffffff;
       line-height: 1.15;
@@ -1158,91 +1320,139 @@
 
     .panel-brand-row span {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.67rem;
+      font-size: 0.65rem;
       color: #7dd3fc;
       font-weight: 600;
     }
 
-    .panel-step-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.66rem;
-      font-weight: 700;
-      color: #4ade80;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+    .panel-protocol-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-bottom: 8px;
+      width: 100%;
+      background: rgba(2, 18, 46, 0.58);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 9px;
+      padding: 7px 10px;
+      margin-bottom: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem;
+      color: #bae6fd;
     }
 
-    .panel-desc {
-      font-size: 0.8rem;
-      color: rgba(224, 242, 254, 0.76);
-      line-height: 1.5;
-      margin-bottom: 14px;
+    .panel-protocol-pill code {
+      color: #4ade80;
+      font-weight: 700;
+    }
+
+    .panel-label-sm {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: rgba(224, 242, 254, 0.6);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
     }
 
     .panel-channel-pills {
       display: flex;
       gap: 6px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .panel-ch-btn {
       flex: 1;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #e0f2fe;
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.72rem;
       font-weight: 800;
-      padding: 6px 4px;
+      padding: 7px 4px;
       border-radius: 9px;
       cursor: pointer;
       transition: all 0.2s ease;
+    }
+
+    .panel-ch-btn:hover {
+      border-color: rgba(56, 189, 248, 0.6);
     }
 
     .panel-ch-btn.active {
       background: #ffffff;
       color: #021b44;
       border-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+    }
+
+    /* Live Mini Dispatch Trace Inside Panel */
+    .panel-trace-box {
+      background: rgba(2, 16, 42, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 13px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      line-height: 1.55;
+      color: rgba(224, 242, 254, 0.78);
+    }
+
+    .trace-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trace-val {
+      color: #4ade80;
+      font-weight: 700;
+    }
+
+    .trace-val.warn {
+      color: #fbbf24;
     }
 
     .panel-send-btn {
       width: 100%;
-      background: #38bdf8;
+      background: linear-gradient(135deg, #38bdf8 0%, #7dd3fc 100%);
       color: #021b44;
       border: none;
       border-radius: 11px;
-      padding: 10px 14px;
+      padding: 11px 14px;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.82rem;
-      font-weight: 800;
+      font-size: 0.84rem;
+      font-weight: 900;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 7px;
-      box-shadow: 0 8px 22px rgba(56, 189, 248, 0.32);
-      transition: transform 0.2s ease, background 0.2s ease;
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.34);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
     }
 
     .panel-send-btn:hover {
-      background: #7dd3fc;
       transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(56, 189, 248, 0.45);
+    }
+
+    .panel-send-btn:active {
+      transform: translateY(0) scale(0.98);
     }
 
     .panel-failover-link {
-      margin-top: 9px;
+      margin-top: 8px;
       width: 100%;
       background: rgba(255, 255, 255, 0.06);
       color: #bae6fd;
-      border: 1px solid rgba(56, 189, 248, 0.25);
+      border: 1px solid rgba(56, 189, 248, 0.28);
       border-radius: 10px;
-      padding: 7px 10px;
+      padding: 8px 10px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
@@ -1261,25 +1471,25 @@
       z-index: 5;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 11px;
     }
 
     .operator-hub-label {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       font-weight: 700;
       color: #7dd3fc;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
 
     .op-route-card {
       position: relative;
-      background: rgba(7, 36, 86, 0.86);
-      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      background: rgba(7, 36, 86, 0.88);
+      border: 1.5px solid rgba(255, 255, 255, 0.13);
       border-radius: 15px;
-      padding: 12px 16px;
+      padding: 11px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1289,12 +1499,21 @@
       transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
     }
 
-    .op-route-card:hover,
+    .op-route-card:hover {
+      background: rgba(14, 54, 124, 0.92);
+      border-color: rgba(56, 189, 248, 0.65);
+    }
+
     .op-route-card.active {
-      background: rgba(16, 62, 140, 0.92);
+      background: linear-gradient(135deg, rgba(16, 66, 152, 0.95) 0%, rgba(9, 41, 98, 0.95) 100%);
       border-color: #38bdf8;
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.26);
-      transform: scale(1.025);
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.28);
+    }
+
+    .op-route-card.transit-hit {
+      border-color: #ffffff;
+      box-shadow: 0 0 34px rgba(125, 211, 252, 0.62);
+      transform: scale(1.028);
     }
 
     .op-route-card.active .conn-port {
@@ -1303,31 +1522,32 @@
     }
 
     .op-route-card.warn {
-      background: rgba(120, 53, 15, 0.45);
+      background: rgba(120, 53, 15, 0.5);
       border-color: #f59e0b;
+      box-shadow: 0 0 22px rgba(245, 158, 11, 0.3);
     }
 
     .op-route-card.warn .conn-port {
       background: #f59e0b;
-      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35);
+      box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.42);
     }
 
     .op-route-card.boost {
-      background: rgba(20, 83, 45, 0.55);
+      background: rgba(20, 83, 45, 0.62);
       border-color: #4ade80;
-      box-shadow: 0 0 24px rgba(74, 222, 128, 0.3);
-      transform: scale(1.025);
+      box-shadow: 0 0 28px rgba(74, 222, 128, 0.36);
     }
 
     .op-route-card.boost .conn-port {
       background: #4ade80;
-      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.45);
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.48);
     }
 
     .op-left {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .op-badge {
@@ -1342,6 +1562,7 @@
       font-size: 0.78rem;
       color: #ffffff;
       flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
     }
 
     .op-badge.airtel { background: linear-gradient(135deg, #ef4444, #b91c1c); }
@@ -1350,19 +1571,46 @@
     .op-badge.bsnl   { background: linear-gradient(135deg, #0284c7, #0369a1); }
     .op-badge.global { background: linear-gradient(135deg, #0f766e, #0d9488); }
 
+    .op-info {
+      min-width: 0;
+    }
+
     .op-info strong {
       display: block;
       font-family: 'Archivo', sans-serif;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
       font-weight: 800;
       color: #ffffff;
       line-height: 1.15;
+      white-space: nowrap;
     }
 
     .op-info span {
-      font-size: 0.7rem;
+      display: block;
+      font-size: 0.68rem;
       color: rgba(224, 242, 254, 0.68);
       font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .op-load-bar {
+      width: 92px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .op-load-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #4ade80);
+      transition: width 0.35s ease, background 0.25s ease;
+    }
+
+    .op-route-card.warn .op-load-fill {
+      width: 98% !important;
+      background: #f59e0b;
     }
 
     .op-right {
@@ -1373,20 +1621,21 @@
 
     .op-ms {
       display: block;
-      font-size: 0.76rem;
-      font-weight: 700;
+      font-size: 0.77rem;
+      font-weight: 800;
       color: #ffffff;
     }
 
     .op-status {
-      font-size: 0.62rem;
+      font-size: 0.61rem;
       font-weight: 700;
       color: #4ade80;
+      white-space: nowrap;
     }
 
     .op-route-card.warn .op-status { color: #fbbf24; }
 
-    /* STAGE 3: USER'S LIVE SMARTPHONE */
+    /* STAGE 3: FLAGSHIP USER'S LIVE SMARTPHONE */
     .user-phone-wrap {
       position: relative;
       z-index: 5;
@@ -1397,25 +1646,26 @@
 
     .user-phone-frame {
       position: relative;
-      width: 262px;
-      background: #071429;
-      border-radius: 36px;
+      width: 272px;
+      background: linear-gradient(160deg, #0d234a 0%, #051126 100%);
+      border-radius: 38px;
       padding: 10px;
-      border: 2.2px solid rgba(56, 189, 248, 0.45);
-      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.48), 0 0 32px rgba(56, 189, 248, 0.14);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      border: 2.2px solid rgba(56, 189, 248, 0.5);
+      box-shadow: 0 28px 58px rgba(0, 0, 0, 0.52), 0 0 34px rgba(56, 189, 248, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.22s ease;
     }
 
     .user-phone-frame.pulse-hit {
       border-color: #4ade80;
-      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.48), 0 0 38px rgba(74, 222, 128, 0.35);
+      box-shadow: 0 28px 58px rgba(0, 0, 0, 0.52), 0 0 42px rgba(74, 222, 128, 0.44);
+      transform: scale(1.018);
     }
 
     .user-phone-screen {
-      background: #f8fafc;
-      border-radius: 27px;
-      padding: 14px 13px 16px;
-      min-height: 332px;
+      background: linear-gradient(180deg, #f1f5f9 0%, #ffffff 100%);
+      border-radius: 28px;
+      padding: 12px 13px 14px;
+      min-height: 376px;
       display: flex;
       flex-direction: column;
       text-align: left;
@@ -1424,12 +1674,45 @@
       overflow: hidden;
     }
 
-    .phone-notch {
-      width: 76px;
+    .phone-top-sys {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #021b44;
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+
+    .phone-island {
+      width: 66px;
       height: 15px;
-      background: #071429;
+      background: #051126;
       border-radius: 999px;
-      margin: 0 auto 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 5px;
+    }
+
+    .phone-island::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #1d4ed8;
+    }
+
+    .phone-sys-icons {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      font-weight: 800;
+      color: #021b44;
     }
 
     .phone-status-row {
@@ -1437,47 +1720,59 @@
       align-items: center;
       justify-content: space-between;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
+      font-size: 0.63rem;
       font-weight: 700;
-      color: rgba(2, 27, 68, 0.6);
+      color: rgba(2, 27, 68, 0.62);
       padding-bottom: 9px;
       border-bottom: 1px solid rgba(2, 27, 68, 0.08);
-      margin-bottom: 12px;
+      margin-bottom: 11px;
     }
 
     .phone-carrier-pill {
       background: #021b44;
       color: #ffffff;
-      padding: 2px 7px;
+      padding: 2px 8px;
       border-radius: 999px;
-      font-size: 0.6rem;
+      font-size: 0.59rem;
+      letter-spacing: 0.03em;
     }
 
+    /* Channel-Native Live Message Card */
     .phone-msg-card {
       background: #ffffff;
       border: 1.5px solid rgba(2, 27, 68, 0.1);
       border-left: 4px solid #021b44;
-      border-radius: 14px;
+      border-radius: 15px;
       padding: 12px 12px;
-      box-shadow: 0 8px 20px rgba(2, 27, 68, 0.08);
-      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease;
+      box-shadow: 0 10px 24px rgba(2, 27, 68, 0.1);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease, border-color 0.22s ease;
+    }
+
+    .phone-msg-card.ch-rcs {
+      border-left-color: #1d4ed8;
+    }
+
+    .phone-msg-card.ch-wa {
+      border-left-color: #16a34a;
+      background: #f7fef9;
     }
 
     .phone-msg-card.entering {
       opacity: 0;
-      transform: translate3d(0, -14px, 0) scale(0.96);
+      transform: translate3d(0, -18px, 0) scale(0.95);
     }
 
     .phone-msg-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
+      gap: 6px;
     }
 
     .phone-msg-sender {
       font-family: 'Archivo', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 900;
       color: #021b44;
       display: inline-flex;
@@ -1495,21 +1790,50 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .phone-msg-ch {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.62rem;
-      font-weight: 700;
+      font-size: 0.58rem;
+      font-weight: 800;
       color: #0284c7;
       background: #e0f2fe;
       padding: 2px 7px;
       border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .phone-msg-card.ch-wa .phone-msg-ch {
+      color: #15803d;
+      background: #dcfce7;
+    }
+
+    .phone-rcs-banner {
+      display: none;
+      margin-bottom: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #021b44 0%, #0f47a3 100%);
+      color: #ffffff;
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .phone-rcs-banner small {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.56rem;
+      color: #7dd3fc;
+      margin-bottom: 2px;
+      font-weight: 700;
     }
 
     .phone-msg-body {
-      font-size: 0.77rem;
-      line-height: 1.48;
+      font-size: 0.75rem;
+      line-height: 1.46;
       color: #1e293b;
       font-weight: 500;
     }
@@ -1519,32 +1843,90 @@
       font-weight: 800;
     }
 
+    /* Native Action Row (OTP Copy Pill / RCS Buttons / WA Action + Ticks) */
+    .phone-msg-actions {
+      margin-top: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(2, 27, 68, 0.07);
+    }
+
+    .phone-action-chip {
+      background: #021b44;
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 7px;
+    }
+
+    .phone-msg-card.ch-wa .phone-action-chip {
+      background: #16a34a;
+    }
+
+    .phone-action-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.61rem;
+      font-weight: 700;
+      color: #0284c7;
+    }
+
+    /* Subtle Previous Message Ghost Card */
+    .phone-prev-msg {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 11px;
+      background: rgba(2, 27, 68, 0.04);
+      border: 1px dashed rgba(2, 27, 68, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.6rem;
+      color: rgba(2, 27, 68, 0.56);
+    }
+
     .phone-dlr-receipt {
       margin-top: auto;
-      padding-top: 12px;
+      padding-top: 10px;
     }
 
     .dlr-pill {
       background: #ecfdf5;
-      border: 1px solid rgba(22, 163, 74, 0.28);
-      border-radius: 11px;
+      border: 1.2px solid rgba(22, 163, 74, 0.34);
+      border-radius: 12px;
       padding: 9px 11px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.66rem;
+      font-size: 0.64rem;
       color: #15803d;
       line-height: 1.45;
     }
 
     .dlr-pill strong {
-      display: block;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       color: #021b44;
-      font-size: 0.7rem;
+      font-size: 0.67rem;
+      margin-bottom: 2px;
+    }
+
+    .dlr-code {
+      background: #16a34a;
+      color: #ffffff;
+      font-size: 0.56rem;
+      padding: 1px 6px;
+      border-radius: 999px;
     }
 
     .phone-caption {
       margin-top: 10px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       font-weight: 700;
       color: #7dd3fc;
       letter-spacing: 0.06em;
@@ -1553,10 +1935,10 @@
 
     /* Bottom Connected Journey Status Strip */
     .route-inspector-bar {
-      max-width: 1180px;
+      max-width: 1200px;
       margin: 34px auto 0;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(56, 189, 248, 0.28);
+      border: 1px solid rgba(56, 189, 248, 0.3);
       border-radius: 16px;
       padding: 13px 22px;
       display: flex;
@@ -1565,7 +1947,7 @@
       flex-wrap: wrap;
       gap: 12px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       color: #e0f2fe;
       text-align: left;
     }
@@ -1586,8 +1968,20 @@
     }
 
     .inspector-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
       color: #7dd3fc;
       font-weight: 700;
+    }
+
+    .live-deliv-count {
+      background: rgba(74, 222, 128, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.38);
+      color: #4ade80;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.7rem;
     }
 
     /* ----------------------------------------------------
@@ -2051,21 +2445,28 @@
       }
     }
 
-    @media (max-width: 860px) {
+        @media (max-width: 980px) {
       .telco-pipeline {
         grid-template-columns: 1fr;
-        gap: 28px;
+        gap: 16px;
         justify-items: center;
       }
       .telco-pipeline .fiber-svg,
       .telco-pipeline .conn-port {
         display: none;
       }
+      .mobile-flow-bridge {
+        display: inline-flex;
+      }
       .panel-node,
       .operator-hub-col {
         width: 100%;
         max-width: 440px;
       }
+    }
+
+    @media (max-width: 860px) {
+      
 
       .zigzag-row,
       .zigzag-row.reverse {
@@ -2590,64 +2991,137 @@
 
 
   <!-- ==========================================
-       SECTION 3: CONNECTED PANEL -> OPERATOR -> PHONE PIPELINE
+       SECTION 3: ENHANCED CONNECTED PANEL -> OPERATOR -> PHONE PIPELINE
        ========================================== -->
   <section class="telco-section" id="routes">
     <div class="section-title-wrap">
-      <div class="section-kicker">● END-TO-END DIRECT TELECOM ARCHITECTURE</div>
+      <div class="section-kicker">● LIVE END-TO-END TELECOM DELIVERY SIMULATOR</div>
       <h2 class="section-title">Direct Operator Telco Route Map</h2>
       <p class="section-subtitle">
-        Live connected delivery path — from <strong>Immense / Own Panel</strong> directly through <strong>Tier-1 Operator Binds</strong> straight onto the <strong>User's Phone</strong> in under 2.5 seconds.
+        Watch real packets travel live from <strong>Immense / Own Panel</strong> directly through <strong>Tier-1 Operator Binds</strong> straight onto the <strong>User's Phone</strong> — with instant DLR receipt &amp; &lt;5ms failover.
       </p>
     </div>
 
+    <!-- Live 3-Stage Stepper -->
+    <div class="pipeline-stepper" aria-hidden="true">
+      <div class="step-chip active" id="stepChip1"><span class="step-num">01</span>Immense / Own Panel</div>
+      <span class="step-arrow">──►</span>
+      <div class="step-chip" id="stepChip2"><span class="step-num">02</span>Direct 1-Hop Operator</div>
+      <span class="step-arrow">──►</span>
+      <div class="step-chip" id="stepChip3"><span class="step-num">03</span>User Phone + Live DLR</div>
+    </div>
+
     <div class="telco-pipeline" id="telcoPipeline">
-      <!-- Bright Connected Fiber-Optic Cables SVG (Panel -> Operators -> User Phone) -->
+      <!-- Bright Connected Fiber-Optic Cables + Flying Packet SVG -->
       <svg class="fiber-svg" id="telcoFiberSvg" aria-hidden="true">
+        <defs>
+          <radialGradient id="pktGlowCyan" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1"></stop>
+            <stop offset="45%" stop-color="#38bdf8" stop-opacity="0.9"></stop>
+            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"></stop>
+          </radialGradient>
+          <radialGradient id="pktGlowGreen" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1"></stop>
+            <stop offset="45%" stop-color="#4ade80" stop-opacity="0.95"></stop>
+            <stop offset="100%" stop-color="#4ade80" stop-opacity="0"></stop>
+          </radialGradient>
+          <radialGradient id="pktGlowAmber" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="1"></stop>
+            <stop offset="45%" stop-color="#f59e0b" stop-opacity="0.95"></stop>
+            <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"></stop>
+          </radialGradient>
+        </defs>
+
+        <!-- Zone Flow Labels -->
+        <text id="lblZoneLeft" class="cable-zone-label" x="340" y="24">SMPP / HTTPS ──►</text>
+        <text id="lblZoneRight" class="cable-zone-label" x="840" y="24">DIRECT TELCO ──►</text>
+
         <!-- Left Cables: Immense Panel -> 5 Operators -->
+        <path id="cLHalo0" class="cable-halo"></path>
         <path id="cLBase0" class="cable-track"></path>
         <path id="cLFlow0" class="cable-flow"></path>
+
+        <path id="cLHalo1" class="cable-halo"></path>
         <path id="cLBase1" class="cable-track"></path>
         <path id="cLFlow1" class="cable-flow"></path>
+
+        <path id="cLHalo2" class="cable-halo"></path>
         <path id="cLBase2" class="cable-track"></path>
         <path id="cLFlow2" class="cable-flow"></path>
+
+        <path id="cLHalo3" class="cable-halo"></path>
         <path id="cLBase3" class="cable-track"></path>
         <path id="cLFlow3" class="cable-flow"></path>
+
+        <path id="cLHalo4" class="cable-halo"></path>
         <path id="cLBase4" class="cable-track"></path>
         <path id="cLFlow4" class="cable-flow"></path>
 
         <!-- Right Cables: 5 Operators -> User Phone -->
+        <path id="cRHalo0" class="cable-halo"></path>
         <path id="cRBase0" class="cable-track"></path>
         <path id="cRFlow0" class="cable-flow"></path>
+
+        <path id="cRHalo1" class="cable-halo"></path>
         <path id="cRBase1" class="cable-track"></path>
         <path id="cRFlow1" class="cable-flow"></path>
+
+        <path id="cRHalo2" class="cable-halo"></path>
         <path id="cRBase2" class="cable-track"></path>
         <path id="cRFlow2" class="cable-flow"></path>
+
+        <path id="cRHalo3" class="cable-halo"></path>
         <path id="cRBase3" class="cable-track"></path>
         <path id="cRFlow3" class="cable-flow"></path>
+
+        <path id="cRHalo4" class="cable-halo"></path>
         <path id="cRBase4" class="cable-track"></path>
         <path id="cRFlow4" class="cable-flow"></path>
+
+        <!-- Traveling Luminous Data Packet Orb + Floating Tag -->
+        <g id="flightPacket" opacity="0">
+          <circle id="flightHalo" cx="0" cy="0" r="16" fill="url(#pktGlowCyan)"></circle>
+          <circle id="flightCore" cx="0" cy="0" r="5.2" fill="#ffffff"></circle>
+          <g transform="translate(0, -24)">
+            <rect id="flightTagBg" x="-44" y="-11" width="88" height="20" rx="10" fill="#021b44" stroke="#38bdf8" stroke-width="1.3"></rect>
+            <text id="flightTagText" x="0" y="2.5" text-anchor="middle" fill="#ffffff" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">OTP PACKET</text>
+          </g>
+        </g>
       </svg>
 
-      <!-- STAGE 1: IMMENSE / OWN PANEL -->
+      <!-- STAGE 1: IMMENSE / OWN PANEL CONSOLE -->
       <div class="panel-node" id="panelNode">
         <span class="conn-port right" id="portPanelOut"></span>
-        <div class="panel-step-tag"><span class="live-dot"></span>STEP 01 · SOURCE</div>
+
+        <div class="panel-mode-tabs" role="group" aria-label="Panel Source Mode">
+          <button type="button" class="panel-mode-btn active" data-mode="immense">Immense Panel</button>
+          <button type="button" class="panel-mode-btn" data-mode="own">Own SMPP / API</button>
+        </div>
+
         <div class="panel-brand-row">
           <img class="iss-logo-img" src="" alt="Immense Panel">
           <div>
-            <strong>Immense / Own Panel</strong>
-            <span>DLT Engine · 0.4ms Scrub</span>
+            <strong id="panelTitleText">Immense Smart Panel</strong>
+            <span id="panelSubText">Web Console · 0.4ms DLT Scrub</span>
           </div>
         </div>
-        <p class="panel-desc">
-          Trigger messages from Immense Dashboard, API, or your own SMPP panel — routed with 0 broker hops.
-        </p>
 
+        <div class="panel-protocol-pill">
+          <span class="live-dot"></span>
+          <code id="panelEndpointCode">POST /v1/dispatch · TLS 1.3</code>
+        </div>
+
+        <div class="panel-label-sm">Select Channel Payload</div>
         <div class="panel-channel-pills" role="group" aria-label="Message Channel">
           <button type="button" class="panel-ch-btn active" data-ch="sms">SMS OTP</button>
           <button type="button" class="panel-ch-btn" data-ch="rcs">RCS Card</button>
           <button type="button" class="panel-ch-btn" data-ch="wa">WhatsApp</button>
+        </div>
+
+        <div class="panel-trace-box">
+          <div class="trace-row"><span>DLT Scrub</span><span class="trace-val" id="traceDlt">0.4ms OK</span></div>
+          <div class="trace-row"><span>Active Hop</span><span class="trace-val" id="traceHop">Airtel SMPP</span></div>
+          <div class="trace-row"><span>Live State</span><span class="trace-val" id="traceState">DELIVERED ✓</span></div>
         </div>
 
         <button type="button" class="panel-send-btn" id="sendLiveMsgBtn">
@@ -2658,9 +3132,11 @@
         </button>
       </div>
 
+      <div class="mobile-flow-bridge">↓ DIRECT 1-HOP SMPP / HTTPS ↓</div>
+
       <!-- STAGE 2: DIRECT OPERATOR ROUTES (ATTACHED BOTH SIDES) -->
       <div class="operator-hub-col" id="operatorHubCol">
-        <div class="operator-hub-label">STEP 02 · DIRECT OPERATOR ROUTES (CLICK ANY)</div>
+        <div class="operator-hub-label">STEP 02 · CLICK ANY OPERATOR TO ROUTE LIVE</div>
 
         <div class="op-route-card active" data-idx="0">
           <span class="conn-port left" id="portOpL0"></span>
@@ -2670,6 +3146,7 @@
             <div class="op-info">
               <strong>Airtel Direct SMPP</strong>
               <span>Primary Transactional</span>
+              <div class="op-load-bar"><div class="op-load-fill" style="width: 48%;"></div></div>
             </div>
           </div>
           <div class="op-right">
@@ -2686,6 +3163,7 @@
             <div class="op-info">
               <strong>Jio 5G / 4G Bind</strong>
               <span>Ultra-Low Latency</span>
+              <div class="op-load-bar"><div class="op-load-fill" style="width: 36%;"></div></div>
             </div>
           </div>
           <div class="op-right">
@@ -2702,6 +3180,7 @@
             <div class="op-info">
               <strong>Vi! Priority Route</strong>
               <span>Active Failover Bind</span>
+              <div class="op-load-bar"><div class="op-load-fill" style="width: 29%;"></div></div>
             </div>
           </div>
           <div class="op-right">
@@ -2718,6 +3197,7 @@
             <div class="op-info">
               <strong>BSNL Pan-India</strong>
               <span>Tier-2 &amp; Tier-3 Reach</span>
+              <div class="op-load-bar"><div class="op-load-fill" style="width: 41%;"></div></div>
             </div>
           </div>
           <div class="op-right">
@@ -2734,6 +3214,7 @@
             <div class="op-info">
               <strong>Global Carriers</strong>
               <span>200+ Countries · 800+ Hops</span>
+              <div class="op-load-bar"><div class="op-load-fill" style="width: 34%;"></div></div>
             </div>
           </div>
           <div class="op-right">
@@ -2743,12 +3224,19 @@
         </div>
       </div>
 
-      <!-- STAGE 3: USER'S LIVE SMARTPHONE -->
+      <div class="mobile-flow-bridge">↓ INSTANT HANDSET DELIVERY + DLR ↓</div>
+
+      <!-- STAGE 3: FLAGSHIP USER'S LIVE SMARTPHONE -->
       <div class="user-phone-wrap">
         <div class="user-phone-frame" id="userPhoneFrame">
           <span class="conn-port left" id="portPhoneIn"></span>
           <div class="user-phone-screen">
-            <div class="phone-notch"></div>
+            <div class="phone-top-sys">
+              <span id="phoneClock">9:41</span>
+              <div class="phone-island"></div>
+              <span class="phone-sys-icons">5G ▮▮▮</span>
+            </div>
+
             <div class="phone-status-row">
               <span>+91 98***412</span>
               <span class="phone-carrier-pill" id="phoneCarrierBadge">AIRTEL 5G</span>
@@ -2759,20 +3247,33 @@
                 <span class="phone-msg-sender"><span class="phone-verified">✓</span><span id="phoneSenderName">HDFCBK</span></span>
                 <span class="phone-msg-ch" id="phoneChannelTag">SMS OTP</span>
               </div>
+              <div class="phone-rcs-banner" id="phoneRcsBanner">
+                <small>VERIFIED GOOGLE RCS CARD</small>
+                <span id="phoneRcsHeadline">Winter Luxe Drop · 50% OFF</span>
+              </div>
               <div class="phone-msg-body" id="phoneMsgBody">
                 Your OTP for INR 24,500 at Amazon Pay is <strong>482910</strong>. Valid for 10 mins.
               </div>
+              <div class="phone-msg-actions">
+                <span class="phone-action-chip" id="phoneActionChip">Copy 482910</span>
+                <span class="phone-action-meta" id="phoneActionMeta">Now · ✓✓</span>
+              </div>
+            </div>
+
+            <div class="phone-prev-msg">
+              <span id="phonePrevSender">Prev: ICICIB · OTP</span>
+              <span id="phonePrevMeta">1.24s ✓</span>
             </div>
 
             <div class="phone-dlr-receipt">
               <div class="dlr-pill">
-                <strong id="dlrTitle">✓ DELIVERED TO HANDSET</strong>
+                <strong><span id="dlrTitle">✓ DELIVERED TO HANDSET</span><span class="dlr-code">200 OK</span></strong>
                 <span id="dlrDetail">Route: Airtel Direct · 1.38s · DLT OK</span>
               </div>
             </div>
           </div>
         </div>
-        <div class="phone-caption">STEP 03 · USER'S PHONE</div>
+        <div class="phone-caption">STEP 03 · USER'S LIVE HANDSET</div>
       </div>
     </div>
 
@@ -2780,9 +3281,12 @@
     <div class="route-inspector-bar">
       <div class="inspector-left">
         <span class="failover-dot" id="inspectorDot"></span>
-        <span id="inspectorText">CONNECTED PATH: Immense Panel ──► Airtel Direct SMPP (1-Hop) ──► User Handset (+91 98***412) in 1.38s</span>
+        <span id="inspectorText">CONNECTED PATH: Immense Smart Panel ──► Airtel Direct SMPP (1-Hop) ──► User Handset (+91 98***412) in 1.38s</span>
       </div>
-      <div class="inspector-right" id="inspectorRight">100% DELIVERED · 0 HOPS</div>
+      <div class="inspector-right">
+        <span id="inspectorRight">DELIVERED VIA AIRTEL 5G ✓</span>
+        <span class="live-deliv-count" id="liveDelivCount">TODAY: 1,428,904</span>
+      </div>
     </div>
   </section>
 
@@ -3716,7 +4220,7 @@
   </script>
 
   <!-- ==========================================
-       CONNECTED PANEL -> OPERATOR -> PHONE ENGINE
+       ENHANCED LIVE PACKET-FLIGHT TELECOM ENGINE
        ========================================== -->
   <script>
     (function() {
@@ -3725,6 +4229,7 @@
       const svg = document.getElementById("telcoFiberSvg");
       if (!section || !pipeline || !svg) return;
 
+      const panelNode = document.getElementById("panelNode");
       const portPanelOut = document.getElementById("portPanelOut");
       const portPhoneIn = document.getElementById("portPhoneIn");
       const phoneFrame = document.getElementById("userPhoneFrame");
@@ -3732,13 +4237,40 @@
       const phoneCarrierBadge = document.getElementById("phoneCarrierBadge");
       const phoneSenderName = document.getElementById("phoneSenderName");
       const phoneChannelTag = document.getElementById("phoneChannelTag");
+      const phoneRcsBanner = document.getElementById("phoneRcsBanner");
+      const phoneRcsHeadline = document.getElementById("phoneRcsHeadline");
       const phoneMsgBody = document.getElementById("phoneMsgBody");
+      const phoneActionChip = document.getElementById("phoneActionChip");
+      const phoneActionMeta = document.getElementById("phoneActionMeta");
+      const phonePrevSender = document.getElementById("phonePrevSender");
+      const phonePrevMeta = document.getElementById("phonePrevMeta");
       const dlrTitle = document.getElementById("dlrTitle");
       const dlrDetail = document.getElementById("dlrDetail");
       const inspectorText = document.getElementById("inspectorText");
       const inspectorRight = document.getElementById("inspectorRight");
+      const liveDelivCount = document.getElementById("liveDelivCount");
       const sendBtn = document.getElementById("sendLiveMsgBtn");
       const failoverBtn = document.getElementById("failoverSimBtn");
+
+      const panelTitleText = document.getElementById("panelTitleText");
+      const panelSubText = document.getElementById("panelSubText");
+      const panelEndpointCode = document.getElementById("panelEndpointCode");
+      const traceDlt = document.getElementById("traceDlt");
+      const traceHop = document.getElementById("traceHop");
+      const traceState = document.getElementById("traceState");
+
+      const step1 = document.getElementById("stepChip1");
+      const step2 = document.getElementById("stepChip2");
+      const step3 = document.getElementById("stepChip3");
+
+      const flightPacket = document.getElementById("flightPacket");
+      const flightHalo = document.getElementById("flightHalo");
+      const flightTagBg = document.getElementById("flightTagBg");
+      const flightTagText = document.getElementById("flightTagText");
+      const lblZoneLeft = document.getElementById("lblZoneLeft");
+      const lblZoneRight = document.getElementById("lblZoneRight");
+
+      const modeBtns = Array.from(document.querySelectorAll(".panel-mode-btn"));
       const chBtns = Array.from(document.querySelectorAll(".panel-ch-btn"));
       const opCards = Array.from(document.querySelectorAll(".op-route-card"));
 
@@ -3752,27 +4284,46 @@
 
       const templates = {
         sms: [
-          { sender: "HDFCBK", tag: "SMS OTP", body: "Your OTP for INR 24,500 at Amazon Pay is <strong>482910</strong>. Valid for 10 mins." },
-          { sender: "ICICIB", tag: "SMS OTP", body: "Use verification code <strong>739104</strong> to authorize UPI AutoPay. Do not share." },
-          { sender: "MYNTRA", tag: "DLT SMS", body: "Order <strong>#MN9821</strong> is Out for Delivery! Share PIN <strong>6042</strong> with agent." }
+          { sender: "HDFCBK", tag: "SMS OTP", pkt: "OTP · 482910", chip: "Copy 482910", meta: "Just now · DLT ✓", body: "Your OTP for INR 24,500 at Amazon Pay is <strong>482910</strong>. Valid for 10 mins." },
+          { sender: "ICICIB", tag: "SMS OTP", pkt: "OTP · 739104", chip: "Copy 739104", meta: "Just now · DLT ✓", body: "Use verification code <strong>739104</strong> to authorize UPI AutoPay. Do not share." },
+          { sender: "MYNTRA", tag: "DLT SMS", pkt: "PIN · 6042",   chip: "Copy 6042",   meta: "Just now · DLT ✓", body: "Order <strong>#MN9821</strong> is Out for Delivery! Share PIN <strong>6042</strong> with agent." }
         ],
         rcs: [
-          { sender: "Myntra Luxe", tag: "GOOGLE RCS", body: "<strong>Verified Brand Offer:</strong> Winter Drop 50% OFF · Tap below to shop instantly." },
-          { sender: "HDFC Bank",   tag: "GOOGLE RCS", body: "<strong>Pre-Approved ₹5,00,000</strong> limit upgrade ready. 1-Tap activate inside RCS." },
-          { sender: "IndiGo Air",  tag: "GOOGLE RCS", body: "<strong>Flight 6E-204 Boarding:</strong> Gate 14B · Seat 12A · Tap for QR Boarding Pass." }
+          { sender: "Myntra Luxe", tag: "GOOGLE RCS", pkt: "RCS CARD", headline: "Winter Luxe Drop · 50% OFF", chip: "Shop Offer ↗", meta: "Verified · ✓✓", body: "Tap to unlock instant VIP member checkout inside native Messages." },
+          { sender: "HDFC Bank",   tag: "GOOGLE RCS", pkt: "RCS CARD", headline: "Pre-Approved ₹5,00,000 Limit", chip: "Activate 1-Tap", meta: "Verified · ✓✓", body: "Zero paperwork limit upgrade ready for your Diners Club card." },
+          { sender: "IndiGo Air",  tag: "GOOGLE RCS", pkt: "RCS PASS", headline: "Flight 6E-204 · Gate 14B", chip: "Open QR Pass", meta: "Verified · ✓✓", body: "Boarding starts in 25 mins · Seat 12A · Live terminal alerts active." }
         ],
         wa: [
-          { sender: "Nykaa Official", tag: "WHATSAPP API", body: "Hi Priya! Checkout your bag with <strong>15% OFF</strong> via 1-Tap WhatsApp UPI Pay." },
-          { sender: "Apollo 24|7",    tag: "WHATSAPP API", body: "Appointment with <strong>Dr. Mehta</strong> confirmed today at 4:30 PM · Token #A14." },
-          { sender: "BlueDart",       tag: "WHATSAPP API", body: "Shipment <strong>#BD7894</strong> arriving today! Tap to open live courier tracking map." }
+          { sender: "Nykaa Official", tag: "WHATSAPP API", pkt: "WA PAY",   chip: "Pay via UPI ↗", meta: "Read · ✓✓", body: "Hi Priya! Complete your checkout with <strong>15% OFF</strong> via 1-Tap WhatsApp UPI Pay." },
+          { sender: "Apollo 24|7",    tag: "WHATSAPP API", pkt: "WA ALERT", chip: "View Token",    meta: "Read · ✓✓", body: "Appointment with <strong>Dr. Mehta</strong> confirmed today at 4:30 PM · Token #A14." },
+          { sender: "BlueDart",       tag: "WHATSAPP API", pkt: "WA TRACK", chip: "Track Live ↗",  meta: "Read · ✓✓", body: "Shipment <strong>#BD7894</strong> arriving today! Tap to open live courier tracking map." }
         ]
       };
 
       let activeOp = 0;
       let activeCh = "sms";
+      let panelMode = "immense";
       let msgSeq = 0;
+      let delivTotal = 1428904;
+      let flightToken = 0;
       let simRunning = false;
       let inView = false;
+      let lastSenderSummary = "ICICIB · OTP";
+      let lastLatSummary = "1.24s ✓";
+
+      function setStepper(stage) {
+        [step1, step2, step3].forEach((el) => el.classList.remove("active", "done"));
+        if (stage === 1) {
+          step1.classList.add("active");
+        } else if (stage === 2) {
+          step1.classList.add("done");
+          step2.classList.add("active");
+        } else if (stage === 3) {
+          step1.classList.add("done");
+          step2.classList.add("done");
+          step3.classList.add("done");
+        }
+      }
 
       function getPt(el, baseRect) {
         const r = el.getBoundingClientRect();
@@ -3791,80 +4342,224 @@
       }
 
       function drawCables() {
-        if (window.innerWidth <= 860) return;
+        if (window.innerWidth <= 980) return;
         const rect = pipeline.getBoundingClientRect();
         if (rect.width < 100) return;
         svg.setAttribute("viewBox", "0 0 " + rect.width.toFixed(0) + " " + rect.height.toFixed(0));
 
         const pPanel = getPt(portPanelOut, rect);
         const pPhone = getPt(portPhoneIn, rect);
+        let opLeftX = pPanel.x + 120;
+        let opRightX = pPhone.x - 120;
 
         for (let i = 0; i < 5; i++) {
           const pL = getPt(document.getElementById("portOpL" + i), rect);
           const pR = getPt(document.getElementById("portOpR" + i), rect);
+          if (i === 0) {
+            opLeftX = pL.x;
+            opRightX = pR.x;
+          }
 
           const dL = curve(pPanel, pL);
           const dR = curve(pR, pPhone);
 
+          document.getElementById("cLHalo" + i).setAttribute("d", dL);
           document.getElementById("cLBase" + i).setAttribute("d", dL);
           document.getElementById("cLFlow" + i).setAttribute("d", dL);
+
+          document.getElementById("cRHalo" + i).setAttribute("d", dR);
           document.getElementById("cRBase" + i).setAttribute("d", dR);
           document.getElementById("cRFlow" + i).setAttribute("d", dR);
         }
+
+        lblZoneLeft.setAttribute("x", ((pPanel.x + opLeftX) * 0.5).toFixed(0));
+        lblZoneRight.setAttribute("x", ((opRightX + pPhone.x) * 0.5).toFixed(0));
       }
 
       function clearCableStates() {
         for (let i = 0; i < 5; i++) {
-          opCards[i].classList.remove("active", "warn", "boost");
+          opCards[i].classList.remove("active", "warn", "boost", "transit-hit");
           const st = document.getElementById("opState" + i);
           if (st) st.textContent = "● LIVE";
-          ["cLBase", "cLFlow", "cRBase", "cRFlow"].forEach((p) => {
+          ["cLHalo", "cLBase", "cLFlow", "cRHalo", "cRBase", "cRFlow"].forEach((p) => {
             document.getElementById(p + i).classList.remove("active", "warn", "boost");
           });
         }
       }
 
-      function deliverToPhone(opIdx, isFailover) {
+      function placePacket(x, y) {
+        flightPacket.setAttribute("transform", "translate(" + x.toFixed(1) + "," + y.toFixed(1) + ")");
+      }
+
+      function animatePath(pathEl, durationMs, token, fromT, toT, onDone) {
+        const totalLen = pathEl.getTotalLength();
+        if (!totalLen || window.innerWidth <= 980) {
+          setTimeout(() => { if (token === flightToken) onDone(); }, Math.min(durationMs, 260));
+          return;
+        }
+        const start = performance.now();
+        function step(now) {
+          if (token !== flightToken) return;
+          const raw = Math.min(1, (now - start) / durationMs);
+          // Smooth easeInOutCubic
+          const eased = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+          const dist = totalLen * (fromT + (toT - fromT) * eased);
+          const pt = pathEl.getPointAtLength(dist);
+          placePacket(pt.x, pt.y);
+          if (raw < 1) {
+            requestAnimationFrame(step);
+          } else {
+            onDone();
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      function renderDeliveredMessage(opIdx, tpl, isFailover) {
+        const op = operators[opIdx];
+        phonePrevSender.textContent = "Prev: " + lastSenderSummary;
+        phonePrevMeta.textContent = lastLatSummary;
+
+        phoneMsgCard.classList.add("entering");
+        setTimeout(() => {
+          phoneMsgCard.classList.remove("ch-sms", "ch-rcs", "ch-wa");
+          phoneMsgCard.classList.add("ch-" + activeCh);
+
+          phoneCarrierBadge.textContent = op.short;
+          phoneSenderName.textContent = tpl.sender;
+          phoneChannelTag.textContent = tpl.tag;
+          phoneMsgBody.innerHTML = tpl.body;
+          phoneActionChip.textContent = tpl.chip;
+          phoneActionMeta.textContent = tpl.meta;
+
+          if (activeCh === "rcs" && tpl.headline) {
+            phoneRcsHeadline.textContent = tpl.headline;
+            phoneRcsBanner.style.display = "block";
+          } else {
+            phoneRcsBanner.style.display = "none";
+          }
+
+          dlrTitle.textContent = isFailover ? "⚡ FAILOVER DELIVERED (3.8ms)" : "✓ DELIVERED TO HANDSET";
+          dlrDetail.textContent = "Route: " + op.name + " · " + op.lat + " · DLT OK";
+
+          lastSenderSummary = tpl.sender + " · " + tpl.tag.split(" ")[0];
+          lastLatSummary = op.lat + " ✓";
+
+          delivTotal += 1;
+          liveDelivCount.textContent = "TODAY: " + delivTotal.toLocaleString("en-IN");
+
+          phoneMsgCard.classList.remove("entering");
+          phoneFrame.classList.add("pulse-hit");
+          portPhoneIn.classList.add("port-hit");
+          setTimeout(() => {
+            phoneFrame.classList.remove("pulse-hit");
+            portPhoneIn.classList.remove("port-hit");
+          }, 720);
+        }, 120);
+      }
+
+      function launchConnectedFlight(opIdx, isFailover) {
+        flightToken++;
+        const token = flightToken;
         const op = operators[opIdx];
         const list = templates[activeCh];
         const tpl = list[msgSeq % list.length];
         msgSeq++;
 
-        phoneMsgCard.classList.add("entering");
-        setTimeout(() => {
-          phoneCarrierBadge.textContent = op.short;
-          phoneSenderName.textContent = tpl.sender;
-          phoneChannelTag.textContent = tpl.tag;
-          phoneMsgBody.innerHTML = tpl.body;
-          dlrTitle.textContent = isFailover ? "⚡ FAILOVER DELIVERED (3.8ms)" : "✓ DELIVERED TO HANDSET";
-          dlrDetail.textContent = "Route: " + op.name + " · " + op.lat + " · DLT OK";
+        const sourceLabel = panelMode === "immense" ? "Immense Smart Panel" : "Own SMPP / API Panel";
 
-          phoneMsgCard.classList.remove("entering");
-          phoneFrame.classList.add("pulse-hit");
-          setTimeout(() => phoneFrame.classList.remove("pulse-hit"), 700);
-        }, 180);
+        // Step 1: Launch from Panel
+        setStepper(1);
+        panelNode.classList.add("dispatch-glow");
+        portPanelOut.classList.add("port-flash");
+        traceDlt.textContent = "0.4ms OK";
+        traceHop.textContent = op.short;
+        traceState.classList.remove("warn");
+        traceState.textContent = "DISPATCHING...";
+
+        flightHalo.setAttribute("fill", isFailover ? "url(#pktGlowGreen)" : "url(#pktGlowCyan)");
+        flightTagBg.setAttribute("stroke", isFailover ? "#4ade80" : "#38bdf8");
+        flightTagText.textContent = isFailover ? "REROUTE 3.8ms" : tpl.pkt;
+        flightPacket.setAttribute("opacity", window.innerWidth > 980 ? "1" : "0");
+
+        const leftPath = document.getElementById("cLBase" + opIdx);
+        const rightPath = document.getElementById("cRBase" + opIdx);
+
+        animatePath(leftPath, 420, token, 0, 1, () => {
+          panelNode.classList.remove("dispatch-glow");
+          portPanelOut.classList.remove("port-flash");
+
+          // Step 2: Operator Transit Hit
+          setStepper(2);
+          opCards[opIdx].classList.add("transit-hit");
+          const stEl = document.getElementById("opState" + opIdx);
+          if (stEl && !isFailover) stEl.textContent = "⚡ ROUTING";
+          traceState.textContent = "CARRIER BIND...";
+
+          setTimeout(() => {
+            if (token !== flightToken) return;
+            animatePath(rightPath, 430, token, 0, 1, () => {
+              opCards[opIdx].classList.remove("transit-hit");
+              if (stEl && !isFailover) stEl.textContent = "● LIVE";
+              flightPacket.setAttribute("opacity", "0");
+
+              // Step 3: Delivered to User's Smartphone
+              setStepper(3);
+              traceState.textContent = "DELIVERED ✓";
+              renderDeliveredMessage(opIdx, tpl, isFailover);
+
+              inspectorText.textContent = (isFailover
+                ? "AUTO-FAILOVER (3.8ms): Airtel congested ──► Switched to " + op.name + " ──► Delivered to User Phone!"
+                : "CONNECTED PATH: " + sourceLabel + " ──► " + op.name + " (" + op.hops + ") ──► User Phone (+91 98***412) in " + op.lat);
+              inspectorRight.textContent = isFailover ? "0 MESSAGES DROPPED ✓" : "DELIVERED VIA " + op.short + " ✓";
+            });
+          }, 60);
+        });
       }
 
-      function selectRoute(idx, triggerDelivery) {
+      function selectRoute(idx, triggerFlight) {
         if (simRunning) return;
         activeOp = idx;
         clearCableStates();
 
         opCards[idx].classList.add("active");
-        ["cLBase", "cLFlow", "cRBase", "cRFlow"].forEach((p) => {
+        ["cLHalo", "cLBase", "cLFlow", "cRHalo", "cRBase", "cRFlow"].forEach((p) => {
           document.getElementById(p + idx).classList.add("active");
         });
 
         const op = operators[idx];
-        inspectorText.textContent = "CONNECTED PATH: Immense / Own Panel ──► " + op.name + " (" + op.hops + ") ──► User Phone (+91 98***412) in " + op.lat;
-        inspectorRight.textContent = "DELIVERED VIA " + op.short + " ✓";
+        const sourceLabel = panelMode === "immense" ? "Immense Smart Panel" : "Own SMPP / API Panel";
+        traceHop.textContent = op.short;
 
-        if (triggerDelivery) {
-          deliverToPhone(idx, false);
+        if (triggerFlight) {
+          launchConnectedFlight(idx, false);
+        } else {
+          setStepper(3);
+          inspectorText.textContent = "CONNECTED PATH: " + sourceLabel + " ──► " + op.name + " (" + op.hops + ") ──► User Phone (+91 98***412) in " + op.lat;
+          inspectorRight.textContent = "DELIVERED VIA " + op.short + " ✓";
         }
       }
 
-      // Click Operator Cards
+      // Panel Mode Switcher (Immense Panel vs Own SMPP / API)
+      modeBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          modeBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          panelMode = btn.getAttribute("data-mode");
+          if (panelMode === "immense") {
+            panelTitleText.textContent = "Immense Smart Panel";
+            panelSubText.textContent = "Web Console · 0.4ms DLT Scrub";
+            panelEndpointCode.textContent = "POST /v1/dispatch · TLS 1.3";
+          } else {
+            panelTitleText.textContent = "Your Own SMPP / API";
+            panelSubText.textContent = "SMPP v3.4 Bind · Direct Webhook";
+            panelEndpointCode.textContent = "bind_transceiver :2775 · 0 Hops";
+          }
+          selectRoute(activeOp, true);
+        });
+      });
+
+      // Click Operator Cards -> Launch Live Packet Through Selected Operator
       opCards.forEach((card, i) => {
         card.addEventListener("click", () => selectRoute(i, true));
       });
@@ -3886,39 +4581,48 @@
         selectRoute(nextOp, true);
       });
 
-      // Click "Simulate <5ms Failover"
+      // Click "Simulate <5ms Carrier Failover" (Watch Packet Bounce Airtel -> Jio!)
       failoverBtn.addEventListener("click", () => {
         if (simRunning) return;
         simRunning = true;
+        flightToken++;
+        const token = flightToken;
         clearCableStates();
 
         failoverBtn.classList.add("running");
-        failoverBtn.textContent = "⚡ Rerouting Airtel → Jio (3.8ms)...";
+        failoverBtn.textContent = "⚡ Testing Airtel → Jio (3.8ms)...";
+        setStepper(1);
+        traceState.classList.add("warn");
+        traceState.textContent = "AIRTEL CONGESTED!";
 
-        // Mark Airtel (0) congested
+        // Start flying toward Airtel (0)
+        ["cLBase0", "cLFlow0", "cRBase0", "cRFlow0"].forEach((id) => document.getElementById(id).classList.add("warn"));
         opCards[0].classList.add("warn");
         document.getElementById("opState0").textContent = "⚠ CONGESTED";
-        ["cLBase0", "cLFlow0", "cRBase0", "cRFlow0"].forEach((id) => {
-          document.getElementById(id).classList.add("warn");
+
+        flightHalo.setAttribute("fill", "url(#pktGlowAmber)");
+        flightTagBg.setAttribute("stroke", "#f59e0b");
+        flightTagText.textContent = "⚠ CONGESTED";
+        flightPacket.setAttribute("opacity", window.innerWidth > 980 ? "1" : "0");
+
+        const airtelPath = document.getElementById("cLBase0");
+        animatePath(airtelPath, 340, token, 0, 0.78, () => {
+          // Instant 3.8ms Reroute onto Jio 5G (1)!
+          opCards[1].classList.add("boost");
+          document.getElementById("opState1").textContent = "⚡ REROUTED";
+          ["cLHalo1", "cLBase1", "cLFlow1", "cRHalo1", "cRBase1", "cRFlow1"].forEach((id) => {
+            document.getElementById(id).classList.add("boost");
+          });
+
+          launchConnectedFlight(1, true);
+
+          setTimeout(() => {
+            simRunning = false;
+            failoverBtn.classList.remove("running");
+            failoverBtn.innerHTML = "↻ Simulate &lt;5ms Carrier Failover";
+            selectRoute(0, false);
+          }, 4200);
         });
-
-        // Instantly reroute & boost Jio (1) to User Phone
-        opCards[1].classList.add("boost");
-        document.getElementById("opState1").textContent = "⚡ REROUTED";
-        ["cLBase1", "cLFlow1", "cRBase1", "cRFlow1"].forEach((id) => {
-          document.getElementById(id).classList.add("boost");
-        });
-
-        deliverToPhone(1, true);
-        inspectorText.textContent = "AUTO-FAILOVER (3.8ms): Airtel congested ──► Panel instantly switched to Jio 5G Bind ──► Delivered to User Phone!";
-        inspectorRight.textContent = "0 MESSAGES DROPPED ✓";
-
-        setTimeout(() => {
-          simRunning = false;
-          failoverBtn.classList.remove("running");
-          failoverBtn.innerHTML = "↻ Simulate &lt;5ms Carrier Failover";
-          selectRoute(0, false);
-        }, 4200);
       });
 
       // Gentle Auto-Demo Cycle while visible in viewport
@@ -3926,7 +4630,7 @@
         if (!inView || simRunning) return;
         const nextIdx = (activeOp + 1) % 3;
         selectRoute(nextIdx, true);
-      }, 4200);
+      }, 4800);
 
       // Pause off-screen & redraw cables cleanly on view/resize
       if ("IntersectionObserver" in window) {
