@@ -5395,19 +5395,52 @@
         } else {
           infoCol.classList.add("switching");
           visualCol.classList.add("switching");
-          setTimeout(apply, 140);
+          setTimeout(apply, 90);
         }
+      }
+
+      const sectorOrder = ["realestate", "fintech", "ecommerce", "media", "logistics", "education", "travel"];
+      let currentIdx = 0;
+      let secInView = true;
+      let isPaused = false;
+
+      function activateByIndex(idx, immediate) {
+        currentIdx = (idx + sectorOrder.length) % sectorOrder.length;
+        const key = sectorOrder[currentIdx];
+        tabs.forEach((b) => b.classList.toggle("active", b.getAttribute("data-sector") === key));
+        renderSector(key, immediate);
       }
 
       tabs.forEach((btn) => {
         btn.addEventListener("click", () => {
-          tabs.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          renderSector(btn.getAttribute("data-sector"), false);
+          const idx = sectorOrder.indexOf(btn.getAttribute("data-sector"));
+          if (idx !== -1) activateByIndex(idx, false);
         });
       });
 
-      renderSector("realestate", true);
+      // Pause gently when user hovers over the center preview to read
+      const previewBox = document.querySelector(".sector-center-preview");
+      if (previewBox) {
+        previewBox.addEventListener("mouseenter", () => { isPaused = true; });
+        previewBox.addEventListener("mouseleave", () => { isPaused = false; });
+      }
+
+      // Auto-pause off-screen for 60 FPS performance
+      const secEl = document.getElementById("industries");
+      if (secEl && "IntersectionObserver" in window) {
+        const obs = new IntersectionObserver((entries) => {
+          secInView = entries[0].isIntersecting;
+        }, { threshold: 0.1 });
+        obs.observe(secEl);
+      }
+
+      // Automatic 1-second cycle across all 7 sectors
+      setInterval(() => {
+        if (!secInView || isPaused) return;
+        activateByIndex(currentIdx + 1, false);
+      }, 1000);
+
+      activateByIndex(0, true);
     })();
   </script>
 </body>
