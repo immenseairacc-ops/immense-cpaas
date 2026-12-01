@@ -2143,56 +2143,81 @@
       gap: 14px;
     }
 
+    /* Crisp Geometric 6-Sided Hexagon Sector Buttons (Honeycomb Stagger) */
     .sector-tab-btn {
+      position: relative;
       width: 100%;
+      min-height: 64px;
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 15px 16px;
-      border-radius: 18px;
-      background: #f5f8fd;
-      border: 1.5px solid rgba(2, 27, 68, 0.09);
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 30px;
+      border: none;
+      background: #cbd8ee;
       color: #021b44;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 800;
-      text-align: left;
+      text-align: center;
       cursor: pointer;
-      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      clip-path: polygon(11% 0%, 89% 0%, 100% 50%, 89% 100%, 11% 100%, 0% 50%);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.22s ease, color 0.22s ease;
+    }
+
+    /* Inner Hexagon Face for Crisp 6-Sided Border Effect */
+    .sector-tab-btn::before {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      background: #f5f9ff;
+      clip-path: polygon(11% 0%, 89% 0%, 100% 50%, 89% 100%, 11% 100%, 0% 50%);
+      z-index: 0;
+      transition: background 0.22s ease;
+    }
+
+    .sector-tab-btn > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Subtle Honeycomb Offset on Desktop */
+    .sector-side-col:first-child .sector-tab-btn:nth-child(even) {
+      transform: translateX(-12px);
+    }
+    .sector-side-col:last-child .sector-tab-btn:nth-child(even) {
+      transform: translateX(12px);
     }
 
     .sector-tab-btn .stab-label {
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      line-height: 1.25;
+      justify-content: center;
+      gap: 7px;
+      line-height: 1.2;
     }
 
     .sector-tab-btn .stab-arrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.78rem;
-      opacity: 0.35;
-      flex-shrink: 0;
-      transition: transform 0.2s ease, opacity 0.2s ease;
+      display: none;
     }
 
     .sector-tab-btn:hover {
-      background: #eaf2ff;
-      border-color: rgba(2, 27, 68, 0.26);
-      transform: translateY(-2px);
+      background: #38bdf8;
+      transform: scale(1.04) !important;
+    }
+
+    .sector-tab-btn:hover::before {
+      background: #eaf3ff;
     }
 
     .sector-tab-btn.active {
-      background: #021b44;
+      background: #38bdf8;
       color: #ffffff;
-      border-color: #021b44;
-      box-shadow: 0 14px 30px rgba(2, 27, 68, 0.22);
+      transform: scale(1.06) !important;
     }
 
-    .sector-tab-btn.active .stab-arrow {
-      opacity: 1;
-      color: #38bdf8;
+    .sector-tab-btn.active::before {
+      background: linear-gradient(135deg, #0b2d6b 0%, #021b44 100%);
     }
 
     /* CENTER HERO PREVIEW STAGE */
@@ -2459,6 +2484,10 @@
       }
       .sector-center-preview {
         order: 3;
+      }
+      .sector-side-col:first-child .sector-tab-btn:nth-child(even),
+      .sector-side-col:last-child .sector-tab-btn:nth-child(even) {
+        transform: none;
       }
     }
 
