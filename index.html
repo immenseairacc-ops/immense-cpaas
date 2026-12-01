@@ -1088,11 +1088,11 @@
 
     /* 3-Column Connected Pipeline: Immense Panel -> Direct Operators -> User Phone */
     .telco-pipeline {
-      max-width: 1200px;
+      max-width: 1260px;
       margin: 34px auto 0;
       position: relative;
       display: grid;
-      grid-template-columns: 282px 306px 274px;
+      grid-template-columns: 344px 294px 268px;
       justify-content: space-between;
       align-items: center;
       min-height: 486px;
@@ -1241,124 +1241,299 @@
       color: #7dd3fc;
     }
 
-    /* STAGE 1: IMMENSE / OWN PANEL CONSOLE CARD */
-    .panel-node {
+    /* STAGE 1: REALISTIC LAPTOP SCREEN WITH LIVE CPaaS DATA */
+    .laptop-stage-wrap {
       position: relative;
       z-index: 5;
-      background: linear-gradient(155deg, #0e3880 0%, #041d4a 100%);
-      border: 1.8px solid rgba(56, 189, 248, 0.48);
-      border-radius: 22px;
-      padding: 20px 19px;
-      text-align: left;
-      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 344px;
+    }
+
+    .laptop-lid {
+      position: relative;
+      width: 320px;
+      background: linear-gradient(155deg, #1b3668 0%, #08152b 100%);
+      border: 2px solid rgba(56, 189, 248, 0.52);
+      border-bottom: none;
+      border-radius: 17px 17px 5px 5px;
+      padding: 15px 9px 9px;
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.22);
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .panel-node.dispatch-glow {
+    .laptop-lid::before {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 6px rgba(56, 189, 248, 0.8);
+    }
+
+    .laptop-lid.dispatch-glow {
       border-color: #7dd3fc;
-      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.42), 0 0 32px rgba(56, 189, 248, 0.34);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.48), 0 0 36px rgba(56, 189, 248, 0.42);
+    }
+
+    .laptop-display {
+      background: linear-gradient(180deg, #061c42 0%, #03112b 100%);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      border-radius: 9px;
+      overflow: hidden;
+      text-align: left;
+    }
+
+    .laptop-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 9px;
+      background: rgba(2, 14, 36, 0.92);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+    }
+
+    .laptop-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .laptop-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+
+    .laptop-dots span:nth-child(1) { background: #f87171; }
+    .laptop-dots span:nth-child(2) { background: #fbbf24; }
+    .laptop-dots span:nth-child(3) { background: #4ade80; }
+
+    .laptop-url-bar {
+      flex: 1;
+      min-width: 0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.56rem;
+      color: #bae6fd;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .laptop-live-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.54rem;
+      font-weight: 800;
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      padding: 1px 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .laptop-body {
+      padding: 10px 10px 11px;
+    }
+
+    .laptop-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .laptop-brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .laptop-brand-mini img {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #ffffff;
+      padding: 1.5px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .laptop-brand-mini strong {
+      display: block;
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.1;
+      white-space: nowrap;
+    }
+
+    .laptop-brand-mini span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.56rem;
+      color: #7dd3fc;
+      display: block;
+      white-space: nowrap;
     }
 
     .panel-mode-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 11px;
-      background: rgba(2, 18, 46, 0.62);
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      margin-bottom: 14px;
+      display: inline-flex;
+      gap: 2px;
+      padding: 2px;
+      border-radius: 7px;
+      background: rgba(2, 14, 36, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.22);
+      flex-shrink: 0;
     }
 
     .panel-mode-btn {
       border: none;
       background: transparent;
-      color: rgba(224, 242, 254, 0.68);
+      color: rgba(224, 242, 254, 0.65);
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.66rem;
+      font-size: 0.56rem;
       font-weight: 700;
-      padding: 6px 6px;
-      border-radius: 8px;
+      padding: 4px 6px;
+      border-radius: 5px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
     .panel-mode-btn.active {
       background: #ffffff;
       color: #021b44;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
     }
 
-    .panel-brand-row {
+    /* Live Telemetry KPI Tiles Inside Laptop Screen */
+    .laptop-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 9px;
+    }
+
+    .laptop-kpi-tile {
+      background: rgba(14, 47, 106, 0.52);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+      border-radius: 8px;
+      padding: 6px 6px;
+    }
+
+    .laptop-kpi-tile small {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.52rem;
+      font-weight: 700;
+      color: rgba(186, 230, 253, 0.72);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .laptop-kpi-tile strong {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .laptop-kpi-tile.green strong {
+      color: #4ade80;
+    }
+
+    /* Live Throughput Bars + Rolling Stream Inside Laptop */
+    .laptop-live-panel {
+      background: rgba(2, 14, 36, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.18);
+      border-radius: 9px;
+      padding: 7px 8px;
+      margin-bottom: 9px;
+    }
+
+    .laptop-chart-head {
       display: flex;
       align-items: center;
-      gap: 11px;
-      margin-bottom: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .panel-brand-row img {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: #ffffff;
-      padding: 2px;
-      object-fit: contain;
-      flex-shrink: 0;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.24);
-    }
-
-    .panel-brand-row strong {
-      display: block;
-      font-family: 'Archivo', sans-serif;
-      font-size: 1rem;
-      font-weight: 900;
-      color: #ffffff;
-      line-height: 1.15;
-    }
-
-    .panel-brand-row span {
+      justify-content: space-between;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
+      font-size: 0.56rem;
       color: #7dd3fc;
-      font-weight: 600;
+      margin-bottom: 6px;
     }
 
-    .panel-protocol-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      width: 100%;
-      background: rgba(2, 18, 46, 0.58);
-      border: 1px solid rgba(56, 189, 248, 0.22);
-      border-radius: 9px;
-      padding: 7px 10px;
-      margin-bottom: 12px;
+    .laptop-mini-bars {
+      display: grid;
+      grid-template-columns: repeat(14, 1fr);
+      align-items: end;
+      gap: 3px;
+      height: 28px;
+      margin-bottom: 7px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .mini-bar {
+      background: linear-gradient(180deg, #38bdf8 0%, #1d4ed8 100%);
+      border-radius: 2px 2px 0 0;
+      min-height: 4px;
+      transition: height 0.45s ease, background 0.25s ease;
+    }
+
+    .mini-bar.peak {
+      background: linear-gradient(180deg, #4ade80 0%, #0284c7 100%);
+    }
+
+    .laptop-stream-log {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.67rem;
-      color: #bae6fd;
+      font-size: 0.57rem;
+      line-height: 1.5;
+      color: rgba(224, 242, 254, 0.8);
     }
 
-    .panel-protocol-pill code {
+    .stream-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .stream-line.dim {
+      opacity: 0.56;
+    }
+
+    .stream-ok {
       color: #4ade80;
       font-weight: 700;
     }
 
-    .panel-label-sm {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.62rem;
+    .stream-warn {
+      color: #fbbf24;
       font-weight: 700;
-      color: rgba(224, 242, 254, 0.6);
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 6px;
     }
 
+    /* Channel Selector Inside Laptop */
     .panel-channel-pills {
       display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
+      gap: 5px;
+      margin-bottom: 9px;
     }
 
     .panel-ch-btn {
@@ -1367,12 +1542,12 @@
       border: 1px solid rgba(255, 255, 255, 0.16);
       color: #e0f2fe;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.67rem;
       font-weight: 800;
-      padding: 7px 4px;
-      border-radius: 9px;
+      padding: 6px 4px;
+      border-radius: 7px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
     }
 
     .panel-ch-btn:hover {
@@ -1383,79 +1558,49 @@
       background: #ffffff;
       color: #021b44;
       border-color: #ffffff;
-      box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
     }
 
-    /* Live Mini Dispatch Trace Inside Panel */
-    .panel-trace-box {
-      background: rgba(2, 16, 42, 0.72);
-      border: 1px solid rgba(56, 189, 248, 0.18);
-      border-radius: 10px;
-      padding: 8px 10px;
-      margin-bottom: 13px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.65rem;
-      line-height: 1.55;
-      color: rgba(224, 242, 254, 0.78);
-    }
-
-    .trace-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .laptop-actions-row {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
       gap: 6px;
     }
 
-    .trace-val {
-      color: #4ade80;
-      font-weight: 700;
-    }
-
-    .trace-val.warn {
-      color: #fbbf24;
-    }
-
     .panel-send-btn {
-      width: 100%;
       background: linear-gradient(135deg, #38bdf8 0%, #7dd3fc 100%);
       color: #021b44;
       border: none;
-      border-radius: 11px;
-      padding: 11px 14px;
+      border-radius: 8px;
+      padding: 8px 8px;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.84rem;
+      font-size: 0.72rem;
       font-weight: 900;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.34);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      gap: 4px;
+      box-shadow: 0 6px 16px rgba(56, 189, 248, 0.34);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
     .panel-send-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 28px rgba(56, 189, 248, 0.45);
-    }
-
-    .panel-send-btn:active {
-      transform: translateY(0) scale(0.98);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(56, 189, 248, 0.45);
     }
 
     .panel-failover-link {
-      margin-top: 8px;
-      width: 100%;
       background: rgba(255, 255, 255, 0.06);
       color: #bae6fd;
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      border-radius: 10px;
-      padding: 8px 10px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 8px;
+      padding: 8px 6px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.69rem;
+      font-size: 0.61rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.18s ease;
+      white-space: nowrap;
     }
 
     .panel-failover-link:hover,
@@ -1463,6 +1608,39 @@
       background: rgba(74, 222, 128, 0.2);
       border-color: #4ade80;
       color: #ffffff;
+    }
+
+    /* Realistic Sculpted Metallic Laptop Base & Hinge */
+    .laptop-base {
+      position: relative;
+      width: 344px;
+      height: 15px;
+      background: linear-gradient(180deg, #cbd5e1 0%, #64748b 34%, #1e293b 100%);
+      border-radius: 2px 2px 14px 14px;
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .laptop-base::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 58px;
+      height: 4px;
+      border-radius: 0 0 6px 6px;
+      background: #0f172a;
+      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.25);
+    }
+
+    .laptop-caption {
+      margin-top: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #7dd3fc;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
     }
 
     /* STAGE 2: DIRECT OPERATOR ROUTES STACK */
@@ -2445,7 +2623,7 @@
       }
     }
 
-        @media (max-width: 980px) {
+        @media (max-width: 1040px) {
       .telco-pipeline {
         grid-template-columns: 1fr;
         gap: 16px;
@@ -2458,7 +2636,16 @@
       .mobile-flow-bridge {
         display: inline-flex;
       }
-      .panel-node,
+      .laptop-stage-wrap {
+        width: 100%;
+        max-width: 344px;
+      }
+      .laptop-lid {
+        width: 93%;
+      }
+      .laptop-base {
+        width: 100%;
+      }
       .operator-hub-col {
         width: 100%;
         max-width: 440px;
@@ -3089,47 +3276,106 @@
         </g>
       </svg>
 
-      <!-- STAGE 1: IMMENSE / OWN PANEL CONSOLE -->
-      <div class="panel-node" id="panelNode">
-        <span class="conn-port right" id="portPanelOut"></span>
+      <!-- STAGE 1: REALISTIC LAPTOP SCREEN WITH LIVE CPaaS DATA -->
+      <div class="laptop-stage-wrap">
+        <div class="laptop-lid" id="panelNode">
+          <span class="conn-port right" id="portPanelOut"></span>
 
-        <div class="panel-mode-tabs" role="group" aria-label="Panel Source Mode">
-          <button type="button" class="panel-mode-btn active" data-mode="immense">Immense Panel</button>
-          <button type="button" class="panel-mode-btn" data-mode="own">Own SMPP / API</button>
-        </div>
+          <div class="laptop-display">
+            <!-- Laptop Browser / App Title Bar -->
+            <div class="laptop-topbar">
+              <div class="laptop-dots"><span></span><span></span><span></span></div>
+              <div class="laptop-url-bar" id="panelEndpointCode">🔒 panel.immensesmart.io/live</div>
+              <span class="laptop-live-tag">● LIVE</span>
+            </div>
 
-        <div class="panel-brand-row">
-          <img class="iss-logo-img" src="" alt="Immense Panel">
-          <div>
-            <strong id="panelTitleText">Immense Smart Panel</strong>
-            <span id="panelSubText">Web Console · 0.4ms DLT Scrub</span>
+            <div class="laptop-body">
+              <!-- Brand + Mode Toggle -->
+              <div class="laptop-head-row">
+                <div class="laptop-brand-mini">
+                  <img class="iss-logo-img" src="" alt="Immense Panel">
+                  <div>
+                    <strong id="panelTitleText">Immense Panel</strong>
+                    <span id="panelSubText">DLT Scrub · 0.4ms</span>
+                  </div>
+                </div>
+                <div class="panel-mode-tabs" role="group" aria-label="Panel Source Mode">
+                  <button type="button" class="panel-mode-btn active" data-mode="immense">Immense</button>
+                  <button type="button" class="panel-mode-btn" data-mode="own">Own API</button>
+                </div>
+              </div>
+
+              <!-- Live Telemetry KPI Strip -->
+              <div class="laptop-kpi-grid">
+                <div class="laptop-kpi-tile">
+                  <small>Live TPS</small>
+                  <strong id="laptopTpsVal">15,420</strong>
+                </div>
+                <div class="laptop-kpi-tile green">
+                  <small>Delivery</small>
+                  <strong id="laptopDlrPct">99.98%</strong>
+                </div>
+                <div class="laptop-kpi-tile">
+                  <small>Sent Now</small>
+                  <strong id="laptopSentVal">48,912</strong>
+                </div>
+              </div>
+
+              <!-- Live Traffic Bars + Real-Time Dispatch Stream -->
+              <div class="laptop-live-panel">
+                <div class="laptop-chart-head">
+                  <span>LIVE TRAFFIC STREAM</span>
+                  <span id="traceState" class="stream-ok">DELIVERED ✓</span>
+                </div>
+                <div class="laptop-mini-bars" id="laptopMiniBars">
+                  <div class="mini-bar" style="height: 45%"></div>
+                  <div class="mini-bar" style="height: 62%"></div>
+                  <div class="mini-bar" style="height: 54%"></div>
+                  <div class="mini-bar peak" style="height: 82%"></div>
+                  <div class="mini-bar" style="height: 66%"></div>
+                  <div class="mini-bar" style="height: 74%"></div>
+                  <div class="mini-bar peak" style="height: 92%"></div>
+                  <div class="mini-bar" style="height: 58%"></div>
+                  <div class="mini-bar" style="height: 70%"></div>
+                  <div class="mini-bar peak" style="height: 88%"></div>
+                  <div class="mini-bar" style="height: 64%"></div>
+                  <div class="mini-bar" style="height: 76%"></div>
+                  <div class="mini-bar peak" style="height: 95%"></div>
+                  <div class="mini-bar" style="height: 72%"></div>
+                </div>
+                <div class="laptop-stream-log">
+                  <div class="stream-line" id="streamLine1">
+                    <span id="streamText1">SMS → AIRTEL · DLT 0.4ms</span>
+                    <span id="streamBadge1" class="stream-ok">200 OK</span>
+                  </div>
+                  <div class="stream-line dim" id="streamLine2">
+                    <span id="streamText2">OTP → JIO 5G · 1.24s</span>
+                    <span id="streamBadge2" class="stream-ok">DLR ✓</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Channel Payload Switcher -->
+              <div class="panel-channel-pills" role="group" aria-label="Message Channel">
+                <button type="button" class="panel-ch-btn active" data-ch="sms">SMS OTP</button>
+                <button type="button" class="panel-ch-btn" data-ch="rcs">RCS Card</button>
+                <button type="button" class="panel-ch-btn" data-ch="wa">WhatsApp</button>
+              </div>
+
+              <!-- Trigger Controls -->
+              <div class="laptop-actions-row">
+                <button type="button" class="panel-send-btn" id="sendLiveMsgBtn">
+                  <span>⚡ Send Live</span>
+                </button>
+                <button type="button" class="panel-failover-link" id="failoverSimBtn">
+                  ↻ Failover &lt;5ms
+                </button>
+              </div>
+            </div>
           </div>
         </div>
-
-        <div class="panel-protocol-pill">
-          <span class="live-dot"></span>
-          <code id="panelEndpointCode">POST /v1/dispatch · TLS 1.3</code>
-        </div>
-
-        <div class="panel-label-sm">Select Channel Payload</div>
-        <div class="panel-channel-pills" role="group" aria-label="Message Channel">
-          <button type="button" class="panel-ch-btn active" data-ch="sms">SMS OTP</button>
-          <button type="button" class="panel-ch-btn" data-ch="rcs">RCS Card</button>
-          <button type="button" class="panel-ch-btn" data-ch="wa">WhatsApp</button>
-        </div>
-
-        <div class="panel-trace-box">
-          <div class="trace-row"><span>DLT Scrub</span><span class="trace-val" id="traceDlt">0.4ms OK</span></div>
-          <div class="trace-row"><span>Active Hop</span><span class="trace-val" id="traceHop">Airtel SMPP</span></div>
-          <div class="trace-row"><span>Live State</span><span class="trace-val" id="traceState">DELIVERED ✓</span></div>
-        </div>
-
-        <button type="button" class="panel-send-btn" id="sendLiveMsgBtn">
-          <span>⚡ Send Live Message</span>
-        </button>
-        <button type="button" class="panel-failover-link" id="failoverSimBtn">
-          ↻ Simulate &lt;5ms Carrier Failover
-        </button>
+        <div class="laptop-base"></div>
+        <div class="laptop-caption">STEP 01 · IMMENSE / OWN PANEL</div>
       </div>
 
       <div class="mobile-flow-bridge">↓ DIRECT 1-HOP SMPP / HTTPS ↓</div>
@@ -4255,9 +4501,14 @@
       const panelTitleText = document.getElementById("panelTitleText");
       const panelSubText = document.getElementById("panelSubText");
       const panelEndpointCode = document.getElementById("panelEndpointCode");
-      const traceDlt = document.getElementById("traceDlt");
-      const traceHop = document.getElementById("traceHop");
       const traceState = document.getElementById("traceState");
+      const laptopTpsVal = document.getElementById("laptopTpsVal");
+      const laptopSentVal = document.getElementById("laptopSentVal");
+      const laptopBars = Array.from(document.querySelectorAll("#laptopMiniBars .mini-bar"));
+      const streamText1 = document.getElementById("streamText1");
+      const streamBadge1 = document.getElementById("streamBadge1");
+      const streamText2 = document.getElementById("streamText2");
+      const streamBadge2 = document.getElementById("streamBadge2");
 
       const step1 = document.getElementById("stepChip1");
       const step2 = document.getElementById("stepChip2");
@@ -4305,6 +4556,26 @@
       let panelMode = "immense";
       let msgSeq = 0;
       let delivTotal = 1428904;
+      let laptopSentCount = 48912;
+      let laptopTps = 15420;
+
+      function pushLaptopLog(text, badge, isWarn) {
+        if (!streamText1) return;
+        streamText2.textContent = streamText1.textContent;
+        streamBadge2.textContent = streamBadge1.textContent;
+        streamBadge2.className = streamBadge1.className;
+        streamText1.textContent = text;
+        streamBadge1.textContent = badge;
+        streamBadge1.className = isWarn ? "stream-warn" : "stream-ok";
+      }
+
+      function tickLaptopBars(boost) {
+        laptopBars.forEach((bar) => {
+          const pct = Math.max(22, Math.min(96, Math.round((boost ? 56 : 32) + Math.random() * (boost ? 40 : 58))));
+          bar.style.height = pct + "%";
+          bar.classList.toggle("peak", pct >= 80);
+        });
+      }
       let flightToken = 0;
       let simRunning = false;
       let inView = false;
@@ -4342,7 +4613,7 @@
       }
 
       function drawCables() {
-        if (window.innerWidth <= 980) return;
+        if (window.innerWidth <= 1040) return;
         const rect = pipeline.getBoundingClientRect();
         if (rect.width < 100) return;
         svg.setAttribute("viewBox", "0 0 " + rect.width.toFixed(0) + " " + rect.height.toFixed(0));
@@ -4393,7 +4664,7 @@
 
       function animatePath(pathEl, durationMs, token, fromT, toT, onDone) {
         const totalLen = pathEl.getTotalLength();
-        if (!totalLen || window.innerWidth <= 980) {
+        if (!totalLen || window.innerWidth <= 1040) {
           setTimeout(() => { if (token === flightToken) onDone(); }, Math.min(durationMs, 260));
           return;
         }
@@ -4472,15 +4743,17 @@
         setStepper(1);
         panelNode.classList.add("dispatch-glow");
         portPanelOut.classList.add("port-flash");
-        traceDlt.textContent = "0.4ms OK";
-        traceHop.textContent = op.short;
-        traceState.classList.remove("warn");
+        traceState.className = "stream-ok";
         traceState.textContent = "DISPATCHING...";
+        laptopSentCount += 1;
+        if (laptopSentVal) laptopSentVal.textContent = laptopSentCount.toLocaleString("en-IN");
+        pushLaptopLog(activeCh.toUpperCase() + " → " + op.short + " · DLT 0.4ms", isFailover ? "REROUTE" : "SENDING", isFailover);
+        tickLaptopBars(true);
 
         flightHalo.setAttribute("fill", isFailover ? "url(#pktGlowGreen)" : "url(#pktGlowCyan)");
         flightTagBg.setAttribute("stroke", isFailover ? "#4ade80" : "#38bdf8");
         flightTagText.textContent = isFailover ? "REROUTE 3.8ms" : tpl.pkt;
-        flightPacket.setAttribute("opacity", window.innerWidth > 980 ? "1" : "0");
+        flightPacket.setAttribute("opacity", window.innerWidth > 1040 ? "1" : "0");
 
         const leftPath = document.getElementById("cLBase" + opIdx);
         const rightPath = document.getElementById("cRBase" + opIdx);
@@ -4506,6 +4779,7 @@
               // Step 3: Delivered to User's Smartphone
               setStepper(3);
               traceState.textContent = "DELIVERED ✓";
+              pushLaptopLog(tpl.sender + " → " + op.short + " · " + op.lat, "200 OK", false);
               renderDeliveredMessage(opIdx, tpl, isFailover);
 
               inspectorText.textContent = (isFailover
@@ -4529,7 +4803,7 @@
 
         const op = operators[idx];
         const sourceLabel = panelMode === "immense" ? "Immense Smart Panel" : "Own SMPP / API Panel";
-        traceHop.textContent = op.short;
+        
 
         if (triggerFlight) {
           launchConnectedFlight(idx, false);
@@ -4547,13 +4821,13 @@
           btn.classList.add("active");
           panelMode = btn.getAttribute("data-mode");
           if (panelMode === "immense") {
-            panelTitleText.textContent = "Immense Smart Panel";
-            panelSubText.textContent = "Web Console · 0.4ms DLT Scrub";
-            panelEndpointCode.textContent = "POST /v1/dispatch · TLS 1.3";
+            panelTitleText.textContent = "Immense Panel";
+            panelSubText.textContent = "DLT Scrub · 0.4ms";
+            panelEndpointCode.textContent = "🔒 panel.immensesmart.io/live";
           } else {
-            panelTitleText.textContent = "Your Own SMPP / API";
-            panelSubText.textContent = "SMPP v3.4 Bind · Direct Webhook";
-            panelEndpointCode.textContent = "bind_transceiver :2775 · 0 Hops";
+            panelTitleText.textContent = "Own SMPP / API";
+            panelSubText.textContent = "SMPP v3.4 · Direct Bind";
+            panelEndpointCode.textContent = "⚡ smpp://yourcrm.io:2775";
           }
           selectRoute(activeOp, true);
         });
@@ -4590,10 +4864,11 @@
         clearCableStates();
 
         failoverBtn.classList.add("running");
-        failoverBtn.textContent = "⚡ Testing Airtel → Jio (3.8ms)...";
+        failoverBtn.textContent = "⚡ 3.8ms Switch...";
         setStepper(1);
-        traceState.classList.add("warn");
+        traceState.className = "stream-warn";
         traceState.textContent = "AIRTEL CONGESTED!";
+        pushLaptopLog("AIRTEL CONGESTED → JIO 5G", "3.8ms ⚡", true);
 
         // Start flying toward Airtel (0)
         ["cLBase0", "cLFlow0", "cRBase0", "cRFlow0"].forEach((id) => document.getElementById(id).classList.add("warn"));
@@ -4603,7 +4878,7 @@
         flightHalo.setAttribute("fill", "url(#pktGlowAmber)");
         flightTagBg.setAttribute("stroke", "#f59e0b");
         flightTagText.textContent = "⚠ CONGESTED";
-        flightPacket.setAttribute("opacity", window.innerWidth > 980 ? "1" : "0");
+        flightPacket.setAttribute("opacity", window.innerWidth > 1040 ? "1" : "0");
 
         const airtelPath = document.getElementById("cLBase0");
         animatePath(airtelPath, 340, token, 0, 0.78, () => {
@@ -4619,11 +4894,22 @@
           setTimeout(() => {
             simRunning = false;
             failoverBtn.classList.remove("running");
-            failoverBtn.innerHTML = "↻ Simulate &lt;5ms Carrier Failover";
+            failoverBtn.innerHTML = "↻ Failover &lt;5ms";
             selectRoute(0, false);
           }, 4200);
         });
       });
+
+      // Live Laptop Dashboard Heartbeat (TPS + Mini Traffic Bars — paused off-screen!)
+      setInterval(() => {
+        if (!inView) return;
+        const delta = Math.round((Math.random() - 0.46) * 260);
+        laptopTps = Math.max(14100, Math.min(16950, laptopTps + delta));
+        if (laptopTpsVal) laptopTpsVal.textContent = laptopTps.toLocaleString("en-IN");
+        laptopSentCount += Math.floor(8 + Math.random() * 19);
+        if (laptopSentVal) laptopSentVal.textContent = laptopSentCount.toLocaleString("en-IN");
+        tickLaptopBars(false);
+      }, 1500);
 
       // Gentle Auto-Demo Cycle while visible in viewport
       setInterval(() => {
