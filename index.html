@@ -2120,142 +2120,378 @@
     }
 
     /* ----------------------------------------------------
-       SECTION 4: INDUSTRIES WE SERVE (White Background)
+       SECTION 4: SECTOR-WISE INTERACTIVE INDUSTRIES SHOWCASE
        ---------------------------------------------------- */
     .industries-section {
-      padding: clamp(90px, 10vw, 130px) clamp(20px, 4.5vw, 60px);
+      padding: clamp(86px, 9.5vw, 126px) clamp(20px, 4.5vw, 60px);
       background: #ffffff;
       text-align: center;
     }
 
-    .industries-grid {
-      max-width: 1240px;
-      margin: 0 auto;
+    /* Interactive 7-Sector Pill Bar */
+    .sector-tabs-bar {
+      max-width: 1120px;
+      margin: 0 auto 38px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 26px;
+      gap: 10px;
     }
 
-    .industry-card {
-      flex: 0 1 284px;
-      width: 100%;
-      background: #ffffff;
-      border: 1.5px solid rgba(2, 27, 68, 0.08);
-      border-radius: 28px;
-      padding: 24px 20px;
-      display: flex;
-      flex-direction: column;
+    .sector-tab-btn {
+      display: inline-flex;
       align-items: center;
-      transition: all 0.3s ease;
-      box-shadow: 0 10px 36px rgba(2, 27, 68, 0.05);
-    }
-
-    .industry-card:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 24px 50px rgba(2, 27, 68, 0.12);
-      border-color: #021b44;
-    }
-
-    .industry-card h3 {
-      font-family: 'Archivo', sans-serif;
-      font-weight: 800;
-      font-size: 1.25rem;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      background: #f4f7fc;
+      border: 1.5px solid rgba(2, 27, 68, 0.1);
       color: #021b44;
-      margin-bottom: 18px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    /* Realistic Mobile Phone Mockup inside Card */
-    .phone-mockup {
-      width: 100%;
-      max-width: 230px;
+    .sector-tab-btn:hover {
+      background: #e6effc;
+      border-color: rgba(2, 27, 68, 0.28);
+      transform: translateY(-2px);
+    }
+
+    .sector-tab-btn.active {
       background: #021b44;
-      border-radius: 36px;
-      padding: 10px;
-      box-shadow: 0 16px 40px rgba(2, 27, 68, 0.2);
-      border: 3px solid #0f2756;
+      color: #ffffff;
+      border-color: #021b44;
+      box-shadow: 0 12px 26px rgba(2, 27, 68, 0.22);
+      transform: translateY(-2px);
+    }
+
+    /* Main 2-Column Sector Spotlight Card */
+    .sector-stage-card {
+      max-width: 1120px;
+      margin: 0 auto;
+      background: linear-gradient(145deg, #f8fbff 0%, #ffffff 55%, #f1f6ff 100%);
+      border: 1.5px solid rgba(2, 27, 68, 0.1);
+      border-radius: 32px;
+      padding: clamp(28px, 4vw, 48px);
+      box-shadow: 0 24px 60px rgba(2, 27, 68, 0.08);
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: clamp(28px, 4vw, 56px);
+      align-items: center;
+      text-align: left;
+    }
+
+    .sector-info-col {
+      transition: opacity 0.22s ease, transform 0.26s ease;
+    }
+
+    .sector-info-col.switching,
+    .sector-phone-col.switching {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+    }
+
+    .sector-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(2, 27, 68, 0.07);
+      color: #021b44;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .sector-headline {
+      font-family: 'Archivo', sans-serif;
+      font-size: clamp(1.65rem, 2.7vw, 2.35rem);
+      font-weight: 900;
+      color: #021b44;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .sector-desc {
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: #334155;
+      margin-bottom: 22px;
+      max-width: 540px;
+    }
+
+    .sector-usecases {
       display: flex;
       flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .sector-uc-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #021b44;
+    }
+
+    .sector-uc-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #021b44;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sector-kpi-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .sector-kpi-pill {
+      background: #ffffff;
+      border: 1.5px solid rgba(2, 27, 68, 0.1);
+      border-radius: 16px;
+      padding: 12px 18px;
+      min-width: 155px;
+      box-shadow: 0 8px 20px rgba(2, 27, 68, 0.05);
+    }
+
+    .sector-kpi-pill strong {
+      display: block;
+      font-family: 'Archivo', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #021b44;
+      line-height: 1.1;
+    }
+
+    .sector-kpi-pill span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #64748b;
+      margin-top: 3px;
+    }
+
+    .sector-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .sector-channel-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .sector-ch-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #0369a1;
+      background: #e0f2fe;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .sector-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: #021b44;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 12px 26px rgba(2, 27, 68, 0.22);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .sector-cta-btn:hover {
+      background: #0a2d6b;
+      transform: translateY(-2px);
+    }
+
+    /* Right Column: Clean Flagship Sector Phone Preview */
+    .sector-phone-col {
+      display: flex;
+      justify-content: center;
+      transition: opacity 0.22s ease, transform 0.26s ease;
+    }
+
+    .sector-phone-frame {
+      width: 100%;
+      max-width: 296px;
+      background: #021b44;
+      border-radius: 42px;
+      padding: 11px;
+      box-shadow: 0 28px 60px rgba(2, 27, 68, 0.24);
+      border: 3px solid #0f2c63;
       position: relative;
     }
 
-    .phone-screen {
-      background: #f8fafc;
-      border-radius: 28px;
-      padding: 14px 12px;
-      min-height: 250px;
+    .sector-phone-screen {
+      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 55%, #f8fafc 100%);
+      border-radius: 32px;
+      padding: 14px 14px 16px;
+      min-height: 392px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       text-align: left;
     }
 
-    .phone-header {
+    .sector-phone-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: rgba(2, 27, 68, 0.65);
       margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
     }
 
-    .phone-contact-name {
+    .sector-phone-notch {
+      width: 72px;
+      height: 16px;
+      background: #021b44;
+      border-radius: 999px;
+    }
+
+    .sector-phone-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      border: 1px solid rgba(2, 27, 68, 0.08);
+      border-radius: 14px;
+      padding: 9px 11px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(2, 27, 68, 0.04);
+    }
+
+    .sector-phone-brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sector-phone-brand img {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid rgba(2, 27, 68, 0.12);
+      padding: 1px;
+      object-fit: contain;
+    }
+
+    .sector-phone-brand strong {
+      display: block;
       font-size: 0.8rem;
       font-weight: 800;
       color: #021b44;
+      line-height: 1.15;
+    }
+
+    .sector-phone-brand small {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      color: #64748b;
     }
 
     .verified-icon {
-      width: 16px;
-      height: 16px;
+      width: 18px;
+      height: 18px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       color: #fff;
       font-size: 10px;
+      font-weight: 900;
+      flex-shrink: 0;
     }
-    .verified-icon.green { background: #22c55e; }
-    .verified-icon.blue { background: #38bdf8; }
+    .verified-icon.green { background: #16a34a; }
+    .verified-icon.blue  { background: #0284c7; }
 
-    .chat-bubble {
-      background: #ffffff;
-      padding: 10px 12px;
-      border-radius: 14px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-      font-size: 0.74rem;
-      line-height: 1.45;
-      color: #1e293b;
-      margin-bottom: 10px;
-      border-left: 3px solid #22c55e;
-    }
-
-    .chat-img-thumb {
+    .sector-phone-banner {
       width: 100%;
-      height: 75px;
-      border-radius: 10px;
-      background: #e2e8f0;
+      height: 92px;
+      border-radius: 14px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      color: #64748b;
-      font-weight: 700;
-      font-size: 0.75rem;
-      margin-bottom: 8px;
-      object-fit: cover;
+      gap: 4px;
+      font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      padding: 10px;
+      text-align: center;
     }
 
-    .chat-action-btn {
+    .sector-phone-banner small {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.62rem;
+      font-weight: 700;
+      opacity: 0.85;
+    }
+
+    .sector-chat-bubble {
+      background: #ffffff;
+      padding: 12px 13px;
+      border-radius: 15px;
+      box-shadow: 0 6px 18px rgba(2, 27, 68, 0.06);
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: #1e293b;
+      margin-bottom: 14px;
+      border-left: 3.5px solid #021b44;
+    }
+
+    .sector-chat-cta {
       display: block;
       width: 100%;
-      padding: 6px;
+      padding: 10px;
       background: #021b44;
       color: #ffffff;
       text-align: center;
-      border-radius: 8px;
-      font-size: 0.72rem;
+      border-radius: 11px;
+      font-size: 0.78rem;
       font-weight: 800;
       text-decoration: none;
+    }
+
+    @media (max-width: 860px) {
+      .sector-stage-card {
+        grid-template-columns: 1fr;
+        text-align: left;
+      }
     }
 
     /* ----------------------------------------------------
@@ -3330,167 +3566,86 @@
 
 
   <!-- ==========================================
-       SECTION 4: INDUSTRIES WE SERVE
+       SECTION 4: SECTOR-WISE INTERACTIVE INDUSTRIES SHOWCASE
        ========================================== -->
   <section class="industries-section" id="industries">
     <div class="section-title-wrap">
+      <div class="section-kicker">● TAILORED ENTERPRISE WORKFLOWS</div>
       <h2 class="section-title">Industries We Serve</h2>
       <p class="section-subtitle">
-        High-converting automated messaging workflows customized for India's leading enterprises.
+        Select your sector below to explore automated Bulk SMS, Google RCS, WhatsApp API &amp; Voice workflows built for your industry.
       </p>
     </div>
 
-    <div class="industries-grid">
-      <!-- 1. Real Estate -->
-      <div class="industry-card">
-        <h3>Real Estate</h3>
-        <div class="phone-mockup">
-          <div class="phone-screen">
-            <div>
-              <div class="phone-header">
-                <span class="phone-contact-name">Signature Towers</span>
-                <span class="verified-icon green">✓</span>
-              </div>
-              <div class="chat-img-thumb" style="background: linear-gradient(135deg, #bae6fd, #7dd3fc); color: #0369a1;">
-                🏢 360° Luxury Tour
-              </div>
-              <div class="chat-bubble">
-                Thank you for scanning our site QR! Here are the 3BHK floor plans &amp; price sheet.
-              </div>
-            </div>
-            <a href="#contact" class="chat-action-btn">Schedule VIP Visit</a>
+    <!-- 7-Sector Interactive Tabs -->
+    <div class="sector-tabs-bar" id="sectorTabsBar" role="tablist" aria-label="Industries We Serve">
+      <button type="button" class="sector-tab-btn active" data-sector="realestate">🏢 Real Estate</button>
+      <button type="button" class="sector-tab-btn" data-sector="fintech">💳 Finance &amp; Fintech</button>
+      <button type="button" class="sector-tab-btn" data-sector="ecommerce">🛍️ E-commerce</button>
+      <button type="button" class="sector-tab-btn" data-sector="media">🎬 Media &amp; Entertainment</button>
+      <button type="button" class="sector-tab-btn" data-sector="logistics">🚚 Logistics &amp; Transportation</button>
+      <button type="button" class="sector-tab-btn" data-sector="education">🎓 Education</button>
+      <button type="button" class="sector-tab-btn" data-sector="travel">✈️ Travel &amp; Tourism</button>
+    </div>
+
+    <!-- Dynamic Sector Spotlight Stage -->
+    <div class="sector-stage-card">
+      <div class="sector-info-col" id="sectorInfoCol">
+        <div class="sector-kicker" id="sectorKicker">SECTOR 01 · REAL ESTATE</div>
+        <h3 class="sector-headline" id="sectorHeadline">Convert Property Leads &amp; Site Visits 3.4× Faster</h3>
+        <p class="sector-desc" id="sectorDesc">
+          Automatically send 3BHK floor plans, 360° virtual tours, and instant site-visit booking confirmations the second a buyer scans your QR or submits a portal lead.
+        </p>
+
+        <div class="sector-usecases" id="sectorUseCases">
+          <div class="sector-uc-item"><span class="sector-uc-check">✓</span><span>Instant WhatsApp brochure &amp; floor plan PDF delivery</span></div>
+          <div class="sector-uc-item"><span class="sector-uc-check">✓</span><span>Verified Google RCS 360° property carousel cards</span></div>
+          <div class="sector-uc-item"><span class="sector-uc-check">✓</span><span>Automated OBD voice &amp; SMS site-visit reminders</span></div>
+        </div>
+
+        <div class="sector-kpi-row" id="sectorKpis">
+          <div class="sector-kpi-pill"><strong>3.4×</strong><span>Higher Site Visits</span></div>
+          <div class="sector-kpi-pill"><strong>&lt;1.8s</strong><span>Instant Lead Reply</span></div>
+        </div>
+
+        <div class="sector-footer-row">
+          <div class="sector-channel-tags" id="sectorChannels">
+            <span class="sector-ch-tag">WhatsApp API</span>
+            <span class="sector-ch-tag">Google RCS</span>
+            <span class="sector-ch-tag">OBD Voice</span>
           </div>
+          <a href="#contact" class="sector-cta-btn">Explore Sector Solution →</a>
         </div>
       </div>
 
-      <!-- 2. Finance & Fintech -->
-      <div class="industry-card">
-        <h3>Finance &amp; Fintech</h3>
-        <div class="phone-mockup">
-          <div class="phone-screen">
+      <div class="sector-phone-col" id="sectorPhoneCol">
+        <div class="sector-phone-frame">
+          <div class="sector-phone-screen">
             <div>
-              <div class="phone-header">
-                <span class="phone-contact-name">HDFC Bank Alert</span>
-                <span class="verified-icon green">✓</span>
+              <div class="sector-phone-top">
+                <span>9:41</span>
+                <div class="sector-phone-notch"></div>
+                <span>5G</span>
               </div>
-              <div class="chat-img-thumb" style="background: linear-gradient(135deg, #dbeafe, #93c5fd); color: #1e3a8a;">
-                🔐 Instant 2FA OTP
+              <div class="sector-phone-header">
+                <div class="sector-phone-brand">
+                  <img class="iss-logo-img" src="" alt="Brand">
+                  <div>
+                    <strong id="secPhoneBrand">Signature Towers</strong>
+                    <small id="secPhoneHeaderId">AX-SIGNTR-S · Verified</small>
+                  </div>
+                </div>
+                <span class="verified-icon green" id="secPhoneTick">✓</span>
               </div>
-              <div class="chat-bubble">
-                Your OTP for INR 24,500 at Amazon Pay is <b>482910</b>. Valid for 5 mins. Do not share.
+              <div class="sector-phone-banner" id="secPhoneBanner" style="background: linear-gradient(135deg, #bae6fd, #7dd3fc); color: #0369a1;">
+                <span>🏢 360° Luxury Tour</span>
+                <small>INTERACTIVE RICH CARD</small>
+              </div>
+              <div class="sector-chat-bubble" id="secPhoneMsg">
+                Thank you for scanning our site QR! Here are the <b>3BHK floor plans</b> &amp; exclusive launch price sheet.
               </div>
             </div>
-            <a href="#contact" class="chat-action-btn">Instant 2FA Delivery</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. E-commerce -->
-      <div class="industry-card">
-        <h3>E-commerce</h3>
-        <div class="phone-mockup">
-          <div class="phone-screen">
-            <div>
-              <div class="phone-header">
-                <span class="phone-contact-name">StyleHub D2C</span>
-                <span class="verified-icon green">✓</span>
-              </div>
-              <div class="chat-img-thumb" style="background: linear-gradient(135deg, #fed7aa, #fdba74); color: #7c2d12;">
-                🛍️ Order #IMM-981
-              </div>
-              <div class="chat-bubble">
-                Hey Rahul! Your order #IMM-981 is out for delivery today. Share PIN <b>6042</b>.
-              </div>
-            </div>
-            <a href="#contact" class="chat-action-btn">Track Package</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. Media & Entertainment -->
-      <div class="industry-card">
-        <h3>Media &amp; Entertainment</h3>
-        <div class="phone-mockup">
-          <div class="phone-screen">
-            <div>
-              <div class="phone-header">
-                <span class="phone-contact-name">StreamFlix India</span>
-                <span class="verified-icon blue">✓</span>
-              </div>
-              <div class="chat-img-thumb" style="background: linear-gradient(135deg, #e9d5ff, #c084fc); color: #581c87;">
-                🎬 Premiere Pass
-              </div>
-              <div class="chat-bubble">
-                Your VIP ticket for tonight's show is confirmed! Seat <b>G-14</b> · Screen 3 · 8:30 PM.
-              </div>
-            </div>
-            <a href="#contact" class="chat-action-btn">Open QR Ticket</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 5. Logistics & Transportation -->
-      <div class="industry-card">
-        <h3>Logistics &amp; Transportation</h3>
-        <div class="phone-mockup">
-          <div class="phone-screen">
-            <div>
-              <div class="phone-header">
-                <span class="phone-contact-name">BlueDart Express</span>
-                <span class="verified-icon green">✓</span>
-              </div>
-              <div class="chat-img-thumb" style="background: linear-gradient(135deg, #bbf7d0, #86efac); color: #14532d;">
-                🚚 Live GPS Dispatch
-              </div>
-              <div class="chat-bubble">
-                AWB <b>#BD789402</b> reached Mumbai Hub. Delivery executive arriving in 20 mins.
-              </div>
-            </div>
-            <a href="#contact" class="chat-action-btn">Live Courier Map</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 6. Education -->
-      <div class="industry-card">
-        <h3>Education</h3>
-        <div class="phone-mockup">
-          <div class="phone-screen">
-            <div>
-              <div class="phone-header">
-                <span class="phone-contact-name">Apex EdTech</span>
-                <span class="verified-icon blue">✓</span>
-              </div>
-              <div class="chat-img-thumb" style="background: linear-gradient(135deg, #fef08a, #fde047); color: #713f12;">
-                🎓 Admission &amp; Fee
-              </div>
-              <div class="chat-bubble">
-                Hi Aarav! Your Semester 2 admit card &amp; live class schedule are ready to download.
-              </div>
-            </div>
-            <a href="#contact" class="chat-action-btn">Download Admit Card</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 7. Travel & Tourism -->
-      <div class="industry-card">
-        <h3>Travel &amp; Tourism</h3>
-        <div class="phone-mockup">
-          <div class="phone-screen">
-            <div>
-              <div class="phone-header">
-                <span class="phone-contact-name">IndiGo Airlines</span>
-                <span class="verified-icon blue">✓</span>
-              </div>
-              <div class="chat-img-thumb" style="background: linear-gradient(135deg, #cffafe, #67e8f9); color: #155e75;">
-                ✈️ Flight 6E-204
-              </div>
-              <div class="chat-bubble">
-                Check-in confirmed! DEL → BOM · Gate <b>14B</b> · Seat <b>12A</b> · Boarding 6:15 PM.
-              </div>
-            </div>
-            <a href="#contact" class="chat-action-btn">Boarding Pass QR</a>
+            <a href="#contact" class="sector-chat-cta" id="secPhoneCta">Schedule VIP Visit</a>
           </div>
         </div>
       </div>
@@ -4917,6 +5072,225 @@
       });
       window.addEventListener("load", measurePorts);
       setTimeout(measurePorts, 160);
+    })();
+  </script>
+  <!-- ==========================================
+       SECTOR-WISE INDUSTRIES SWITCHER
+       ========================================== -->
+  <script>
+    (function() {
+      const tabs = Array.from(document.querySelectorAll(".sector-tab-btn"));
+      const infoCol = document.getElementById("sectorInfoCol");
+      const phoneCol = document.getElementById("sectorPhoneCol");
+      if (!tabs.length || !infoCol || !phoneCol) return;
+
+      const sectors = {
+        realestate: {
+          kicker: "SECTOR 01 · REAL ESTATE",
+          headline: "Convert Property Leads & Site Visits 3.4× Faster",
+          desc: "Automatically send 3BHK floor plans, 360° virtual tours, and instant site-visit booking confirmations the second a buyer scans your QR or submits a portal lead.",
+          usecases: [
+            "Instant WhatsApp brochure & floor plan PDF delivery",
+            "Verified Google RCS 360° property carousel cards",
+            "Automated OBD voice & SMS site-visit reminders"
+          ],
+          kpis: [["3.4×", "Higher Site Visits"], ["<1.8s", "Instant Lead Reply"]],
+          channels: ["WhatsApp API", "Google RCS", "OBD Voice"],
+          brand: "Signature Towers",
+          headerId: "AX-SIGNTR-S · Verified",
+          tick: "green",
+          bannerBg: "linear-gradient(135deg, #bae6fd, #7dd3fc)",
+          bannerColor: "#0369a1",
+          bannerTitle: "🏢 360° Luxury Tour",
+          bannerSub: "INTERACTIVE RICH CARD",
+          msg: "Thank you for scanning our site QR! Here are the <b>3BHK floor plans</b> & exclusive launch price sheet.",
+          cta: "Schedule VIP Visit"
+        },
+        fintech: {
+          kicker: "SECTOR 02 · FINANCE & FINTECH",
+          headline: "Sub-2-Second OTPs & Bank-Grade Transaction Alerts",
+          desc: "Zero-hop Tier-1 SMPP binds engineered for BFSI & Fintech — delivering 2FA OTPs, UPI alerts, KYC updates, and EMI reminders with 99.99% uptime.",
+          usecases: [
+            "Dedicated sub-2-second OTP routes with <5ms failover",
+            "TRAI DLT compliant debit, credit & UPI instant alerts",
+            "Automated WhatsApp loan statement & EMI pay links"
+          ],
+          kpis: [["1.38s", "Avg. OTP Speed"], ["99.99%", "Bank-Grade SLA"]],
+          channels: ["DLT OTP SMS", "SMPP v3.4", "WhatsApp API"],
+          brand: "HDFC Bank Alert",
+          headerId: "VK-HDFCBK-S · DLT",
+          tick: "green",
+          bannerBg: "linear-gradient(135deg, #dbeafe, #93c5fd)",
+          bannerColor: "#1e3a8a",
+          bannerTitle: "🔐 Instant 2FA OTP",
+          bannerSub: "DIRECT 1-HOP SMPP",
+          msg: "Your OTP for <b>INR 24,500</b> at Amazon Pay is <b>482910</b>. Valid for 5 mins. Do not share.",
+          cta: "Instant 2FA Delivery"
+        },
+        ecommerce: {
+          kicker: "SECTOR 03 · E-COMMERCE & D2C",
+          headline: "Recover Abandoned Carts & Automate Order Updates",
+          desc: "Turn every order update into a repeat purchase with verified RCS product carousels, 1-tap WhatsApp UPI checkout, and instant COD confirmation alerts.",
+          usecases: [
+            "Automated abandoned-cart recovery with 1-tap checkout",
+            "Real-time order packed, shipped & delivery PIN alerts",
+            "Festive flash-sale broadcasts with live CTR tracking"
+          ],
+          kpis: ["3.5×", "RCS Click-Through", "38%", "Cart Recovery Lift"],
+          kpisList: [["3.5×", "RCS Click-Through"], ["38%", "Cart Recovery Lift"]],
+          channels: ["WhatsApp API", "Google RCS", "Bulk SMS"],
+          brand: "StyleHub D2C",
+          headerId: "AD-STYLHB-T · Verified",
+          tick: "green",
+          bannerBg: "linear-gradient(135deg, #fed7aa, #fdba74)",
+          bannerColor: "#7c2d12",
+          bannerTitle: "🛍️ Order #IMM-981",
+          bannerSub: "LIVE ORDER UPDATE",
+          msg: "Hey Rahul! Your order <b>#IMM-981</b> is out for delivery today. Share PIN <b>6042</b> with agent.",
+          cta: "Track Package"
+        },
+        media: {
+          kicker: "SECTOR 04 · MEDIA & ENTERTAINMENT",
+          headline: "Boost Show Bookings, OTT Renewals & Fan Engagement",
+          desc: "Deliver instant QR event tickets, premiere alerts, subscription renewal nudges, and interactive polls across lakhs of fans simultaneously at 15,000+ TPS.",
+          usecases: [
+            "Instant QR movie & concert ticket delivery on WhatsApp",
+            "OTT subscription renewal & new-release RCS alerts",
+            "High-TPS live show voting & promotional blasts"
+          ],
+          kpisList: [["15,000+", "Live Peak TPS"], ["4.2×", "Renewal Conversion"]],
+          channels: ["Google RCS", "WhatsApp API", "Promotional SMS"],
+          brand: "StreamFlix India",
+          headerId: "AX-STRMFL-P · Verified",
+          tick: "blue",
+          bannerBg: "linear-gradient(135deg, #e9d5ff, #c084fc)",
+          bannerColor: "#581c87",
+          bannerTitle: "🎬 Premiere Pass",
+          bannerSub: "VERIFIED QR TICKET",
+          msg: "Your VIP ticket for tonight's premiere is confirmed! Seat <b>G-14</b> · Screen 3 · 8:30 PM.",
+          cta: "Open QR Ticket"
+        },
+        logistics: {
+          kicker: "SECTOR 05 · LOGISTICS & TRANSPORTATION",
+          headline: "Cut RTO Rates With Real-Time Dispatch & GPS Alerts",
+          desc: "Keep recipients informed at every hub scan with live AWB tracking links, courier ETA alerts, and automated OBD voice calls for address confirmation.",
+          usecases: [
+            "Live AWB hub-scan & out-for-delivery SMS/WhatsApp",
+            "Automated OBD voice confirmation to slash COD RTOs",
+            "Instant proof-of-delivery (POD) & driver OTP handoffs"
+          ],
+          kpisList: [["42%", "Lower COD RTO"], ["99.9%", "Pan-India Reach"]],
+          channels: ["Transactional SMS", "WhatsApp API", "OBD Voice"],
+          brand: "BlueDart Express",
+          headerId: "AD-BLUDRT-T · Live",
+          tick: "green",
+          bannerBg: "linear-gradient(135deg, #bbf7d0, #86efac)",
+          bannerColor: "#14532d",
+          bannerTitle: "🚚 Live GPS Dispatch",
+          bannerSub: "REAL-TIME TRACKING",
+          msg: "AWB <b>#BD789402</b> reached Mumbai Hub. Delivery executive arriving in <b>20 mins</b>.",
+          cta: "Live Courier Map"
+        },
+        education: {
+          kicker: "SECTOR 06 · EDUCATION & EDTECH",
+          headline: "Automate Admissions, Fee Alerts & Parent Updates",
+          desc: "Connect effortlessly with students and parents using automated admission counseling bots, admit card PDFs, exam timetables, and fee due reminders.",
+          usecases: [
+            "Automated admission inquiry & campus tour scheduling",
+            "Instant admit card, result & fee receipt PDF delivery",
+            "Regional Unicode SMS & voice alerts for parents"
+          ],
+          kpisList: [["2.8×", "Admission Replies"], ["15+", "Indian Languages"]],
+          channels: ["WhatsApp API", "Bulk SMS", "OBD Voice"],
+          brand: "Apex EdTech",
+          headerId: "AX-APEXED-S · Verified",
+          tick: "blue",
+          bannerBg: "linear-gradient(135deg, #fef08a, #fde047)",
+          bannerColor: "#713f12",
+          bannerTitle: "🎓 Admission & Fee",
+          bannerSub: "STUDENT PORTAL ALERT",
+          msg: "Hi Aarav! Your <b>Semester 2 admit card</b> & live class timetable are ready to download.",
+          cta: "Download Admit Card"
+        },
+        travel: {
+          kicker: "SECTOR 07 · TRAVEL & TOURISM",
+          headline: "Deliver Boarding Passes, Gate Alerts & Hotel Check-Ins",
+          desc: "Power seamless traveler journeys with real-time PNR updates, mobile QR boarding passes, gate-change alerts, and curated holiday offers across 200+ countries.",
+          usecases: [
+            "Instant QR boarding pass & hotel voucher on WhatsApp",
+            "Real-time flight delay, gate change & PNR SMS alerts",
+            "Global 800+ carrier reach for international travelers"
+          ],
+          kpisList: [["200+", "Countries Reached"], ["99.98%", "Alert Delivery"]],
+          channels: ["Global SMS", "Google RCS", "WhatsApp API"],
+          brand: "IndiGo Airlines",
+          headerId: "AD-INDIGO-T · Global",
+          tick: "blue",
+          bannerBg: "linear-gradient(135deg, #cffafe, #67e8f9)",
+          bannerColor: "#155e75",
+          bannerTitle: "✈️ Flight 6E-204",
+          bannerSub: "BOARDING PASS READY",
+          msg: "Check-in confirmed! <b>DEL → BOM</b> · Gate <b>14B</b> · Seat <b>12A</b> · Boarding 6:15 PM.",
+          cta: "Boarding Pass QR"
+        }
+      };
+
+      const elKicker = document.getElementById("sectorKicker");
+      const elHeadline = document.getElementById("sectorHeadline");
+      const elDesc = document.getElementById("sectorDesc");
+      const elUseCases = document.getElementById("sectorUseCases");
+      const elKpis = document.getElementById("sectorKpis");
+      const elChannels = document.getElementById("sectorChannels");
+
+      const elBrand = document.getElementById("secPhoneBrand");
+      const elHeaderId = document.getElementById("secPhoneHeaderId");
+      const elTick = document.getElementById("secPhoneTick");
+      const elBanner = document.getElementById("secPhoneBanner");
+      const elMsg = document.getElementById("secPhoneMsg");
+      const elCta = document.getElementById("secPhoneCta");
+
+      function renderSector(key) {
+        const s = sectors[key];
+        if (!s) return;
+        infoCol.classList.add("switching");
+        phoneCol.classList.add("switching");
+
+        setTimeout(() => {
+          elKicker.textContent = s.kicker;
+          elHeadline.textContent = s.headline;
+          elDesc.textContent = s.desc;
+          elUseCases.innerHTML = s.usecases.map((u) =>
+            '<div class="sector-uc-item"><span class="sector-uc-check">✓</span><span>' + u + '</span></div>'
+          ).join("");
+          const kpiArr = s.kpisList || s.kpis;
+          elKpis.innerHTML = kpiArr.map((k) =>
+            '<div class="sector-kpi-pill"><strong>' + k[0] + '</strong><span>' + k[1] + '</span></div>'
+          ).join("");
+          elChannels.innerHTML = s.channels.map((c) =>
+            '<span class="sector-ch-tag">' + c + '</span>'
+          ).join("");
+
+          elBrand.textContent = s.brand;
+          elHeaderId.textContent = s.headerId;
+          elTick.className = "verified-icon " + s.tick;
+          elBanner.style.background = s.bannerBg;
+          elBanner.style.color = s.bannerColor;
+          elBanner.innerHTML = '<span>' + s.bannerTitle + '</span><small>' + s.bannerSub + '</small>';
+          elMsg.innerHTML = s.msg;
+          elCta.textContent = s.cta;
+
+          infoCol.classList.remove("switching");
+          phoneCol.classList.remove("switching");
+        }, 140);
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabs.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderSector(btn.getAttribute("data-sector"));
+        });
+      });
     })();
   </script>
 </body>
