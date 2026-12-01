@@ -351,91 +351,476 @@
 
     .scroll-down-hint {
       position: absolute;
-      bottom: 24px;
+      bottom: 52px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 25;
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
       color: #021b44;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       font-weight: 800;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       text-decoration: none;
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(8px);
       padding: 8px 18px;
       border-radius: 999px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-      border: 1px solid rgba(2, 27, 68, 0.1);
-      animation: bounce 2s infinite;
+      box-shadow: 0 6px 20px rgba(2, 27, 68, 0.14);
+      border: 1.5px solid rgba(2, 27, 68, 0.12);
+      animation: bounce 2.2s infinite;
     }
 
     @keyframes bounce {
       0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
-      40% { transform: translateY(-8px) translateX(-50%); }
-      60% { transform: translateY(-4px) translateX(-50%); }
+      40% { transform: translateY(-6px) translateX(-50%); }
+      60% { transform: translateY(-3px) translateX(-50%); }
     }
 
     /* ----------------------------------------------------
-       SECTION 1: LIVE TRUST & KPI BAR
+       SECTION 1: REAL-TIME LIVE TELEMETRY & KPI DASHBOARD
        ---------------------------------------------------- */
     .kpi-section {
       width: 100%;
-      padding: 0 clamp(20px, 4.5vw, 60px);
-      margin-top: -40px;
+      padding: 0 clamp(16px, 4vw, 56px);
+      margin-top: -28px;
       position: relative;
       z-index: 20;
     }
 
-    .kpi-bar {
-      max-width: 1200px;
+    .telemetry-dock {
+      max-width: 1220px;
       margin: 0 auto;
       background: #ffffff;
       border-radius: 24px;
-      padding: 28px 40px;
-      box-shadow: 0 16px 50px rgba(2, 27, 68, 0.12);
-      border: 1.5px solid rgba(2, 27, 68, 0.08);
+      box-shadow: 0 24px 70px rgba(2, 27, 68, 0.14), 0 4px 16px rgba(2, 27, 68, 0.05);
+      border: 1.5px solid rgba(2, 27, 68, 0.1);
+      overflow: hidden;
+    }
+
+    /* Top Live NOC Status Strip */
+    .telemetry-topbar {
+      background: #021b44;
+      color: #ffffff;
+      padding: 13px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .noc-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #e0f2fe;
+    }
+
+    .live-pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.75);
+      animation: livePulse 1.8s infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes livePulse {
+      0%   { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.75); }
+      70%  { box-shadow: 0 0 0 9px rgba(34, 197, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+    }
+
+    .telemetry-tabs {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .telemetry-tab {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.78);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .telemetry-tab:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .telemetry-tab.active {
+      background: #ffffff;
+      color: #021b44;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .dispatch-counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .dispatch-counter strong {
+      color: #38bdf8;
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+    }
+
+    /* 5 Live KPI Row */
+    .kpi-bar {
+      padding: 24px 28px 20px;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 20px;
-      align-items: center;
+      gap: 16px;
+      align-items: stretch;
+      border-bottom: 1px solid rgba(2, 27, 68, 0.08);
+      background: #ffffff;
     }
 
     .kpi-item {
-      text-align: center;
+      text-align: left;
       position: relative;
+      padding: 8px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .kpi-item:not(:last-child)::after {
       content: "";
       position: absolute;
-      right: 0;
-      top: 15%;
-      height: 70%;
+      right: -8px;
+      top: 12%;
+      height: 76%;
       width: 1px;
-      background: rgba(2, 27, 68, 0.1);
+      background: rgba(2, 27, 68, 0.09);
+    }
+
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: rgba(2, 27, 68, 0.58);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .kpi-delta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #15803d;
+      white-space: nowrap;
+    }
+
+    .kpi-delta.blue {
+      background: #eff6ff;
+      color: #021b44;
+    }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .kpi-value {
       font-family: 'Archivo', sans-serif;
       font-weight: 900;
-      font-size: clamp(1.8rem, 2.5vw, 2.4rem);
+      font-size: clamp(1.55rem, 2.15vw, 2.05rem);
       color: #021b44;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
+      letter-spacing: -0.025em;
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
     }
 
-    .kpi-label {
-      font-size: 0.85rem;
+    .kpi-spark {
+      width: 58px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .kpi-sub {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: rgba(2, 27, 68, 0.55);
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    /* Real-Time Graph + Carrier Health Grid */
+    .telemetry-body {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      background: #ffffff;
+    }
+
+    .live-graph-panel {
+      padding: 22px 26px 18px;
+      border-right: 1px solid rgba(2, 27, 68, 0.08);
+      position: relative;
+    }
+
+    .graph-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .graph-title-group h3 {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-size: 0.98rem;
+      color: #021b44;
+      letter-spacing: -0.01em;
+    }
+
+    .graph-title-group p {
+      font-size: 0.76rem;
+      color: rgba(2, 27, 68, 0.6);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .graph-legend {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.75rem;
       font-weight: 700;
-      color: rgba(2, 27, 68, 0.65);
-      margin-top: 4px;
-      text-transform: uppercase;
+      color: #021b44;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    .legend-swatch.navy { background: #021b44; }
+    .legend-swatch.cyan { background: #0284c7; }
+
+    .graph-canvas-wrap {
+      position: relative;
+      width: 100%;
+      height: 186px;
+    }
+
+    #liveTrafficCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+    }
+
+    .graph-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: #021b44;
+      color: #ffffff;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      line-height: 1.5;
+      box-shadow: 0 10px 24px rgba(2, 27, 68, 0.28);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+      z-index: 5;
+      white-space: nowrap;
+    }
+
+    /* Right Panel: Carrier Route Live Health */
+    .carrier-panel {
+      padding: 22px 24px 18px;
+      background: #fbfdff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .carrier-panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .carrier-panel-title h4 {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 800;
+      font-size: 0.94rem;
+      color: #021b44;
+    }
+
+    .carrier-panel-title span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #15803d;
+      background: #dcfce7;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .carrier-list {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .carrier-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .carrier-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #021b44;
+    }
+
+    .carrier-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .carrier-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+    }
+
+    .carrier-stats {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: rgba(2, 27, 68, 0.72);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .carrier-stats b {
+      color: #021b44;
+    }
+
+    .carrier-track {
+      width: 100%;
+      height: 7px;
+      background: rgba(2, 27, 68, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .carrier-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #021b44 0%, #0284c7 100%);
+      transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Bottom Real-Time Event Log Ticker */
+    .telemetry-footer {
+      background: #f4f7fb;
+      border-top: 1px solid rgba(2, 27, 68, 0.08);
+      padding: 11px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: #021b44;
+    }
+
+    .live-event-stream {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      transition: opacity 0.25s ease;
+    }
+
+    .event-badge {
+      background: #021b44;
+      color: #ffffff;
+      font-size: 0.67rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 6px;
       letter-spacing: 0.04em;
+    }
+
+    .event-badge.ok {
+      background: #15803d;
+    }
+
+    .event-meta {
+      color: rgba(2, 27, 68, 0.78);
+    }
+
+    .event-meta strong {
+      color: #021b44;
+    }
+
+    .noc-region-tag {
+      color: rgba(2, 27, 68, 0.58);
+      font-size: 0.7rem;
+      font-weight: 600;
     }
 
     /* ----------------------------------------------------
@@ -1141,6 +1526,19 @@
 
     /* Responsive adjustments */
     @media (max-width: 1080px) {
+      .kpi-bar {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .kpi-item:not(:last-child)::after {
+        display: none;
+      }
+      .telemetry-body {
+        grid-template-columns: 1fr;
+      }
+      .live-graph-panel {
+        border-right: none;
+        border-bottom: 1px solid rgba(2, 27, 68, 0.08);
+      }
       .product-grid, .industries-grid {
         grid-template-columns: repeat(2, 1fr);
       }
@@ -1158,6 +1556,14 @@
     @media (max-width: 768px) {
       .kpi-bar {
         grid-template-columns: repeat(2, 1fr);
+        padding: 18px 14px;
+      }
+      .telemetry-topbar {
+        padding: 12px 16px;
+      }
+      .telemetry-tabs {
+        overflow-x: auto;
+        max-width: 100%;
       }
       .product-grid, .industries-grid, .benefits-grid {
         grid-template-columns: 1fr;
@@ -1256,29 +1662,179 @@
 
 
   <!-- ==========================================
-       SECTION 1: LIVE TRUST & KPI BAR
+       SECTION 1: REAL-TIME LIVE TELEMETRY & KPI DASHBOARD
        ========================================== -->
   <section class="kpi-section" id="kpi-bar">
-    <div class="kpi-bar">
-      <div class="kpi-item">
-        <div class="kpi-value">99.99%</div>
-        <div class="kpi-label">Delivery SLA</div>
+    <div class="telemetry-dock">
+      <!-- Top Live NOC Bar -->
+      <div class="telemetry-topbar">
+        <div class="noc-status-pill">
+          <span class="live-pulse-dot"></span>
+          <span>Live Network Telemetry · Mumbai &amp; Delhi NOC</span>
+        </div>
+
+        <div class="telemetry-tabs" role="tablist" aria-label="Channel Telemetry">
+          <button class="telemetry-tab active" data-channel="all">All Traffic</button>
+          <button class="telemetry-tab" data-channel="sms">Bulk SMS</button>
+          <button class="telemetry-tab" data-channel="rcs">Google RCS</button>
+          <button class="telemetry-tab" data-channel="wa">WhatsApp</button>
+          <button class="telemetry-tab" data-channel="obd">OBD Voice</button>
+        </div>
+
+        <div class="dispatch-counter">
+          <span>TODAY'S VOLUME:</span>
+          <strong id="liveDispatchCount">48,294,180</strong>
+        </div>
       </div>
-      <div class="kpi-item">
-        <div class="kpi-value">&lt; 2.5s</div>
-        <div class="kpi-label">OTP Latency</div>
+
+      <!-- 5 Real-Time KPI Cards with Sparklines -->
+      <div class="kpi-bar">
+        <div class="kpi-item">
+          <div class="kpi-head">
+            <span class="kpi-label">Delivery SLA</span>
+            <span class="kpi-delta" id="kpiSlaBadge">PEAK</span>
+          </div>
+          <div class="kpi-value-row">
+            <div class="kpi-value" id="kpiSlaVal">99.99%</div>
+            <svg class="kpi-spark" viewBox="0 0 58 24" aria-hidden="true">
+              <polyline id="sparkSla" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,14 12,11 22,12 32,7 44,8 56,4"></polyline>
+            </svg>
+          </div>
+          <div class="kpi-sub">Guaranteed Carrier Uptime</div>
+        </div>
+
+        <div class="kpi-item">
+          <div class="kpi-head">
+            <span class="kpi-label">OTP Latency</span>
+            <span class="kpi-delta" id="kpiLatBadge">&lt; 2.5s</span>
+          </div>
+          <div class="kpi-value-row">
+            <div class="kpi-value" id="kpiLatVal">1.82s</div>
+            <svg class="kpi-spark" viewBox="0 0 58 24" aria-hidden="true">
+              <polyline id="sparkLat" fill="none" stroke="#0284c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,16 12,13 22,15 32,10 44,12 56,9"></polyline>
+            </svg>
+          </div>
+          <div class="kpi-sub">Avg P95 Handset Delivery</div>
+        </div>
+
+        <div class="kpi-item">
+          <div class="kpi-head">
+            <span class="kpi-label">Live TPS</span>
+            <span class="kpi-delta" id="kpiTpsBadge">+4.8%</span>
+          </div>
+          <div class="kpi-value-row">
+            <div class="kpi-value" id="kpiTpsVal">15,240</div>
+            <svg class="kpi-spark" viewBox="0 0 58 24" aria-hidden="true">
+              <polyline id="sparkTps" fill="none" stroke="#021b44" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="2,17 12,14 22,16 32,9 44,11 56,5"></polyline>
+            </svg>
+          </div>
+          <div class="kpi-sub">Transactions Per Second</div>
+        </div>
+
+        <div class="kpi-item">
+          <div class="kpi-head">
+            <span class="kpi-label">Telco Hops</span>
+            <span class="kpi-delta blue">1-HOP</span>
+          </div>
+          <div class="kpi-value-row">
+            <div class="kpi-value" id="kpiHopsVal">800+</div>
+            <svg class="kpi-spark" viewBox="0 0 58 24" aria-hidden="true">
+              <rect x="4" y="12" width="6" height="10" rx="2" fill="#021b44" opacity="0.35"></rect>
+              <rect x="14" y="9" width="6" height="13" rx="2" fill="#021b44" opacity="0.55"></rect>
+              <rect x="24" y="6" width="6" height="16" rx="2" fill="#021b44" opacity="0.75"></rect>
+              <rect x="34" y="8" width="6" height="14" rx="2" fill="#0284c7"></rect>
+              <rect x="44" y="3" width="6" height="19" rx="2" fill="#021b44"></rect>
+            </svg>
+          </div>
+          <div class="kpi-sub">Direct SMPP &amp; Cloud Binds</div>
+        </div>
+
+        <div class="kpi-item">
+          <div class="kpi-head">
+            <span class="kpi-label">TRAI DLT</span>
+            <span class="kpi-delta">VERIFIED</span>
+          </div>
+          <div class="kpi-value-row">
+            <div class="kpi-value">100%</div>
+            <svg class="kpi-spark" viewBox="0 0 58 24" aria-hidden="true">
+              <path d="M29 2 L41 6 V13 C41 18.5 35.5 21.5 29 23 C22.5 21.5 17 18.5 17 13 V6 Z" fill="#ecfdf5" stroke="#16a34a" stroke-width="1.8"></path>
+              <polyline points="24,12.5 27.5,16 34.5,9" fill="none" stroke="#16a34a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline>
+            </svg>
+          </div>
+          <div class="kpi-sub">0.4ms Auto-Scrub Engine</div>
+        </div>
       </div>
-      <div class="kpi-item">
-        <div class="kpi-value">15,000</div>
-        <div class="kpi-label">TPS Throughput</div>
+
+      <!-- Real-Time Interactive Wave Graph + Live Carrier Health -->
+      <div class="telemetry-body">
+        <div class="live-graph-panel">
+          <div class="graph-header">
+            <div class="graph-title-group">
+              <h3 id="graphChannelTitle">Real-Time Gateway Throughput (All Channels)</h3>
+              <p>Live 60-second rolling stream · Hover chart to inspect TPS &amp; Latency</p>
+            </div>
+            <div class="graph-legend">
+              <span class="legend-item"><span class="legend-swatch navy"></span>TPS Load</span>
+              <span class="legend-item"><span class="legend-swatch cyan"></span>Delivery Speed</span>
+            </div>
+          </div>
+
+          <div class="graph-canvas-wrap">
+            <canvas id="liveTrafficCanvas"></canvas>
+            <div id="graphTooltip" class="graph-tooltip"></div>
+          </div>
+        </div>
+
+        <div class="carrier-panel">
+          <div>
+            <div class="carrier-panel-title">
+              <h4>Direct Operator Route Health</h4>
+              <span>4 / 4 ONLINE</span>
+            </div>
+            <div class="carrier-list">
+              <div class="carrier-row">
+                <div class="carrier-meta">
+                  <span class="carrier-name"><span class="carrier-dot"></span>Airtel Direct SMPP</span>
+                  <span class="carrier-stats"><b id="latAirtel">1.38s</b> · 99.99%</span>
+                </div>
+                <div class="carrier-track"><div class="carrier-fill" id="barAirtel" style="width: 95%;"></div></div>
+              </div>
+
+              <div class="carrier-row">
+                <div class="carrier-meta">
+                  <span class="carrier-name"><span class="carrier-dot"></span>Jio 5G / 4G Bind</span>
+                  <span class="carrier-stats"><b id="latJio">1.24s</b> · 99.99%</span>
+                </div>
+                <div class="carrier-track"><div class="carrier-fill" id="barJio" style="width: 97%;"></div></div>
+              </div>
+
+              <div class="carrier-row">
+                <div class="carrier-meta">
+                  <span class="carrier-name"><span class="carrier-dot"></span>Vi! Priority Failover</span>
+                  <span class="carrier-stats"><b id="latVi">1.71s</b> · 99.98%</span>
+                </div>
+                <div class="carrier-track"><div class="carrier-fill" id="barVi" style="width: 89%;"></div></div>
+              </div>
+
+              <div class="carrier-row">
+                <div class="carrier-meta">
+                  <span class="carrier-name"><span class="carrier-dot"></span>BSNL &amp; Global Hops</span>
+                  <span class="carrier-stats"><b id="latBsnl">2.08s</b> · 99.96%</span>
+                </div>
+                <div class="carrier-track"><div class="carrier-fill" id="barBsnl" style="width: 84%;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="kpi-item">
-        <div class="kpi-value">800+</div>
-        <div class="kpi-label">Direct Telco Hops</div>
-      </div>
-      <div class="kpi-item">
-        <div class="kpi-value">TRAI</div>
-        <div class="kpi-label">DLT Verified</div>
+
+      <!-- Live Anonymized Delivery Log Ticker -->
+      <div class="telemetry-footer">
+        <div class="live-event-stream" id="liveEventStream">
+          <span class="event-badge ok">✓ DELIVERED</span>
+          <span class="event-meta"><strong>OTP SMS</strong> · +91 98***412 · Route: <strong>Airtel Direct</strong> · DLT: 0.4ms · Latency: <strong>1.38s</strong></span>
+        </div>
+        <span class="noc-region-tag" id="nocClock">SYNCING LIVE STREAM...</span>
       </div>
     </div>
   </section>
@@ -2096,6 +2652,454 @@
       });
 
       requestAnimationFrame(animate);
+    })();
+  </script>
+
+  <!-- ==========================================
+       REAL-TIME LIVE TELEMETRY & GRAPH ENGINE
+       ========================================== -->
+  <script>
+    (function() {
+      const canvas = document.getElementById("liveTrafficCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const tooltip = document.getElementById("graphTooltip");
+      const channelTabs = document.querySelectorAll(".telemetry-tab");
+      const titleEl = document.getElementById("graphChannelTitle");
+
+      const kpiSlaVal = document.getElementById("kpiSlaVal");
+      const kpiLatVal = document.getElementById("kpiLatVal");
+      const kpiTpsVal = document.getElementById("kpiTpsVal");
+      const kpiTpsBadge = document.getElementById("kpiTpsBadge");
+      const kpiHopsVal = document.getElementById("kpiHopsVal");
+      const liveDispatchCount = document.getElementById("liveDispatchCount");
+      const liveEventStream = document.getElementById("liveEventStream");
+      const nocClock = document.getElementById("nocClock");
+
+      const sparkTps = document.getElementById("sparkTps");
+      const sparkLat = document.getElementById("sparkLat");
+
+      const channels = {
+        all: {
+          title: "Real-Time Gateway Throughput (All Channels)",
+          baseTps: 15100,
+          tpsVariance: 1650,
+          minY: 10000,
+          maxY: 19000,
+          baseLat: 1.82,
+          latVariance: 0.24,
+          sla: "99.99%",
+          hops: "800+"
+        },
+        sms: {
+          title: "Real-Time Bulk SMS & DLT Route Throughput",
+          baseTps: 10800,
+          tpsVariance: 1200,
+          minY: 7000,
+          maxY: 14000,
+          baseLat: 1.64,
+          latVariance: 0.22,
+          sla: "99.99%",
+          hops: "420+"
+        },
+        rcs: {
+          title: "Real-Time Google RCS Business Messaging Stream",
+          baseTps: 2650,
+          tpsVariance: 420,
+          minY: 1200,
+          maxY: 4000,
+          baseLat: 1.41,
+          latVariance: 0.18,
+          sla: "99.98%",
+          hops: "140+"
+        },
+        wa: {
+          title: "Real-Time Meta WhatsApp Cloud API Traffic",
+          baseTps: 3920,
+          tpsVariance: 540,
+          minY: 2000,
+          maxY: 5600,
+          baseLat: 1.18,
+          latVariance: 0.16,
+          sla: "99.99%",
+          hops: "160+"
+        },
+        obd: {
+          title: "Real-Time Cloud OBD Voice & IVR Concurrency",
+          baseTps: 1840,
+          tpsVariance: 290,
+          minY: 800,
+          maxY: 2800,
+          baseLat: 0.92,
+          latVariance: 0.14,
+          sla: "99.97%",
+          hops: "80+"
+        }
+      };
+
+      let activeKey = "all";
+      const POINT_COUNT = 36;
+      let tpsSeries = [];
+      let latSeries = [];
+      let hoverIndex = -1;
+      let pulsePhase = 0;
+      let totalVolume = 48294180;
+
+      function seedChannel(key) {
+        const cfg = channels[key];
+        tpsSeries = [];
+        latSeries = [];
+        let t = cfg.baseTps;
+        let l = cfg.baseLat;
+        for (let i = 0; i < POINT_COUNT; i++) {
+          t += (Math.random() - 0.48) * cfg.tpsVariance * 0.45;
+          t = Math.max(cfg.minY + cfg.tpsVariance * 0.4, Math.min(cfg.maxY - cfg.tpsVariance * 0.35, t));
+          l += (Math.random() - 0.5) * cfg.latVariance * 0.4;
+          l = Math.max(cfg.baseLat - cfg.latVariance, Math.min(cfg.baseLat + cfg.latVariance, l));
+          tpsSeries.push(Math.round(t));
+          latSeries.push(Number(l.toFixed(2)));
+        }
+        titleEl.textContent = cfg.title;
+        kpiSlaVal.textContent = cfg.sla;
+        kpiHopsVal.textContent = cfg.hops;
+        updateKPIReadouts();
+        drawGraph();
+      }
+
+      function updateSparkline(el, values, invert) {
+        if (!el || values.length < 6) return;
+        const recent = values.slice(-6);
+        const min = Math.min(...recent);
+        const max = Math.max(...recent);
+        const span = Math.max(max - min, 0.01);
+        const pts = recent.map((v, i) => {
+          const x = 2 + (i * 54) / 5;
+          const norm = (v - min) / span;
+          const y = invert ? (4 + norm * 16) : (20 - norm * 16);
+          return x.toFixed(1) + "," + y.toFixed(1);
+        }).join(" ");
+        el.setAttribute("points", pts);
+      }
+
+      function updateKPIReadouts() {
+        const cfg = channels[activeKey];
+        const latestTps = tpsSeries[tpsSeries.length - 1];
+        const prevTps = tpsSeries[tpsSeries.length - 2] || latestTps;
+        const latestLat = latSeries[latSeries.length - 1];
+
+        kpiTpsVal.textContent = latestTps.toLocaleString("en-IN");
+        kpiLatVal.textContent = latestLat.toFixed(2) + "s";
+
+        const pct = (((latestTps - prevTps) / Math.max(1, prevTps)) * 100);
+        const sign = pct >= 0 ? "+" : "";
+        kpiTpsBadge.textContent = sign + pct.toFixed(1) + "%";
+
+        updateSparkline(sparkTps, tpsSeries, false);
+        updateSparkline(sparkLat, latSeries, true);
+      }
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+        canvas.height = Math.max(160, Math.floor(rect.height * dpr));
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        drawGraph();
+      }
+
+      function drawSmoothPath(points) {
+        if (points.length < 2) return;
+        ctx.beginPath();
+        ctx.moveTo(points[0].x, points[0].y);
+        for (let i = 0; i < points.length - 1; i++) {
+          const xc = (points[i].x + points[i + 1].x) / 2;
+          const yc = (points[i].y + points[i + 1].y) / 2;
+          ctx.quadraticCurveTo(points[i].x, points[i].y, xc, yc);
+        }
+        const last = points[points.length - 1];
+        ctx.lineTo(last.x, last.y);
+      }
+
+      function drawGraph() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const w = rect.width;
+        const h = rect.height;
+        const cfg = channels[activeKey];
+
+        const padL = 48;
+        const padR = 16;
+        const padT = 14;
+        const padB = 26;
+        const plotW = w - padL - padR;
+        const plotH = h - padT - padB;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Horizontal Gridlines & Y Labels
+        const gridSteps = 4;
+        ctx.font = "600 10.5px 'JetBrains Mono', monospace";
+        ctx.textAlign = "right";
+        ctx.textBaseline = "middle";
+
+        for (let i = 0; i <= gridSteps; i++) {
+          const y = padT + (plotH * i) / gridSteps;
+          const val = cfg.maxY - ((cfg.maxY - cfg.minY) * i) / gridSteps;
+
+          ctx.strokeStyle = "rgba(2, 27, 68, 0.07)";
+          ctx.lineWidth = 1;
+          ctx.setLineDash([4, 4]);
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(w - padR, y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = "rgba(2, 27, 68, 0.5)";
+          const label = val >= 1000 ? (val / 1000).toFixed(1) + "k" : Math.round(val).toString();
+          ctx.fillText(label, padL - 8, y);
+        }
+
+        // X Axis Time Labels
+        ctx.textAlign = "center";
+        ctx.textBaseline = "top";
+        const xLabels = ["-60s", "-45s", "-30s", "-15s", "NOW"];
+        xLabels.forEach((lbl, idx) => {
+          const x = padL + (plotW * idx) / (xLabels.length - 1);
+          ctx.fillStyle = idx === xLabels.length - 1 ? "#021b44" : "rgba(2, 27, 68, 0.45)";
+          ctx.fillText(lbl, x, h - padB + 8);
+        });
+
+        // Build Coordinate Arrays
+        const tpsPts = tpsSeries.map((val, idx) => {
+          const x = padL + (plotW * idx) / (POINT_COUNT - 1);
+          const norm = (val - cfg.minY) / (cfg.maxY - cfg.minY);
+          const y = padT + plotH - norm * plotH;
+          return { x, y, val };
+        });
+
+        const latMin = cfg.baseLat - cfg.latVariance * 1.4;
+        const latMax = cfg.baseLat + cfg.latVariance * 1.4;
+        const latPts = latSeries.map((val, idx) => {
+          const x = padL + (plotW * idx) / (POINT_COUNT - 1);
+          const norm = 1 - (val - latMin) / (latMax - latMin);
+          const y = padT + plotH * 0.25 + (1 - norm) * (plotH * 0.55);
+          return { x, y, val };
+        });
+
+        // TPS Gradient Area Fill
+        drawSmoothPath(tpsPts);
+        ctx.lineTo(tpsPts[tpsPts.length - 1].x, padT + plotH);
+        ctx.lineTo(tpsPts[0].x, padT + plotH);
+        ctx.closePath();
+        const grad = ctx.createLinearGradient(0, padT, 0, padT + plotH);
+        grad.addColorStop(0, "rgba(2, 27, 68, 0.20)");
+        grad.addColorStop(0.65, "rgba(2, 132, 199, 0.06)");
+        grad.addColorStop(1, "rgba(2, 27, 68, 0.0)");
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Secondary Latency Wave Line (Cyan)
+        drawSmoothPath(latPts);
+        ctx.strokeStyle = "#0284c7";
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([5, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Primary TPS Wave Line (Navy)
+        drawSmoothPath(tpsPts);
+        ctx.strokeStyle = "#021b44";
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+
+        // Live Leading Beacon Pulse Dot
+        const head = tpsPts[tpsPts.length - 1];
+        const pulseR = 4.5 + Math.sin(pulsePhase) * 3.5;
+        ctx.beginPath();
+        ctx.arc(head.x, head.y, pulseR + 4, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(2, 132, 199, 0.22)";
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(head.x, head.y, 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#021b44";
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+
+        // Interactive Hover Crosshair
+        if (hoverIndex >= 0 && hoverIndex < tpsPts.length) {
+          const hp = tpsPts[hoverIndex];
+          const lp = latPts[hoverIndex];
+
+          ctx.strokeStyle = "rgba(2, 27, 68, 0.25)";
+          ctx.lineWidth = 1;
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(hp.x, padT);
+          ctx.lineTo(hp.x, padT + plotH);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.beginPath();
+          ctx.arc(hp.x, hp.y, 5, 0, Math.PI * 2);
+          ctx.fillStyle = "#021b44";
+          ctx.fill();
+          ctx.strokeStyle = "#ffffff";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(lp.x, lp.y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = "#0284c7";
+          ctx.fill();
+        }
+      }
+
+      // Mouse Hover Inspection
+      canvas.addEventListener("mousemove", (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mx = e.clientX - rect.left;
+        const padL = 48;
+        const padR = 16;
+        const plotW = rect.width - padL - padR;
+        const ratio = Math.max(0, Math.min(1, (mx - padL) / plotW));
+        hoverIndex = Math.round(ratio * (POINT_COUNT - 1));
+
+        const secAgo = Math.round((POINT_COUNT - 1 - hoverIndex) * (60 / (POINT_COUNT - 1)));
+        const tps = tpsSeries[hoverIndex];
+        const lat = latSeries[hoverIndex];
+
+        tooltip.innerHTML =
+          "<div><strong>" + (secAgo === 0 ? "LIVE NOW" : "-" + secAgo + "s ago") + "</strong></div>" +
+          "<div>TPS Load: <span style='color:#38bdf8'>" + tps.toLocaleString("en-IN") + "</span></div>" +
+          "<div>Latency : <span style='color:#86efac'>" + lat.toFixed(2) + "s</span></div>";
+
+        const tipX = Math.min(rect.width - 155, Math.max(10, mx + 12));
+        tooltip.style.left = tipX + "px";
+        tooltip.style.top = "10px";
+        tooltip.style.opacity = "1";
+        drawGraph();
+      });
+
+      canvas.addEventListener("mouseleave", () => {
+        hoverIndex = -1;
+        tooltip.style.opacity = "0";
+        drawGraph();
+      });
+
+      // Channel Tabs Switching
+      channelTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          channelTabs.forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          activeKey = tab.getAttribute("data-channel");
+          seedChannel(activeKey);
+        });
+      });
+
+      // Live Data Stream Ticker (Every 950ms)
+      function tickData() {
+        const cfg = channels[activeKey];
+        const lastT = tpsSeries[tpsSeries.length - 1];
+        const lastL = latSeries[latSeries.length - 1];
+
+        let nextT = lastT + (Math.random() - 0.48) * cfg.tpsVariance * 0.42;
+        nextT = nextT * 0.82 + cfg.baseTps * 0.18;
+        nextT = Math.max(cfg.minY + cfg.tpsVariance * 0.35, Math.min(cfg.maxY - cfg.tpsVariance * 0.3, nextT));
+
+        let nextL = lastL + (Math.random() - 0.5) * cfg.latVariance * 0.45;
+        nextL = nextL * 0.8 + cfg.baseLat * 0.2;
+        nextL = Math.max(cfg.baseLat - cfg.latVariance, Math.min(cfg.baseLat + cfg.latVariance, nextL));
+
+        tpsSeries.shift();
+        tpsSeries.push(Math.round(nextT));
+        latSeries.shift();
+        latSeries.push(Number(nextL.toFixed(2)));
+
+        updateKPIReadouts();
+
+        // Update Live Carrier Metrics subtly
+        const carriers = [
+          { latId: "latAirtel", barId: "barAirtel", base: 1.38, minW: 92, maxW: 97 },
+          { latId: "latJio",    barId: "barJio",    base: 1.24, minW: 94, maxW: 99 },
+          { latId: "latVi",     barId: "barVi",     base: 1.71, minW: 86, maxW: 92 },
+          { latId: "latBsnl",   barId: "barBsnl",   base: 2.08, minW: 81, maxW: 87 }
+        ];
+        carriers.forEach((c) => {
+          const lEl = document.getElementById(c.latId);
+          const bEl = document.getElementById(c.barId);
+          const val = (c.base + (Math.random() - 0.5) * 0.16).toFixed(2);
+          const wPct = Math.round(c.minW + Math.random() * (c.maxW - c.minW));
+          if (lEl) lEl.textContent = val + "s";
+          if (bEl) bEl.style.width = wPct + "%";
+        });
+
+        drawGraph();
+      }
+
+      // Smooth Volume Counter (Every 150ms)
+      setInterval(() => {
+        totalVolume += Math.floor(140 + Math.random() * 210);
+        if (liveDispatchCount) {
+          liveDispatchCount.textContent = totalVolume.toLocaleString("en-IN");
+        }
+      }, 150);
+
+      // Live Event Feed Rotation (Every 2.2s)
+      const events = [
+        { type: "OTP SMS", route: "Airtel Direct SMPP", phone: "+91 98***412", dlt: "0.4ms", lat: "1.34s" },
+        { type: "RCS CARD", route: "Google Jibe Hub", phone: "+91 97***809", dlt: "Verified", lat: "1.18s" },
+        { type: "WHATSAPP API", route: "Meta Tier-4 Cloud", phone: "+91 99***274", dlt: "Template OK", lat: "1.09s" },
+        { type: "BFSI ALERT", route: "Jio 5G SMPP Bind", phone: "+91 96***531", dlt: "0.3ms", lat: "1.22s" },
+        { type: "OBD VOICE", route: "Vi! SIP Trunk", phone: "+91 91***618", dlt: "CLI Approved", lat: "0.89s" }
+      ];
+      let evIdx = 0;
+      setInterval(() => {
+        evIdx = (evIdx + 1) % events.length;
+        const ev = events[evIdx];
+        if (liveEventStream) {
+          liveEventStream.style.opacity = "0.25";
+          setTimeout(() => {
+            liveEventStream.innerHTML =
+              "<span class='event-badge ok'>✓ DELIVERED</span>" +
+              "<span class='event-meta'><strong>" + ev.type + "</strong> · " + ev.phone +
+              " · Route: <strong>" + ev.route + "</strong> · DLT: " + ev.dlt +
+              " · Latency: <strong>" + ev.lat + "</strong></span>";
+            liveEventStream.style.opacity = "1";
+          }, 180);
+        }
+      }, 2400);
+
+      // Live IST NOC Clock
+      function updateClock() {
+        if (!nocClock) return;
+        const now = new Date();
+        const ist = now.toLocaleTimeString("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour12: false,
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+        nocClock.textContent = "NOC SYNC · " + ist + " IST";
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // Smooth Beacon Pulse Animation
+      function pulseLoop() {
+        pulsePhase += 0.08;
+        drawGraph();
+        requestAnimationFrame(pulseLoop);
+      }
+
+      window.addEventListener("resize", resizeCanvas);
+      seedChannel("all");
+      resizeCanvas();
+      setInterval(tickData, 950);
+      requestAnimationFrame(pulseLoop);
     })();
   </script>
 </body>
