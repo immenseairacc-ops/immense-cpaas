@@ -1087,15 +1087,15 @@
 
     /* MAIN 3D SPATIAL STAGE: 3D MacBook Pro -> Curved Optical Relays -> 3D Titanium iPhone */
     .telco-theater {
-      max-width: 1280px;
+      max-width: 1300px;
       margin: 34px auto 0;
       position: relative;
       z-index: 5;
       display: grid;
-      grid-template-columns: 404px 234px 276px;
+      grid-template-columns: 386px 224px 312px;
       justify-content: space-between;
       align-items: center;
-      min-height: 492px;
+      min-height: 528px;
     }
 
     /* Full-Stage 60 FPS Optical Laser Highway Canvas */
@@ -1145,7 +1145,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      width: 404px;
+      width: 386px;
       perspective: 1200px;
     }
 
@@ -1181,7 +1181,7 @@
 
     .macbook-lid {
       position: relative;
-      width: 374px;
+      width: 358px;
       background: linear-gradient(155deg, #1d3c74 0%, #091833 55%, #050f24 100%);
       border: 2px solid rgba(148, 197, 255, 0.48);
       border-bottom: none;
@@ -1570,7 +1570,7 @@
     /* Sculpted Brushed Silver-Titanium MacBook Chassis Base */
     .macbook-base {
       position: relative;
-      width: 404px;
+      width: 386px;
       height: 15px;
       background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 34%, #334155 78%, #0f172a 100%);
       border-radius: 2px 2px 16px 16px;
@@ -1609,7 +1609,7 @@
       display: flex;
       flex-direction: column;
       gap: 13px;
-      width: 234px;
+      width: 224px;
     }
 
     .relay-header-tag {
@@ -1733,7 +1733,7 @@
     }
 
     /* ============================================================
-       STAGE 3: 3D ANGLED FLAGSHIP TITANIUM SMARTPHONE (276px)
+       STAGE 3: STANDARD FLAGSHIP SMARTPHONE (IMMENSEAIR PROPORTIONS)
        ============================================================ */
     .phone-stage-3d {
       position: relative;
@@ -1741,61 +1741,60 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      width: 276px;
-      perspective: 1100px;
+      width: 312px;
     }
 
-    /* Studio Floor Spotlight Glow Under Phone */
+    /* Soft Studio Floor Glow Under Smartphone */
     .phone-stage-3d::after {
       content: "";
       position: absolute;
-      bottom: 20px;
+      bottom: 22px;
       left: 50%;
       transform: translateX(-50%);
-      width: 220px;
-      height: 34px;
-      background: radial-gradient(ellipse, rgba(74, 222, 128, 0.28) 0%, rgba(2, 27, 68, 0) 72%);
+      width: 256px;
+      height: 36px;
+      background: radial-gradient(ellipse, rgba(56, 189, 248, 0.3) 0%, rgba(2, 27, 68, 0) 74%);
       pointer-events: none;
       z-index: -1;
     }
 
     .titanium-phone-frame {
       position: relative;
-      width: 266px;
-      background: linear-gradient(155deg, #334e80 0%, #0b1b38 45%, #050f24 100%);
-      border-radius: 40px;
-      padding: 9px;
-      border: 2.2px solid rgba(148, 197, 255, 0.52);
+      width: 312px;
+      background: linear-gradient(160deg, #1b3668 0%, #071734 48%, #030e24 100%);
+      border-radius: 44px;
+      padding: 11px;
+      border: 2px solid rgba(148, 197, 255, 0.48);
       box-shadow:
-        0 28px 60px rgba(0, 0, 0, 0.58),
-        0 0 34px rgba(56, 189, 248, 0.18),
-        inset 0 1px 0 rgba(255, 255, 255, 0.4);
-      transform: rotateY(-8deg) rotateX(1.5deg);
-      transition: transform 0.42s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+        0 30px 64px rgba(0, 0, 0, 0.56),
+        0 0 36px rgba(56, 189, 248, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.36);
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease, box-shadow 0.24s ease;
     }
 
     .phone-stage-3d:hover .titanium-phone-frame {
-      transform: rotateY(0deg) rotateX(0deg);
+      transform: translateY(-4px);
     }
 
     .titanium-phone-frame.pulse-hit {
       border-color: #4ade80;
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.58), 0 0 46px rgba(74, 222, 128, 0.5);
-      animation: phoneHaptic 0.34s ease;
+      box-shadow: 0 30px 64px rgba(0, 0, 0, 0.56), 0 0 44px rgba(74, 222, 128, 0.46);
+      animation: phoneHaptic 0.32s ease;
     }
 
     @keyframes phoneHaptic {
-      0%, 100% { transform: rotateY(-8deg) rotateX(1.5deg) translate3d(0, 0, 0); }
-      25% { transform: rotateY(-6deg) rotateX(1.5deg) translate3d(2px, -2px, 0); }
-      55% { transform: rotateY(-10deg) rotateX(1.5deg) translate3d(-2px, 1px, 0); }
-      80% { transform: rotateY(-7deg) rotateX(1.5deg) translate3d(1px, 0, 0); }
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      25% { transform: translate3d(2px, -2px, 0); }
+      55% { transform: translate3d(-2px, 1px, 0); }
+      80% { transform: translate3d(1px, 0, 0); }
     }
 
+    /* Authentic ImmenseAir Lockscreen Display */
     .titanium-screen {
-      background: linear-gradient(180deg, #eff6ff 0%, #ffffff 55%, #f8fafc 100%);
-      border-radius: 31px;
-      padding: 11px 12px 13px;
-      min-height: 416px;
+      background: linear-gradient(180deg, #eaf2ff 0%, #f7faff 48%, #edf4ff 100%);
+      border-radius: 33px;
+      padding: 13px 14px 12px;
+      min-height: 500px;
       display: flex;
       flex-direction: column;
       text-align: left;
@@ -1804,33 +1803,32 @@
       overflow: hidden;
     }
 
-    /* Live Expanding Dynamic Island */
     .phone-top-sys {
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.64rem;
+      font-size: 11px;
       font-weight: 800;
       color: #021b44;
-      margin-bottom: 9px;
+      padding: 0 4px;
       min-height: 24px;
     }
 
     .dynamic-island {
-      height: 18px;
-      min-width: 72px;
-      max-width: 174px;
-      padding: 0 8px;
-      background: #040d21;
+      height: 20px;
+      min-width: 84px;
+      max-width: 184px;
+      padding: 0 9px;
+      background: #021b44;
       border-radius: 999px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
       color: #ffffff;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.54rem;
+      font-size: 9.5px;
       font-weight: 700;
       overflow: hidden;
       white-space: nowrap;
@@ -1842,10 +1840,9 @@
     }
 
     .dynamic-island.expanded {
-      height: 24px;
-      padding: 0 11px;
-      background: #021b44;
-      box-shadow: 0 6px 16px rgba(2, 27, 68, 0.35);
+      height: 25px;
+      padding: 0 12px;
+      box-shadow: 0 6px 16px rgba(2, 27, 68, 0.32);
     }
 
     .dynamic-island.expanded .di-text {
@@ -1861,84 +1858,111 @@
       flex-shrink: 0;
     }
 
-    .phone-sub-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.61rem;
+    /* Authentic ImmenseAir Lockscreen Clock Header */
+    .sms-lock-header {
+      text-align: center;
+      padding: 16px 0 14px;
+    }
+
+    .sms-lock-clock {
+      font-family: 'Archivo', 'Plus Jakarta Sans', sans-serif;
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      color: #021b44;
+      line-height: 1;
+    }
+
+    .sms-lock-date {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
       font-weight: 700;
-      color: rgba(2, 27, 68, 0.6);
-      padding-bottom: 8px;
-      border-bottom: 1px solid rgba(2, 27, 68, 0.08);
-      margin-bottom: 10px;
+      color: rgba(2, 27, 68, 0.65);
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .phone-carrier-pill {
       background: #021b44;
       color: #ffffff;
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
-      font-size: 0.57rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9.5px;
+      font-weight: 700;
     }
 
-    /* Live Hero Message Notification Card */
+    /* Authentic ImmenseAir Lockscreen Notification Cards */
+    .phone-notif-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+      justify-content: flex-start;
+    }
+
     .phone-msg-card {
       background: #ffffff;
-      border: 1.5px solid rgba(2, 27, 68, 0.11);
-      border-left: 4px solid #021b44;
-      border-radius: 15px;
-      padding: 11px 11px;
-      box-shadow: 0 10px 26px rgba(2, 27, 68, 0.1);
-      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.22s ease;
+      border: 1.5px solid rgba(2, 27, 68, 0.14);
+      border-radius: 18px;
+      padding: 13px 14px;
+      box-shadow: 0 14px 30px rgba(2, 27, 68, 0.12), 0 4px 10px rgba(2, 27, 68, 0.05);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, border-color 0.24s ease;
     }
 
-    .phone-msg-card.ch-rcs { border-left-color: #1d4ed8; }
-    .phone-msg-card.ch-wa  { border-left-color: #16a34a; background: #f4fdf7; }
+    .phone-msg-card.ch-rcs { border-color: rgba(29, 78, 216, 0.38); }
+    .phone-msg-card.ch-wa  { border-color: rgba(22, 163, 74, 0.42); background: #f8fef9; }
 
     .phone-msg-card.entering {
       opacity: 0;
-      transform: translate3d(0, -22px, 0) scale(0.94);
+      transform: translate3d(0, -18px, 0) scale(0.95);
     }
 
     .phone-msg-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
       gap: 6px;
     }
 
-    .phone-msg-sender {
-      font-family: 'Archivo', sans-serif;
-      font-size: 0.78rem;
-      font-weight: 900;
-      color: #021b44;
-      display: inline-flex;
+    .phone-notif-brand {
+      display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+      min-width: 0;
     }
 
-    .phone-verified {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: #16a34a;
-      color: #ffffff;
-      font-size: 9px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .phone-notif-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      object-fit: contain;
+      background: #ffffff;
+      border: 1px solid rgba(2, 27, 68, 0.14);
+      padding: 1px;
+      flex-shrink: 0;
+    }
+
+    .phone-msg-sender {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #021b44;
+      white-space: nowrap;
     }
 
     .phone-msg-ch {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.56rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9.5px;
       font-weight: 800;
-      color: #0284c7;
+      color: #0369a1;
       background: #e0f2fe;
       padding: 2px 7px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .phone-msg-card.ch-wa .phone-msg-ch {
@@ -1946,30 +1970,38 @@
       background: #dcfce7;
     }
 
+    .phone-notif-time {
+      font-size: 10px;
+      font-weight: 600;
+      color: #64748b;
+      flex-shrink: 0;
+    }
+
     .phone-rcs-banner {
       display: none;
-      margin-bottom: 7px;
-      padding: 7px 9px;
-      border-radius: 9px;
-      background: linear-gradient(135deg, #021b44 0%, #1049a8 100%);
+      margin-bottom: 8px;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #021b44 0%, #0f47a3 100%);
       color: #ffffff;
       font-family: 'Archivo', sans-serif;
-      font-size: 0.7rem;
+      font-size: 11.5px;
       font-weight: 800;
     }
 
     .phone-rcs-banner small {
       display: block;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.54rem;
+      font-size: 8.5px;
       color: #7dd3fc;
-      margin-bottom: 1px;
+      margin-bottom: 2px;
     }
 
     .phone-msg-body {
-      font-size: 0.74rem;
-      line-height: 1.44;
-      color: #1e293b;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12px;
+      line-height: 1.48;
+      color: #334155;
       font-weight: 500;
       word-break: break-word;
     }
@@ -1980,8 +2012,8 @@
     }
 
     .phone-msg-actions {
-      margin-top: 8px;
-      padding-top: 7px;
+      margin-top: 9px;
+      padding-top: 8px;
       border-top: 1px solid rgba(2, 27, 68, 0.08);
       display: flex;
       align-items: center;
@@ -1992,51 +2024,67 @@
     .phone-action-chip {
       background: #021b44;
       color: #ffffff;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.6rem;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5px;
       font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 7px;
+      padding: 4px 10px;
+      border-radius: 8px;
     }
 
     .phone-msg-card.ch-wa .phone-action-chip { background: #16a34a; }
 
     .phone-action-meta {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.59rem;
+      font-size: 10px;
       font-weight: 700;
       color: #0284c7;
     }
 
-    /* Stacked Previous Notification Card */
+    /* Realistic Stacked Secondary Notification Card */
     .phone-stack-prev {
-      margin-top: 9px;
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.88);
       border: 1px solid rgba(2, 27, 68, 0.09);
-      border-radius: 12px;
-      padding: 8px 10px;
-      box-shadow: 0 4px 12px rgba(2, 27, 68, 0.05);
+      border-radius: 16px;
+      padding: 11px 13px;
+      box-shadow: 0 6px 16px rgba(2, 27, 68, 0.05);
     }
 
     .stack-prev-top {
       display: flex;
+      align-items: center;
       justify-content: space-between;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.58rem;
-      font-weight: 700;
-      color: rgba(2, 27, 68, 0.66);
-      margin-bottom: 3px;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .stack-prev-brand {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #021b44;
+    }
+
+    .stack-prev-meta {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #64748b;
     }
 
     .stack-prev-txt {
-      font-size: 0.66rem;
-      color: rgba(30, 41, 59, 0.72);
-      white-space: nowrap;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 11px;
+      line-height: 1.4;
+      color: #475569;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
       overflow: hidden;
-      text-overflow: ellipsis;
     }
 
-    /* Live DLR Receipt + Stopwatch Footer */
+    /* Compact Live DLR Receipt Footer + Home Indicator */
     .phone-dlr-receipt {
       margin-top: auto;
       padding-top: 10px;
@@ -2044,11 +2092,11 @@
 
     .dlr-pill {
       background: #ecfdf5;
-      border: 1.2px solid rgba(22, 163, 74, 0.36);
-      border-radius: 12px;
-      padding: 8px 10px;
+      border: 1px solid rgba(22, 163, 74, 0.34);
+      border-radius: 13px;
+      padding: 8px 11px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.62rem;
+      font-size: 10px;
       color: #15803d;
       line-height: 1.42;
     }
@@ -2058,16 +2106,24 @@
       align-items: center;
       justify-content: space-between;
       color: #021b44;
-      font-size: 0.65rem;
+      font-size: 10.5px;
       margin-bottom: 2px;
     }
 
     .dlr-code {
       background: #16a34a;
       color: #ffffff;
-      font-size: 0.55rem;
+      font-size: 9px;
       padding: 1px 6px;
       border-radius: 999px;
+    }
+
+    .phone-home-bar {
+      width: 112px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(2, 27, 68, 0.22);
+      margin: 10px auto 0;
     }
 
     .mobile-flow-bridge {
@@ -2578,7 +2634,7 @@
       }
     }
 
-    @media (max-width: 1080px) {
+    @media (max-width: 1120px) {
       .kpi-bar {
         grid-template-columns: repeat(3, 1fr);
       }
@@ -3252,14 +3308,14 @@
                       id="liveCustomMsgInput"
                       class="mac-composer-input"
                       maxlength="110"
-                      value="Your OTP for INR 24,500 at Amazon Pay is 482910."
+                      value="482910 is your One-Time Password (OTP) for Immense Smart login. Valid for 5 mins."
                       aria-label="Type custom live message to send to phone"
                     />
                   </div>
 
                   <!-- Live Dispatch Log Line -->
                   <div class="mac-console-line">
-                    <span id="streamText1">HDFCBK → AIRTEL 5G · 1.38s</span>
+                    <span id="streamText1">VK-IMMENS-S → AIRTEL 5G · 1.38s</span>
                     <span id="streamBadge1" class="stream-ok">200 OK</span>
                   </div>
 
@@ -3352,7 +3408,7 @@
 
       <div class="mobile-flow-bridge">↓ INSTANT HANDSET DELIVERY + DLR ↓</div>
 
-      <!-- STAGE 3: 3D ANGLED FLAGSHIP TITANIUM SMARTPHONE -->
+      <!-- STAGE 3: STANDARD FLAGSHIP SMARTPHONE (IMMENSEAIR LOCKSCREEN STYLE) -->
       <div class="phone-stage-3d">
         <div class="titanium-phone-frame" id="userPhoneFrame">
           <span class="conn-port left" id="portPhoneIn"></span>
@@ -3363,47 +3419,63 @@
                 <span class="di-dot"></span>
                 <span class="di-text" id="phoneDiText">AIRTEL 5G · DELIVERED</span>
               </div>
-              <span>5G ▮▮▮</span>
+              <span>5G · 100%</span>
             </div>
 
-            <div class="phone-sub-bar">
-              <span>+91 98***412</span>
-              <span class="phone-carrier-pill" id="phoneCarrierBadge">AIRTEL 5G</span>
-            </div>
-
-            <!-- Live Incoming Hero Notification -->
-            <div class="phone-msg-card" id="phoneMsgCard">
-              <div class="phone-msg-head">
-                <span class="phone-msg-sender"><span class="phone-verified">✓</span><span id="phoneSenderName">HDFCBK</span></span>
-                <span class="phone-msg-ch" id="phoneChannelTag">SMS OTP</span>
-              </div>
-              <div class="phone-rcs-banner" id="phoneRcsBanner">
-                <small>VERIFIED GOOGLE RCS CARD</small>
-                <span id="phoneRcsHeadline">Winter Luxe Drop · 50% OFF</span>
-              </div>
-              <div class="phone-msg-body" id="phoneMsgBody">
-                Your OTP for INR 24,500 at Amazon Pay is <strong>482910</strong>.
-              </div>
-              <div class="phone-msg-actions">
-                <span class="phone-action-chip" id="phoneActionChip">Copy OTP</span>
-                <span class="phone-action-meta" id="phoneActionMeta">1.38s · ✓✓</span>
+            <!-- Authentic Lockscreen Clock Header -->
+            <div class="sms-lock-header">
+              <div class="sms-lock-clock">09:41</div>
+              <div class="sms-lock-date">
+                <span>Immense Smart · Live SMS</span>
+                <span class="phone-carrier-pill" id="phoneCarrierBadge">AIRTEL 5G</span>
               </div>
             </div>
 
-            <!-- Stacked Previous Delivered Notification -->
-            <div class="phone-stack-prev">
-              <div class="stack-prev-top">
-                <span id="phonePrevSender">Prev: ICICIB · SMS</span>
-                <span id="phonePrevMeta">1.24s ✓</span>
+            <!-- Authentic Live Lockscreen Notification Stack -->
+            <div class="phone-notif-stack">
+              <div class="phone-msg-card" id="phoneMsgCard">
+                <div class="phone-msg-head">
+                  <div class="phone-notif-brand">
+                    <img class="iss-logo-img phone-notif-icon" src="" alt="">
+                    <span class="phone-msg-sender" id="phoneSenderName">VK-IMMENS-S</span>
+                    <span class="phone-msg-ch" id="phoneChannelTag">OTP · 1.38s</span>
+                  </div>
+                  <span class="phone-notif-time">now</span>
+                </div>
+                <div class="phone-rcs-banner" id="phoneRcsBanner">
+                  <small>VERIFIED GOOGLE RCS CARD</small>
+                  <span id="phoneRcsHeadline">Festive VIP Drop · 25% OFF</span>
+                </div>
+                <div class="phone-msg-body" id="phoneMsgBody">
+                  <strong>482910</strong> is your One-Time Password (OTP) for Immense Smart login. Valid for 5 mins.
+                </div>
+                <div class="phone-msg-actions">
+                  <span class="phone-action-chip" id="phoneActionChip">Copy 482910</span>
+                  <span class="phone-action-meta" id="phoneActionMeta">DLT Verified · ✓✓</span>
+                </div>
               </div>
-              <div class="stack-prev-txt" id="phonePrevBody">Use verification code 739104 to authorize UPI AutoPay.</div>
-            </div>
 
-            <!-- Live DLR Receipt -->
-            <div class="phone-dlr-receipt">
-              <div class="dlr-pill">
-                <strong><span id="dlrTitle">✓ DELIVERED TO HANDSET</span><span class="dlr-code">200 OK</span></strong>
-                <span id="dlrDetail">Route: Airtel Direct · 1.38s · 0 Hops</span>
+              <!-- Stacked Previous Notification -->
+              <div class="phone-stack-prev">
+                <div class="stack-prev-top">
+                  <div class="stack-prev-brand">
+                    <img class="iss-logo-img phone-notif-icon" src="" alt="">
+                    <span id="phonePrevSender">AD-IMMENS-T</span>
+                  </div>
+                  <span class="stack-prev-meta" id="phonePrevMeta">1m ago</span>
+                </div>
+                <div class="stack-prev-txt" id="phonePrevBody">
+                  Order #ISS-84920 (Rs. 2,499) is confirmed &amp; packed for dispatch.
+                </div>
+              </div>
+
+              <!-- Live DLR Receipt + Home Indicator -->
+              <div class="phone-dlr-receipt">
+                <div class="dlr-pill">
+                  <strong><span id="dlrTitle">✓ DELIVERED TO HANDSET</span><span class="dlr-code">200 OK</span></strong>
+                  <span id="dlrDetail">Route: Airtel SMPP · 1.38s · DLT OK</span>
+                </div>
+                <div class="phone-home-bar" aria-hidden="true"></div>
               </div>
             </div>
           </div>
@@ -4422,19 +4494,20 @@
 
       const presets = {
         sms: [
-          { sender: "HDFCBK", tag: "SMS OTP", chip: "Copy OTP", text: "Your OTP for INR 24,500 at Amazon Pay is 482910." },
-          { sender: "ICICIB", tag: "SMS OTP", chip: "Copy OTP", text: "Use verification code 739104 to authorize UPI AutoPay." },
-          { sender: "MYNTRA", tag: "DLT SMS", chip: "Track PIN", text: "Order #MN9821 Out for Delivery! Share PIN 6042." }
+          { sender: "VK-IMMENS-S", tag: "OTP · 1.38s",    chip: "Copy 482910", text: "482910 is your One-Time Password (OTP) for Immense Smart login. Valid for 5 mins." },
+          { sender: "AX-IMMENS-P", tag: "Promotional",    chip: "Use FEST25",  text: "Festive Sale! Get flat 25% OFF on your next order. Use code FEST25 👉 immense.in/offers" },
+          { sender: "AD-IMMENS-T", tag: "Transactional",  chip: "Track Order", text: "Order #ISS-84920 (Rs. 2,499) is confirmed & packed for dispatch." },
+          { sender: "AX-IMMENS-S", tag: "Personalized",   chip: "Claim VIP",   text: "Hi Rahul, your VIP voucher RAHUL20 (20% OFF) expires on 18 Nov!" }
         ],
         rcs: [
-          { sender: "Myntra Luxe", tag: "GOOGLE RCS", chip: "Shop Offer ↗", headline: "Winter Luxe Drop · 50% OFF", text: "Tap to unlock instant VIP member checkout inside RCS." },
-          { sender: "HDFC Bank",   tag: "GOOGLE RCS", chip: "Activate 1-Tap", headline: "Pre-Approved ₹5,00,000 Limit", text: "Zero paperwork limit upgrade ready on your card." },
-          { sender: "IndiGo Air",  tag: "GOOGLE RCS", chip: "Open QR Pass", headline: "Flight 6E-204 · Gate 14B", text: "Boarding starts in 25 mins · Seat 12A · Live updates." }
+          { sender: "Immense Smart", tag: "GOOGLE RCS", chip: "Shop Offer ↗",   headline: "Festive VIP Drop · 25% OFF",    text: "Tap below to claim flat 25% OFF with code FEST25 inside verified Google RCS." },
+          { sender: "Immense Fin",   tag: "GOOGLE RCS", chip: "Activate 1-Tap", headline: "Pre-Approved ₹5,00,000 Limit",  text: "Zero paperwork limit upgrade ready on your account. Tap to activate instantly." },
+          { sender: "Immense Air",   tag: "GOOGLE RCS", chip: "View Boarding",  headline: "Flight 6E-204 · Gate 14B",      text: "Check-in confirmed · Seat 12A · Live terminal alerts active via RCS." }
         ],
         wa: [
-          { sender: "Nykaa Official", tag: "WHATSAPP API", chip: "Pay via UPI ↗", text: "Hi Priya! Checkout with 15% OFF via 1-Tap WhatsApp Pay." },
-          { sender: "Apollo 24|7",    tag: "WHATSAPP API", chip: "View Token", text: "Appointment with Dr. Mehta confirmed at 4:30 PM · #A14." },
-          { sender: "BlueDart",       tag: "WHATSAPP API", chip: "Track Live ↗", text: "Shipment #BD7894 arriving today! Tap for live map." }
+          { sender: "Immense Official", tag: "WhatsApp API", chip: "Pay via UPI ↗", text: "Hi Rahul! Your order #ISS-84920 is ready — complete checkout with 15% OFF via WhatsApp Pay." },
+          { sender: "Immense Support",  tag: "WhatsApp API", chip: "Track Live ↗",  text: "Shipment #ISS-7894 is out for delivery today! Tap to open live tracking map." },
+          { sender: "Immense Care",     tag: "WhatsApp API", chip: "View Token",    text: "Your appointment is confirmed for today at 4:30 PM · Priority Token #A14." }
         ]
       };
 
@@ -4451,9 +4524,9 @@
       let laptopSent = 48912;
       let delivTotal = 1428904;
 
-      let prevSender = "ICICIB · SMS";
-      let prevLat = "1.24s ✓";
-      let prevBody = "Use verification code 739104 to authorize UPI AutoPay.";
+      let prevSender = "AD-IMMENS-T";
+      let prevLat = "1m ago";
+      let prevBody = "Order #ISS-84920 (Rs. 2,499) is confirmed & packed for dispatch.";
 
       // Cached Port Coordinates (ZERO layout reads inside rAF!)
       let cw = 0, ch = 0, dpr = 1;
@@ -4479,11 +4552,11 @@
 
       function formatMessageHtml(txt) {
         const safe = escapeHtml(txt);
-        return safe.replace(/(\b\d{4,6}\b|#[A-Z0-9]+|INR\s?[\d,]+|₹[\d,]+|50%\s?OFF|15%\s?OFF)/gi, "<strong>$1</strong>");
+        return safe.replace(/(\b\d{4,6}\b|#[A-Z0-9-]+|Rs\.\s?[\d,]+|₹[\d,]+|25%\s?OFF|20%\s?OFF|15%\s?OFF|FEST25|RAHUL20|Rahul)/gi, "<strong>$1</strong>");
       }
 
       function measurePorts() {
-        if (window.innerWidth <= 1080) { ports = null; return; }
+        if (window.innerWidth <= 1120) { ports = null; return; }
         const rect = theater.getBoundingClientRect();
         if (rect.width < 200) return;
 
@@ -4543,7 +4616,7 @@
 
       function deliverToSmartphone(opIdx, msgObj, isFailover) {
         const op = operators[opIdx];
-        phonePrevSender.textContent = "Prev: " + prevSender;
+        phonePrevSender.textContent = prevSender;
         phonePrevMeta.textContent = prevLat;
         phonePrevBody.textContent = prevBody;
 
@@ -4569,8 +4642,8 @@
           dlrTitle.textContent = isFailover ? "⚡ FAILOVER DELIVERED (3.8ms)" : "✓ DELIVERED TO HANDSET";
           dlrDetail.textContent = "Route: " + op.name + " · " + op.lat + " · 0 Hops";
 
-          prevSender = msgObj.sender + " · " + msgObj.tag.split(" ")[0];
-          prevLat = op.lat + " ✓";
+          prevSender = msgObj.sender;
+          prevLat = "1m ago";
           prevBody = msgObj.text;
 
           delivTotal += 1;
@@ -4613,7 +4686,7 @@
         const text = (useCustomText && typed.length > 0) ? typed : preset.text;
         return {
           ch: activeCh,
-          sender: (useCustomText && userTypedCustom) ? (panelMode === "immense" ? "IMMENSE" : "YOURAPP") : preset.sender,
+          sender: (useCustomText && userTypedCustom) ? (panelMode === "immense" ? "VK-IMMENS-S" : "AX-YOURAPP") : preset.sender,
           tag: preset.tag,
           chip: preset.chip,
           headline: preset.headline || null,
