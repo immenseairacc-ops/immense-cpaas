@@ -888,7 +888,25 @@
       user-select: none;
     }
 
-    .zigzag-row.reverse .brand-ghost-num {
+    .telco-stage {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .fiber-svg,
+      .port-dot {
+        display: none;
+      }
+      .source-card {
+        max-width: 440px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .carrier-stack {
+        max-width: 480px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .zigzag-row.reverse .brand-ghost-num {
       left: auto;
       right: -8px;
     }
@@ -986,15 +1004,25 @@
     }
 
     /* ----------------------------------------------------
-       SECTION 3: DIRECT OPERATOR TELCO ROUTE MAP (Navy Background)
+       SECTION 3: INTERACTIVE FIBER-OPTIC TELCO ROUTE MAP
        ---------------------------------------------------- */
     .telco-section {
-      background: #021b44;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(14, 72, 168, 0.36) 0%, rgba(2, 27, 68, 0) 62%),
+        radial-gradient(rgba(56, 189, 248, 0.14) 1px, transparent 1px),
+        #021b44;
+      background-size: 100% 100%, 28px 28px, 100% 100%;
       color: #ffffff;
-      padding: clamp(90px, 10vw, 140px) clamp(20px, 4.5vw, 60px);
+      padding: clamp(86px, 9.5vw, 130px) clamp(18px, 4.5vw, 60px);
       text-align: center;
       position: relative;
       overflow: hidden;
+    }
+
+    .telco-section .section-kicker {
+      color: #7dd3fc;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
     }
 
     .telco-section .section-title {
@@ -1002,161 +1030,459 @@
     }
 
     .telco-section .section-subtitle {
-      color: rgba(255, 255, 255, 0.75);
+      color: rgba(224, 242, 254, 0.72);
     }
 
-    .telco-map-container {
-      max-width: 1040px;
-      margin: 60px auto 0;
+    /* 3-Column Fiber Pipeline Architecture */
+    .telco-stage {
+      max-width: 1140px;
+      margin: 48px auto 0;
       position: relative;
-      min-height: 480px;
+      display: grid;
+      grid-template-columns: 240px 1fr 340px;
+      align-items: center;
+      gap: 24px;
+      min-height: 450px;
+    }
+
+    .fiber-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      overflow: visible;
+    }
+
+    .fiber-base {
+      fill: none;
+      stroke: rgba(56, 189, 248, 0.22);
+      stroke-width: 2;
+      transition: stroke 0.3s ease, stroke-width 0.3s ease;
+    }
+
+    .fiber-pulse {
+      fill: none;
+      stroke: #38bdf8;
+      stroke-width: 2.6;
+      stroke-linecap: round;
+      stroke-dasharray: 28 160;
+      animation: fiberFlow 2.1s linear infinite;
+      animation-play-state: paused;
+      transition: stroke 0.3s ease, stroke-width 0.3s ease;
+    }
+
+    .telco-section.in-view .fiber-pulse {
+      animation-play-state: running;
+    }
+
+    .fiber-pulse.fast { animation-duration: 1.35s; stroke: #7dd3fc; stroke-width: 3.2; }
+    .fiber-pulse.s2   { animation-duration: 2.3s; animation-delay: -0.6s; }
+    .fiber-pulse.s3   { animation-duration: 2.0s; animation-delay: -1.1s; }
+    .fiber-pulse.s4   { animation-duration: 2.5s; animation-delay: -0.3s; }
+    .fiber-pulse.s5   { animation-duration: 2.7s; animation-delay: -1.5s; }
+
+    .fiber-base.active-path {
+      stroke: rgba(125, 211, 252, 0.65);
+      stroke-width: 2.8;
+    }
+
+    .fiber-pulse.active-path {
+      stroke: #ffffff;
+      stroke-width: 3.4;
+      animation-duration: 1.2s;
+    }
+
+    .fiber-base.warn-path {
+      stroke: rgba(245, 158, 11, 0.45);
+      stroke-dasharray: 6 6;
+    }
+
+    .fiber-pulse.warn-path {
+      stroke: #f59e0b;
+      opacity: 0.25;
+      animation-play-state: paused !important;
+    }
+
+    .fiber-base.boost-path {
+      stroke: rgba(74, 222, 128, 0.72);
+      stroke-width: 3;
+    }
+
+    .fiber-pulse.boost-path {
+      stroke: #4ade80;
+      stroke-width: 3.8;
+      animation-duration: 0.9s;
+    }
+
+    @keyframes fiberFlow {
+      from { stroke-dashoffset: 188; }
+      to   { stroke-dashoffset: 0; }
+    }
+
+    /* Stage 1: Enterprise App Source Node */
+    .source-card {
+      position: relative;
+      z-index: 4;
+      background: linear-gradient(155deg, rgba(16, 61, 138, 0.65), rgba(3, 27, 68, 0.92));
+      border: 1.5px solid rgba(56, 189, 248, 0.3);
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: left;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.35);
+    }
+
+    .source-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #38bdf8;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 6px;
+      margin-bottom: 10px;
     }
 
-    /* Central Gateway Node */
-    .center-gateway {
+    .source-card h4 {
+      font-family: 'Archivo', sans-serif;
+      font-weight: 900;
+      font-size: 1.15rem;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .source-card p {
+      font-size: 0.8rem;
+      color: rgba(224, 242, 254, 0.7);
+      line-height: 1.45;
+      margin-bottom: 14px;
+    }
+
+    .source-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .source-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.67rem;
+      font-weight: 700;
+      color: #e0f2fe;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 4px 8px;
+      border-radius: 7px;
+    }
+
+    /* Port Connector Dots */
+    .port-dot {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #38bdf8;
+      border: 2.5px solid #021b44;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28);
+      z-index: 6;
+    }
+
+    .source-card .port-dot.out { right: -7px; top: 50%; transform: translateY(-50%); }
+
+    /* Stage 2: Central Orbital Gateway Core */
+    .gateway-column {
       position: relative;
-      z-index: 10;
+      z-index: 4;
       display: flex;
       flex-direction: column;
       align-items: center;
+      justify-content: center;
+    }
+
+    .gateway-orbit-wrap {
+      position: relative;
+      width: 196px;
+      height: 196px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(56, 189, 248, 0.34);
+      animation: orbitSpin 22s linear infinite;
+      animation-play-state: paused;
+      will-change: transform;
+    }
+
+    .orbit-ring.inner {
+      inset: 18px;
+      border: 1.5px solid rgba(125, 211, 252, 0.22);
+      border-top-color: #38bdf8;
+      border-right-color: #38bdf8;
+      animation: orbitSpinRev 12s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .telco-section.in-view .orbit-ring {
+      animation-play-state: running;
+    }
+
+    @keyframes orbitSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes orbitSpinRev {
+      to { transform: rotate(-360deg); }
     }
 
     .gateway-disc {
-      width: 130px;
-      height: 130px;
+      width: 124px;
+      height: 124px;
       border-radius: 50%;
-      background: linear-gradient(145deg, #0f3575, #021b44);
-      border: 3px solid #38bdf8;
-      box-shadow: 0 0 50px rgba(56, 189, 248, 0.5), inset 0 0 20px rgba(56, 189, 248, 0.3);
+      background: radial-gradient(circle at 35% 30%, #154596 0%, #052254 68%, #011333 100%);
+      border: 2.5px solid #38bdf8;
+      box-shadow: 0 0 42px rgba(56, 189, 248, 0.42), inset 0 0 18px rgba(56, 189, 248, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
       position: relative;
-      animation: pulseRings 3s infinite;
+      z-index: 3;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
-    @keyframes pulseRings {
-      0%, 100% { box-shadow: 0 0 35px rgba(56, 189, 248, 0.4), inset 0 0 15px rgba(56, 189, 248, 0.3); }
-      50% { box-shadow: 0 0 65px rgba(56, 189, 248, 0.7), inset 0 0 25px rgba(56, 189, 248, 0.5); }
+    .gateway-disc.rerouting {
+      border-color: #4ade80;
+      box-shadow: 0 0 54px rgba(74, 222, 128, 0.55), inset 0 0 22px rgba(74, 222, 128, 0.3);
     }
 
     .gateway-disc img {
-      width: 60px;
-      height: 60px;
+      width: 72px;
+      height: 72px;
       border-radius: 50%;
+      object-fit: contain;
     }
+
+    .gateway-orbit-wrap .port-dot.in  { left: 29px; top: 50%; transform: translateY(-50%); }
+    .gateway-orbit-wrap .port-dot.out { right: 29px; top: 50%; transform: translateY(-50%); }
 
     .gateway-label {
       margin-top: 14px;
       font-family: 'Archivo', sans-serif;
-      font-weight: 800;
-      font-size: 1.15rem;
+      font-weight: 900;
+      font-size: 1.18rem;
       color: #ffffff;
-      letter-spacing: 0.02em;
+      letter-spacing: -0.01em;
     }
 
-    /* Operator Nodes (Airtel, Jio, Vi, BSNL, Global) */
-    .operator-node {
-      position: absolute;
-      z-index: 5;
-      display: flex;
-      flex-direction: column;
+    .gateway-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: #7dd3fc;
+      margin-top: 4px;
+    }
+
+    /* Interactive Failover Trigger Button */
+    .failover-sim-btn {
+      margin-top: 18px;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
+      background: #ffffff;
+      color: #021b44;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32);
+      transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease;
     }
 
-    .operator-bubble {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
-      border: 2px solid rgba(255, 255, 255, 0.25);
+    .failover-sim-btn:hover {
+      transform: translateY(-2px);
+      background: #38bdf8;
+      color: #021b44;
+    }
+
+    .failover-sim-btn.running {
+      background: #22c55e;
+      color: #021b44;
+    }
+
+    /* Stage 3: 5 Direct Tier-1 Operator Bind Cards */
+    .carrier-stack {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .carrier-bind-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1.5px solid rgba(255, 255, 255, 0.13);
+      border-radius: 16px;
+      padding: 13px 16px 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease;
+    }
+
+    .carrier-bind-card .port-dot.in {
+      left: -7px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .carrier-bind-card:hover,
+    .carrier-bind-card.selected {
+      background: rgba(56, 189, 248, 0.14);
+      border-color: #38bdf8;
+      transform: translateX(4px);
+    }
+
+    .carrier-bind-card.failover-warn {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: #f59e0b;
+    }
+
+    .carrier-bind-card.failover-warn .port-dot.in {
+      background: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.35);
+    }
+
+    .carrier-bind-card.failover-boost {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: #4ade80;
+      transform: translateX(4px);
+    }
+
+    .carrier-bind-card.failover-boost .port-dot.in {
+      background: #4ade80;
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.35);
+    }
+
+    .carrier-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .carrier-logo-pill {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       display: flex;
       align-items: center;
       justify-content: center;
       font-family: 'Archivo', sans-serif;
       font-weight: 900;
-      font-size: 1.1rem;
-      color: #fff;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
-      transition: all 0.3s ease;
+      font-size: 0.84rem;
+      color: #ffffff;
+      flex-shrink: 0;
     }
 
-    .operator-node:hover .operator-bubble {
-      transform: scale(1.1);
-      border-color: #38bdf8;
-      box-shadow: 0 0 30px rgba(56, 189, 248, 0.5);
-    }
+    .carrier-logo-pill.airtel { background: linear-gradient(135deg, #ef4444, #b91c1c); border-color: rgba(255,255,255,0.25); }
+    .carrier-logo-pill.jio    { background: linear-gradient(135deg, #2563eb, #1d4ed8); border-color: rgba(255,255,255,0.25); }
+    .carrier-logo-pill.vi     { background: linear-gradient(135deg, #f59e0b, #dc2626); border-color: rgba(255,255,255,0.25); }
+    .carrier-logo-pill.bsnl   { background: linear-gradient(135deg, #0284c7, #0369a1); border-color: rgba(255,255,255,0.25); }
+    .carrier-logo-pill.global { background: linear-gradient(135deg, #0f766e, #0d9488); border-color: rgba(255,255,255,0.25); }
 
-    .operator-node.airtel  { top: 12%; left: 16%; }
-    .operator-node.bsnl    { bottom: 12%; left: 16%; }
-    .operator-node.jio     { top: 12%; right: 16%; }
-    .operator-node.vi      { top: 50%; right: 8%; transform: translateY(-50%); }
-    .operator-node.global  { bottom: 12%; right: 16%; }
-
-    .operator-title {
-      font-size: 0.88rem;
+    .carrier-info strong {
+      display: block;
+      font-family: 'Archivo', sans-serif;
       font-weight: 800;
-      letter-spacing: 0.04em;
-      color: rgba(255, 255, 255, 0.85);
-      text-transform: uppercase;
+      font-size: 0.96rem;
+      color: #ffffff;
+      line-height: 1.2;
     }
 
-    /* SVG Connecting Circuits */
-    .telco-circuit-svg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
-      pointer-events: none;
+    .carrier-info span {
+      font-size: 0.72rem;
+      color: rgba(224, 242, 254, 0.68);
+      font-weight: 600;
     }
 
-    .telco-circuit-svg path {
-      fill: none;
-      stroke-width: 2.5;
-      stroke-linecap: round;
+    .carrier-right {
+      text-align: right;
+      font-family: 'JetBrains Mono', monospace;
+      flex-shrink: 0;
     }
 
-    .path-cyan {
-      stroke: #38bdf8;
+    .carrier-ms {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ffffff;
     }
 
-    .path-orange {
-      stroke: #ff5900;
-    }
-
-    .failover-badge {
+    .carrier-state {
       display: inline-flex;
       align-items: center;
+      gap: 4px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      color: #4ade80;
+      letter-spacing: 0.04em;
+    }
+
+    .carrier-bind-card.failover-warn .carrier-state {
+      color: #fbbf24;
+    }
+
+    /* Bottom Interactive Route Inspector Bar */
+    .route-inspector-bar {
+      max-width: 1140px;
+      margin: 34px auto 0;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: 16px;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: #e0f2fe;
+      text-align: left;
+    }
+
+    .inspector-left {
+      display: flex;
+      align-items: center;
       gap: 10px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1.5px solid #38bdf8;
-      color: #38bdf8;
-      padding: 10px 24px;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.25);
-      margin-top: 50px;
     }
 
     .failover-dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: #38bdf8;
-      animation: blink 1.5s infinite;
+      background: #4ade80;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px #4ade80;
     }
 
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.3; }
+    .inspector-right {
+      color: #7dd3fc;
+      font-weight: 700;
     }
 
     /* ----------------------------------------------------
@@ -1896,9 +2222,6 @@
         </div>
       </div>
 
-              </div>
-      </div>
-
       <!-- ROW 2: LEFT -> SIDE BRANDING | RIGHT -> GOOGLE RCS (MIRRORED) -->
       <div class="zigzag-row reverse">
         <div class="side-brand-info">
@@ -1980,9 +2303,6 @@
         </div>
       </div>
 
-              </div>
-      </div>
-
       <!-- ROW 3: LEFT -> WHATSAPP CLOUD API | RIGHT -> SIDE BRANDING -->
       <div class="zigzag-row">
         <div class="slope-card">
@@ -2062,9 +2382,6 @@
             IMMENSE META PARTNER
           </div>
         </div>
-      </div>
-
-              </div>
       </div>
 
       <!-- ROW 4: LEFT -> SIDE BRANDING | RIGHT -> OBD & SMPP (MIRRORED) -->
@@ -2153,71 +2470,156 @@
 
 
   <!-- ==========================================
-       SECTION 3: DIRECT OPERATOR TELCO ROUTE MAP
+       SECTION 3: INTERACTIVE FIBER-OPTIC TELCO ROUTE MAP
        ========================================== -->
   <section class="telco-section" id="routes">
     <div class="section-title-wrap">
+      <div class="section-kicker">● ZERO-BROKER DIRECT ARCHITECTURE</div>
       <h2 class="section-title">Direct Operator Telco Route Map</h2>
       <p class="section-subtitle">
-        Zero intermediary broker hops. Immense Smart Gateway maintains direct 1-hop SMPP binds with Tier-1 carriers across India & Worldwide.
+        1-hop SMPP &amp; Cloud binds directly with India's Tier-1 carriers. Click any operator to inspect its live bind — or test real-time failover below.
       </p>
     </div>
 
-    <div class="telco-map-container">
-      <!-- Circuit SVG Lines -->
-      <svg class="telco-circuit-svg" viewBox="0 0 1040 480" preserveAspectRatio="none">
-        <!-- Path to Airtel (Top Left) -->
-        <path class="path-cyan" d="M 520 240 L 380 240 L 380 120 L 230 120"></path>
-        <!-- Path to BSNL (Bottom Left) -->
-        <path class="path-orange" d="M 520 240 L 380 240 L 380 360 L 230 360"></path>
-        <!-- Path to Jio (Top Right) -->
-        <path class="path-cyan" d="M 520 240 L 660 240 L 660 120 L 810 120"></path>
-        <!-- Path to Vi (Middle Right) -->
-        <path class="path-cyan" d="M 520 240 L 880 240"></path>
-        <!-- Path to Global (Bottom Right) -->
-        <path class="path-orange" d="M 520 240 L 660 240 L 660 360 L 810 360"></path>
+    <div class="telco-stage" id="telcoStage">
+      <!-- Precision Dynamic Fiber-Optic SVG Overlay -->
+      <svg class="fiber-svg" id="telcoFiberSvg" aria-hidden="true">
+        <path id="fBaseIn" class="fiber-base"></path>
+        <path id="fPulseIn" class="fiber-pulse fast"></path>
+
+        <path id="fBase0" class="fiber-base"></path>
+        <path id="fPulse0" class="fiber-pulse"></path>
+
+        <path id="fBase1" class="fiber-base"></path>
+        <path id="fPulse1" class="fiber-pulse s2"></path>
+
+        <path id="fBase2" class="fiber-base"></path>
+        <path id="fPulse2" class="fiber-pulse s3"></path>
+
+        <path id="fBase3" class="fiber-base"></path>
+        <path id="fPulse3" class="fiber-pulse s4"></path>
+
+        <path id="fBase4" class="fiber-base"></path>
+        <path id="fPulse4" class="fiber-pulse s5"></path>
       </svg>
 
-      <!-- Center Hub -->
-      <div class="center-gateway">
-        <div class="gateway-disc">
-          <img class="iss-logo-img" src="" alt="Immense Gateway Core">
+      <!-- STAGE 1: YOUR ENTERPRISE APP -->
+      <div class="source-card" id="sourceNode">
+        <span class="port-dot out" id="portSrcOut"></span>
+        <div class="source-kicker"><span class="live-dot"></span>INBOUND API STREAM</div>
+        <h4>Your Enterprise App</h4>
+        <p>Single REST / SMPP endpoint dispatching OTPs, RCS cards, WhatsApp &amp; Voice traffic.</p>
+        <div class="source-tags">
+          <span class="source-tag">POST /v1/send</span>
+          <span class="source-tag">SMPP v3.4</span>
+          <span class="source-tag">TLS 1.3</span>
+        </div>
+      </div>
+
+      <!-- STAGE 2: IMMENSE SMART GATEWAY CORE -->
+      <div class="gateway-column">
+        <div class="gateway-orbit-wrap">
+          <span class="orbit-ring"></span>
+          <span class="orbit-ring inner"></span>
+          <span class="port-dot in" id="portGwIn"></span>
+          <span class="port-dot out" id="portGwOut"></span>
+          <div class="gateway-disc" id="gatewayDisc">
+            <img class="iss-logo-img" src="" alt="Immense Gateway Core">
+          </div>
         </div>
         <div class="gateway-label">Immense Smart Gateway</div>
+        <div class="gateway-sub">TRAI DLT Scrub (0.4ms) · Auto Load-Balancer</div>
+        <button type="button" class="failover-sim-btn" id="failoverSimBtn">
+          <span>⚡ Test &lt;5ms Live Failover</span>
+        </button>
       </div>
 
-      <!-- Nodes -->
-      <div class="operator-node airtel">
-        <div class="operator-bubble">Airtel</div>
-        <span class="operator-title">Primary SMPP</span>
-      </div>
+      <!-- STAGE 3: 5 DIRECT TIER-1 OPERATORS -->
+      <div class="carrier-stack" id="carrierStack">
+        <div class="carrier-bind-card selected" data-idx="0" data-spec="AIRTEL DIRECT · Dual Mumbai + Delhi SMPP v3.4 Binds · 5,200 TPS · 99.99% SLA · 1-Hop Route">
+          <span class="port-dot in" id="portCar0"></span>
+          <div class="carrier-left">
+            <div class="carrier-logo-pill airtel">Airtel</div>
+            <div class="carrier-info">
+              <strong>Airtel Direct SMPP</strong>
+              <span>Primary Transactional &amp; OTP</span>
+            </div>
+          </div>
+          <div class="carrier-right">
+            <span class="carrier-ms">1.38s</span>
+            <span class="carrier-state" id="cState0">● ACTIVE</span>
+          </div>
+        </div>
 
-      <div class="operator-node bsnl">
-        <div class="operator-bubble">BSNL</div>
-        <span class="operator-title">Pan-India Tier-3</span>
-      </div>
+        <div class="carrier-bind-card" data-idx="1" data-spec="JIO 5G / 4G BIND · Dedicated High-Throughput Optical Trunk · 4,800 TPS · 99.99% SLA · Zero Hops">
+          <span class="port-dot in" id="portCar1"></span>
+          <div class="carrier-left">
+            <div class="carrier-logo-pill jio">Jio</div>
+            <div class="carrier-info">
+              <strong>Jio 5G / 4G Direct</strong>
+              <span>Ultra-Low Latency OTP &amp; RCS</span>
+            </div>
+          </div>
+          <div class="carrier-right">
+            <span class="carrier-ms">1.24s</span>
+            <span class="carrier-state" id="cState1">● ACTIVE</span>
+          </div>
+        </div>
 
-      <div class="operator-node jio">
-        <div class="operator-bubble">Jio</div>
-        <span class="operator-title">5G / 4G Binds</span>
-      </div>
+        <div class="carrier-bind-card" data-idx="2" data-spec="VI! PRIORITY ROUTE · Active-Active Instant Failover Bind · 3,100 TPS · 99.98% SLA · Auto-Switch">
+          <span class="port-dot in" id="portCar2"></span>
+          <div class="carrier-left">
+            <div class="carrier-logo-pill vi">Vi!</div>
+            <div class="carrier-info">
+              <strong>Vi! Priority Failover</strong>
+              <span>Active-Active Instant Backup</span>
+            </div>
+          </div>
+          <div class="carrier-right">
+            <span class="carrier-ms">1.71s</span>
+            <span class="carrier-state" id="cState2">● ACTIVE</span>
+          </div>
+        </div>
 
-      <div class="operator-node vi">
-        <div class="operator-bubble">Vi!</div>
-        <span class="operator-title">Active Failover</span>
-      </div>
+        <div class="carrier-bind-card" data-idx="3" data-spec="BSNL PAN-INDIA · Deep Tier-2 &amp; Tier-3 Rural Coverage · Direct SMPP Bind · 99.96% SLA">
+          <span class="port-dot in" id="portCar3"></span>
+          <div class="carrier-left">
+            <div class="carrier-logo-pill bsnl">BSNL</div>
+            <div class="carrier-info">
+              <strong>BSNL Pan-India</strong>
+              <span>Tier-2 / Tier-3 Deep Reach</span>
+            </div>
+          </div>
+          <div class="carrier-right">
+            <span class="carrier-ms">2.05s</span>
+            <span class="carrier-state" id="cState3">● ACTIVE</span>
+          </div>
+        </div>
 
-      <div class="operator-node global">
-        <div class="operator-bubble">🌐</div>
-        <span class="operator-title">Global Carriers</span>
+        <div class="carrier-bind-card" data-idx="4" data-spec="GLOBAL CARRIERS · 800+ Direct MNO Hops across 200+ Countries · Local Sender ID Support">
+          <span class="port-dot in" id="portCar4"></span>
+          <div class="carrier-left">
+            <div class="carrier-logo-pill global">GLB</div>
+            <div class="carrier-info">
+              <strong>Global Carriers</strong>
+              <span>200+ Countries · 800+ Hops</span>
+            </div>
+          </div>
+          <div class="carrier-right">
+            <span class="carrier-ms">1.92s</span>
+            <span class="carrier-state" id="cState4">● ACTIVE</span>
+          </div>
+        </div>
       </div>
     </div>
 
-    <div>
-      <div class="failover-badge">
-        <span class="failover-dot"></span>
-        Multi-Path Dynamic Failover (&lt; 5ms)
+    <!-- Live Interactive Route Inspector Strip -->
+    <div class="route-inspector-bar">
+      <div class="inspector-left">
+        <span class="failover-dot" id="inspectorDot"></span>
+        <span id="inspectorText">AIRTEL DIRECT · Dual Mumbai + Delhi SMPP v3.4 Binds · 5,200 TPS · 99.99% SLA · 1-Hop Route</span>
       </div>
+      <div class="inspector-right" id="inspectorRight">MULTI-PATH FAILOVER &lt; 5ms</div>
     </div>
   </section>
 
@@ -3147,6 +3549,161 @@
       resize();
       setInterval(tick, 1100);
       waveRafId = requestAnimationFrame(loop);
+    })();
+  </script>
+
+  <!-- ==========================================
+       INTERACTIVE FIBER-OPTIC ROUTE & FAILOVER ENGINE
+       ========================================== -->
+  <script>
+    (function() {
+      const section = document.getElementById("routes");
+      const stage = document.getElementById("telcoStage");
+      const svg = document.getElementById("telcoFiberSvg");
+      if (!section || !stage || !svg) return;
+
+      const portSrcOut = document.getElementById("portSrcOut");
+      const portGwIn = document.getElementById("portGwIn");
+      const portGwOut = document.getElementById("portGwOut");
+      const gatewayDisc = document.getElementById("gatewayDisc");
+      const simBtn = document.getElementById("failoverSimBtn");
+      const inspectorText = document.getElementById("inspectorText");
+      const inspectorRight = document.getElementById("inspectorRight");
+      const inspectorDot = document.getElementById("inspectorDot");
+      const cards = Array.from(document.querySelectorAll(".carrier-bind-card"));
+
+      let activeIdx = 0;
+      let simRunning = false;
+
+      function getCenter(el, stageRect) {
+        const r = el.getBoundingClientRect();
+        return {
+          x: r.left - stageRect.left + r.width * 0.5,
+          y: r.top - stageRect.top + r.height * 0.5
+        };
+      }
+
+      function cubicPath(a, b) {
+        const dx = Math.abs(b.x - a.x) * 0.52;
+        return "M " + a.x.toFixed(1) + " " + a.y.toFixed(1) +
+               " C " + (a.x + dx).toFixed(1) + " " + a.y.toFixed(1) +
+               ", " + (b.x - dx).toFixed(1) + " " + b.y.toFixed(1) +
+               ", " + b.x.toFixed(1) + " " + b.y.toFixed(1);
+      }
+
+      function layoutFibers() {
+        if (window.innerWidth <= 860) return;
+        const sRect = stage.getBoundingClientRect();
+        svg.setAttribute("viewBox", "0 0 " + sRect.width + " " + sRect.height);
+
+        const pSrc = getCenter(portSrcOut, sRect);
+        const pGwIn = getCenter(portGwIn, sRect);
+        const pGwOut = getCenter(portGwOut, sRect);
+
+        const dIn = cubicPath(pSrc, pGwIn);
+        document.getElementById("fBaseIn").setAttribute("d", dIn);
+        document.getElementById("fPulseIn").setAttribute("d", dIn);
+
+        for (let i = 0; i < 5; i++) {
+          const pCar = getCenter(document.getElementById("portCar" + i), sRect);
+          const dOut = cubicPath(pGwOut, pCar);
+          document.getElementById("fBase" + i).setAttribute("d", dOut);
+          document.getElementById("fPulse" + i).setAttribute("d", dOut);
+        }
+        highlightPath(activeIdx);
+      }
+
+      function clearSimClasses() {
+        cards.forEach((c, i) => {
+          c.classList.remove("failover-warn", "failover-boost");
+          const st = document.getElementById("cState" + i);
+          if (st) st.textContent = "● ACTIVE";
+          document.getElementById("fBase" + i).classList.remove("warn-path", "boost-path");
+          document.getElementById("fPulse" + i).classList.remove("warn-path", "boost-path");
+        });
+        gatewayDisc.classList.remove("rerouting");
+      }
+
+      function highlightPath(idx) {
+        if (simRunning) return;
+        activeIdx = idx;
+        cards.forEach((c, i) => {
+          const isAct = i === idx;
+          c.classList.toggle("selected", isAct);
+          document.getElementById("fBase" + i).classList.toggle("active-path", isAct);
+          document.getElementById("fPulse" + i).classList.toggle("active-path", isAct);
+        });
+        const spec = cards[idx].getAttribute("data-spec");
+        if (inspectorText && spec) inspectorText.textContent = spec;
+      }
+
+      cards.forEach((card, i) => {
+        card.addEventListener("mouseenter", () => highlightPath(i));
+        card.addEventListener("click", () => highlightPath(i));
+      });
+
+      // Live <5ms Failover Simulation
+      simBtn.addEventListener("click", () => {
+        if (simRunning) return;
+        simRunning = true;
+        clearSimClasses();
+        cards.forEach((c, i) => {
+          c.classList.remove("selected");
+          document.getElementById("fBase" + i).classList.remove("active-path");
+          document.getElementById("fPulse" + i).classList.remove("active-path");
+        });
+
+        simBtn.classList.add("running");
+        simBtn.innerHTML = "<span>⚡ Rerouting Traffic (3.8ms)...</span>";
+        gatewayDisc.classList.add("rerouting");
+
+        // Primary Airtel enters simulated congestion
+        cards[0].classList.add("failover-warn");
+        document.getElementById("cState0").textContent = "⚠ CONGESTED";
+        document.getElementById("fBase0").classList.add("warn-path");
+        document.getElementById("fPulse0").classList.add("warn-path");
+
+        // Instant failover boost onto Jio (1) & Vi! (2)
+        [1, 2].forEach((bIdx) => {
+          cards[bIdx].classList.add("failover-boost");
+          document.getElementById("cState" + bIdx).textContent = "⚡ REROUTED";
+          document.getElementById("fBase" + bIdx).classList.add("boost-path");
+          document.getElementById("fPulse" + bIdx).classList.add("boost-path");
+        });
+
+        inspectorDot.style.background = "#4ade80";
+        inspectorText.textContent = "FAILOVER TRIGGERED · Airtel congested → Auto-switched 100% traffic to Jio 5G & Vi! Priority in 3.8ms";
+        inspectorRight.textContent = "0 MESSAGES DROPPED ✓";
+
+        setTimeout(() => {
+          simRunning = false;
+          clearSimClasses();
+          simBtn.classList.remove("running");
+          simBtn.innerHTML = "<span>⚡ Test &lt;5ms Live Failover</span>";
+          inspectorRight.textContent = "MULTI-PATH FAILOVER < 5ms";
+          highlightPath(0);
+        }, 4200);
+      });
+
+      // Auto-pause CSS fiber & orbit animations when scrolled off-screen
+      if ("IntersectionObserver" in window) {
+        const routeObs = new IntersectionObserver((entries) => {
+          section.classList.toggle("in-view", entries[0].isIntersecting);
+          if (entries[0].isIntersecting) layoutFibers();
+        }, { threshold: 0.05 });
+        routeObs.observe(section);
+      } else {
+        section.classList.add("in-view");
+      }
+
+      let tResize;
+      window.addEventListener("resize", () => {
+        clearTimeout(tResize);
+        tResize = setTimeout(layoutFibers, 90);
+      });
+
+      window.addEventListener("load", layoutFibers);
+      layoutFibers();
     })();
   </script>
 </body>
