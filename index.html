@@ -2212,8 +2212,23 @@
 
     .sector-tab-btn.active {
       background: #38bdf8;
-      color: #ffffff;
+      color: #ffffff !important;
       transform: scale(1.06) !important;
+    }
+
+    .sector-tab-btn.active .stab-label {
+      color: #ffffff !important;
+    }
+
+    .hex-icon-svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
     .sector-tab-btn.active::before {
@@ -3578,20 +3593,28 @@
       <!-- LEFT COLUMN SECTORS -->
       <div class="sector-side-col" role="tablist" aria-label="Industries Left">
         <button type="button" class="sector-tab-btn active" data-sector="realestate">
-          <span class="stab-label">🏢 Real Estate</span>
-          <span class="stab-arrow">→</span>
+          <span class="stab-label">
+            <svg class="hex-icon-svg" viewBox="0 0 24 24"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/><path d="M9 9h.01"/><path d="M9 13h.01"/><path d="M9 17h.01"/></svg>
+            Real Estate
+          </span>
         </button>
         <button type="button" class="sector-tab-btn" data-sector="fintech">
-          <span class="stab-label">💳 Finance &amp; Fintech</span>
-          <span class="stab-arrow">→</span>
+          <span class="stab-label">
+            <svg class="hex-icon-svg" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><line x1="6" y1="15" x2="10" y2="15"/></svg>
+            Finance &amp; Fintech
+          </span>
         </button>
         <button type="button" class="sector-tab-btn" data-sector="ecommerce">
-          <span class="stab-label">🛍️ E-commerce</span>
-          <span class="stab-arrow">→</span>
+          <span class="stab-label">
+            <svg class="hex-icon-svg" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            E-commerce
+          </span>
         </button>
         <button type="button" class="sector-tab-btn" data-sector="media">
-          <span class="stab-label">🎬 Media &amp; Entertainment</span>
-          <span class="stab-arrow">→</span>
+          <span class="stab-label">
+            <svg class="hex-icon-svg" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none"/></svg>
+            Media &amp; Entertainment
+          </span>
         </button>
       </div>
 
@@ -3616,9 +3639,6 @@
         <div class="sector-info-col" id="sectorInfoCol">
           <div class="sector-kicker" id="sectorKicker">SECTOR 01 · REAL ESTATE</div>
           <h3 class="sector-headline" id="sectorHeadline">Convert Property Leads &amp; Site Visits 3.4× Faster</h3>
-          <p class="sector-desc" id="sectorDesc">
-            Automatically send 3BHK floor plans, 360° virtual tours, and instant site-visit booking confirmations the second a buyer scans your QR or submits a portal lead.
-          </p>
 
           <div class="sector-usecases" id="sectorUseCases"></div>
           <div class="sector-kpi-row" id="sectorKpis"></div>
@@ -3633,16 +3653,22 @@
       <!-- RIGHT COLUMN SECTORS -->
       <div class="sector-side-col" role="tablist" aria-label="Industries Right">
         <button type="button" class="sector-tab-btn" data-sector="logistics">
-          <span class="stab-arrow">←</span>
-          <span class="stab-label">🚚 Logistics &amp; Transportation</span>
+          <span class="stab-label">
+            <svg class="hex-icon-svg" viewBox="0 0 24 24"><rect x="1" y="4" width="14" height="11" rx="1"/><polygon points="15 8 20 8 23 11 23 15 15 15 15 8"/><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/></svg>
+            Logistics &amp; Transportation
+          </span>
         </button>
         <button type="button" class="sector-tab-btn" data-sector="education">
-          <span class="stab-arrow">←</span>
-          <span class="stab-label">🎓 Education</span>
+          <span class="stab-label">
+            <svg class="hex-icon-svg" viewBox="0 0 24 24"><polygon points="12 3 2 8 12 13 22 8 12 3"/><path d="M6 10.5v5.5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg>
+            Education
+          </span>
         </button>
         <button type="button" class="sector-tab-btn" data-sector="travel">
-          <span class="stab-arrow">←</span>
-          <span class="stab-label">✈️ Travel &amp; Tourism</span>
+          <span class="stab-label">
+            <svg class="hex-icon-svg" viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+            Travel &amp; Tourism
+          </span>
         </button>
       </div>
     </div>
@@ -5387,7 +5413,6 @@
 
       const elKicker = document.getElementById("sectorKicker");
       const elHeadline = document.getElementById("sectorHeadline");
-      const elDesc = document.getElementById("sectorDesc");
       const elUseCases = document.getElementById("sectorUseCases");
       const elKpis = document.getElementById("sectorKpis");
       const elChannels = document.getElementById("sectorChannels");
@@ -5401,7 +5426,6 @@
         const apply = () => {
           elKicker.textContent = s.kicker;
           elHeadline.textContent = s.headline;
-          elDesc.textContent = s.desc;
           elUseCases.innerHTML = s.usecases.map((u) =>
             '<div class="sector-uc-item"><span class="sector-uc-check">✓</span><span>' + u + '</span></div>'
           ).join("");
