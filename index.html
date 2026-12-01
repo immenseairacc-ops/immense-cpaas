@@ -2129,14 +2129,17 @@
     }
 
     .industries-grid {
-      max-width: 1200px;
+      max-width: 1240px;
       margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 26px;
     }
 
     .industry-card {
+      flex: 0 1 284px;
+      width: 100%;
       background: #ffffff;
       border: 1.5px solid rgba(2, 27, 68, 0.08);
       border-radius: 28px;
@@ -3338,48 +3341,7 @@
     </div>
 
     <div class="industries-grid">
-      <!-- 1. BFSI / Fintech -->
-      <div class="industry-card">
-        <h3>BFSI / Fintech</h3>
-        <div class="phone-mockup">
-          <div class="phone-screen">
-            <div>
-              <div class="phone-header">
-                <span class="phone-contact-name">HDFC Bank Alert</span>
-                <span class="verified-icon green">✓</span>
-              </div>
-              <div class="chat-bubble">
-                Your OTP for INR 24,500 at Amazon Pay is <b>482910</b>. Valid for 10 mins. Do not share.
-              </div>
-            </div>
-            <a href="#contact" class="chat-action-btn">Instant 2FA Delivery</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 2. E-Commerce -->
-      <div class="industry-card">
-        <h3>E-Commerce</h3>
-        <div class="phone-mockup">
-          <div class="phone-screen">
-            <div>
-              <div class="phone-header">
-                <span class="phone-contact-name">StyleHub D2C</span>
-                <span class="verified-icon green">✓</span>
-              </div>
-              <div class="chat-img-thumb" style="background: linear-gradient(135deg, #fed7aa, #fdba74); color: #7c2d12;">
-                📦 Shipped via BlueDart
-              </div>
-              <div class="chat-bubble">
-                Hey Rahul! Your order #IMM-981 is out for delivery today.
-              </div>
-            </div>
-            <a href="#contact" class="chat-action-btn">Track Package</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 3. Real Estate -->
+      <!-- 1. Real Estate -->
       <div class="industry-card">
         <h3>Real Estate</h3>
         <div class="phone-mockup">
@@ -3393,7 +3355,7 @@
                 🏢 360° Luxury Tour
               </div>
               <div class="chat-bubble">
-                Thank you for scanning our site QR code! Here are the 3BHK floor plans.
+                Thank you for scanning our site QR! Here are the 3BHK floor plans &amp; price sheet.
               </div>
             </div>
             <a href="#contact" class="chat-action-btn">Schedule VIP Visit</a>
@@ -3401,24 +3363,134 @@
         </div>
       </div>
 
-      <!-- 4. Healthcare -->
+      <!-- 2. Finance & Fintech -->
       <div class="industry-card">
-        <h3>Healthcare</h3>
+        <h3>Finance &amp; Fintech</h3>
         <div class="phone-mockup">
           <div class="phone-screen">
             <div>
               <div class="phone-header">
-                <span class="phone-contact-name">Medix Diagnostics</span>
-                <span class="verified-icon blue">✓</span>
+                <span class="phone-contact-name">HDFC Bank Alert</span>
+                <span class="verified-icon green">✓</span>
               </div>
-              <div class="chat-img-thumb" style="background: linear-gradient(135deg, #bbf7d0, #86efac); color: #14532d;">
-                📋 Lab Report (PDF)
+              <div class="chat-img-thumb" style="background: linear-gradient(135deg, #dbeafe, #93c5fd); color: #1e3a8a;">
+                🔐 Instant 2FA OTP
               </div>
               <div class="chat-bubble">
-                Dear Priya, your blood test reports are ready for download.
+                Your OTP for INR 24,500 at Amazon Pay is <b>482910</b>. Valid for 5 mins. Do not share.
               </div>
             </div>
-            <a href="#contact" class="chat-action-btn">Download PDF</a>
+            <a href="#contact" class="chat-action-btn">Instant 2FA Delivery</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. E-commerce -->
+      <div class="industry-card">
+        <h3>E-commerce</h3>
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div>
+              <div class="phone-header">
+                <span class="phone-contact-name">StyleHub D2C</span>
+                <span class="verified-icon green">✓</span>
+              </div>
+              <div class="chat-img-thumb" style="background: linear-gradient(135deg, #fed7aa, #fdba74); color: #7c2d12;">
+                🛍️ Order #IMM-981
+              </div>
+              <div class="chat-bubble">
+                Hey Rahul! Your order #IMM-981 is out for delivery today. Share PIN <b>6042</b>.
+              </div>
+            </div>
+            <a href="#contact" class="chat-action-btn">Track Package</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Media & Entertainment -->
+      <div class="industry-card">
+        <h3>Media &amp; Entertainment</h3>
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div>
+              <div class="phone-header">
+                <span class="phone-contact-name">StreamFlix India</span>
+                <span class="verified-icon blue">✓</span>
+              </div>
+              <div class="chat-img-thumb" style="background: linear-gradient(135deg, #e9d5ff, #c084fc); color: #581c87;">
+                🎬 Premiere Pass
+              </div>
+              <div class="chat-bubble">
+                Your VIP ticket for tonight's show is confirmed! Seat <b>G-14</b> · Screen 3 · 8:30 PM.
+              </div>
+            </div>
+            <a href="#contact" class="chat-action-btn">Open QR Ticket</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Logistics & Transportation -->
+      <div class="industry-card">
+        <h3>Logistics &amp; Transportation</h3>
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div>
+              <div class="phone-header">
+                <span class="phone-contact-name">BlueDart Express</span>
+                <span class="verified-icon green">✓</span>
+              </div>
+              <div class="chat-img-thumb" style="background: linear-gradient(135deg, #bbf7d0, #86efac); color: #14532d;">
+                🚚 Live GPS Dispatch
+              </div>
+              <div class="chat-bubble">
+                AWB <b>#BD789402</b> reached Mumbai Hub. Delivery executive arriving in 20 mins.
+              </div>
+            </div>
+            <a href="#contact" class="chat-action-btn">Live Courier Map</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6. Education -->
+      <div class="industry-card">
+        <h3>Education</h3>
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div>
+              <div class="phone-header">
+                <span class="phone-contact-name">Apex EdTech</span>
+                <span class="verified-icon blue">✓</span>
+              </div>
+              <div class="chat-img-thumb" style="background: linear-gradient(135deg, #fef08a, #fde047); color: #713f12;">
+                🎓 Admission &amp; Fee
+              </div>
+              <div class="chat-bubble">
+                Hi Aarav! Your Semester 2 admit card &amp; live class schedule are ready to download.
+              </div>
+            </div>
+            <a href="#contact" class="chat-action-btn">Download Admit Card</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7. Travel & Tourism -->
+      <div class="industry-card">
+        <h3>Travel &amp; Tourism</h3>
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div>
+              <div class="phone-header">
+                <span class="phone-contact-name">IndiGo Airlines</span>
+                <span class="verified-icon blue">✓</span>
+              </div>
+              <div class="chat-img-thumb" style="background: linear-gradient(135deg, #cffafe, #67e8f9); color: #155e75;">
+                ✈️ Flight 6E-204
+              </div>
+              <div class="chat-bubble">
+                Check-in confirmed! DEL → BOM · Gate <b>14B</b> · Seat <b>12A</b> · Boarding 6:15 PM.
+              </div>
+            </div>
+            <a href="#contact" class="chat-action-btn">Boarding Pass QR</a>
           </div>
         </div>
       </div>
