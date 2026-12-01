@@ -986,34 +986,28 @@
     }
 
     /* ----------------------------------------------------
-       SECTION 3: 3D SPATIAL OPTICAL TELECOM THEATER
+       SECTION 3: ICONIC OPTICAL PORTAL THEATER (MACBOOK -> ORBITAL CORE -> IPHONE)
        ---------------------------------------------------- */
     .telco-section {
       background:
-        radial-gradient(ellipse 74% 58% at 50% 42%, rgba(20, 96, 224, 0.36) 0%, rgba(2, 27, 68, 0) 68%),
-        linear-gradient(180deg, #021b44 0%, #031538 62%, #02112e 100%);
+        radial-gradient(ellipse 64% 52% at 50% 48%, rgba(28, 108, 240, 0.34) 0%, rgba(2, 27, 68, 0) 70%),
+        linear-gradient(180deg, #021b44 0%, #031538 58%, #02102c 100%);
       color: #ffffff;
-      padding: clamp(84px, 9vw, 126px) clamp(16px, 3.5vw, 48px) clamp(78px, 8vw, 112px);
+      padding: clamp(84px, 9vw, 124px) clamp(16px, 3.5vw, 48px) clamp(76px, 8vw, 108px);
       text-align: center;
       position: relative;
       overflow: hidden;
     }
 
-    /* Subtle 3D Receding Perspective Studio Floor Grid */
-    .studio-horizon-grid {
+    /* Subtle Ambient Floor Spotlight */
+    .telco-floor-glow {
       position: absolute;
-      left: -15%;
-      right: -15%;
-      bottom: -40px;
-      height: 360px;
-      background-image:
-        linear-gradient(rgba(56, 189, 248, 0.14) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.14) 1px, transparent 1px);
-      background-size: 46px 46px;
-      transform: perspective(520px) rotateX(68deg);
-      transform-origin: center bottom;
-      -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 86%);
-      mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 86%);
+      left: 50%;
+      bottom: -80px;
+      transform: translateX(-50%);
+      width: min(1100px, 95vw);
+      height: 260px;
+      background: radial-gradient(ellipse, rgba(56, 189, 248, 0.22) 0%, rgba(2, 27, 68, 0) 70%);
       pointer-events: none;
       z-index: 1;
     }
@@ -1037,12 +1031,12 @@
       color: rgba(224, 242, 254, 0.8);
     }
 
-    /* Top Interactive Hint + Live Telemetry Pill Bar */
-    .theater-live-ribbon {
+    /* TOP FLOATING HORIZONTAL CARRIER SWITCHER DOCK */
+    .carrier-dock-wrap {
       position: relative;
-      z-index: 5;
-      max-width: 920px;
-      margin: 26px auto 0;
+      z-index: 6;
+      max-width: 980px;
+      margin: 30px auto 0;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1050,56 +1044,111 @@
       flex-wrap: wrap;
     }
 
-    .ribbon-pill {
+    .carrier-dock {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(56, 189, 248, 0.26);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .carrier-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: rgba(224, 242, 254, 0.78);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 6px 13px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(56, 189, 248, 0.24);
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .carrier-tab:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+    }
+
+    .carrier-tab.active {
+      background: #ffffff;
+      color: #021b44;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.28);
+    }
+
+    .carrier-tab.warn {
+      background: rgba(245, 158, 11, 0.22);
+      border-color: #f59e0b;
+      color: #fde68a;
+    }
+
+    .carrier-tab.boost {
+      background: #4ade80;
+      color: #021b44;
+      box-shadow: 0 0 24px rgba(74, 222, 128, 0.5);
+    }
+
+    .c-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .c-dot.airtel { background: #ef4444; }
+    .c-dot.jio    { background: #2563eb; }
+    .c-dot.vi     { background: #f59e0b; }
+    .c-dot.bsnl   { background: #0284c7; }
+    .c-dot.global { background: #14b8a6; }
+
+    .carrier-tab small {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.69rem;
+      font-size: 0.67rem;
+      opacity: 0.72;
       font-weight: 700;
-      color: #bae6fd;
-      transition: all 0.25s ease;
     }
 
-    .ribbon-pill.active {
-      background: rgba(56, 189, 248, 0.18);
-      border-color: #38bdf8;
-      color: #ffffff;
-      box-shadow: 0 0 18px rgba(56, 189, 248, 0.25);
-    }
-
-    .ribbon-pill.done {
-      background: rgba(74, 222, 128, 0.16);
-      border-color: #4ade80;
-      color: #ffffff;
-      box-shadow: 0 0 18px rgba(74, 222, 128, 0.25);
-    }
-
-    .ribbon-arrow {
+    .dock-failover-btn {
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      background: rgba(56, 189, 248, 0.12);
+      color: #e0f2fe;
+      padding: 10px 16px;
+      border-radius: 999px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      color: rgba(125, 211, 252, 0.55);
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
     }
 
-    /* MAIN 3D SPATIAL STAGE: 3D MacBook Pro -> Curved Optical Relays -> 3D Titanium iPhone */
-    .telco-theater {
-      max-width: 1300px;
-      margin: 34px auto 0;
+    .dock-failover-btn:hover,
+    .dock-failover-btn.running {
+      background: #4ade80;
+      border-color: #4ade80;
+      color: #021b44;
+      box-shadow: 0 0 24px rgba(74, 222, 128, 0.45);
+    }
+
+    /* MAIN SPACIOUS 2-DEVICE + FLOATING ORBITAL PORTAL STAGE */
+    .portal-stage {
+      max-width: 1240px;
+      margin: 38px auto 0;
       position: relative;
       z-index: 5;
       display: grid;
-      grid-template-columns: 386px 224px 312px;
-      justify-content: space-between;
+      grid-template-columns: 458px 1fr 312px;
       align-items: center;
-      min-height: 528px;
+      min-height: 540px;
     }
 
-    /* Full-Stage 60 FPS Optical Laser Highway Canvas */
-    .telco-beam-canvas {
+    /* Full-Stage 60 FPS Optical Laser Stream Canvas */
+    .portal-beam-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
@@ -1108,150 +1157,104 @@
       z-index: 4;
     }
 
-    /* Hardware Glowing Optical Plug Ports */
+    /* Glowing Hardware Optical Plugs */
     .conn-port {
       position: absolute;
-      width: 14px;
-      height: 14px;
+      width: 15px;
+      height: 15px;
       border-radius: 50%;
       background: #38bdf8;
-      border: 2.5px solid #021b44;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.34), 0 0 14px rgba(56, 189, 248, 0.65);
+      border: 3px solid #021b44;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35), 0 0 16px rgba(56, 189, 248, 0.7);
       z-index: 10;
       transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .conn-port.right { right: -7px; top: 50%; transform: translateY(-50%); }
-    .conn-port.left  { left: -7px;  top: 50%; transform: translateY(-50%); }
+    .conn-port.right { right: -8px; top: 50%; transform: translateY(-50%); }
+    .conn-port.left  { left: -8px;  top: 50%; transform: translateY(-50%); }
 
     .conn-port.port-flash {
       background: #ffffff;
-      box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.55), 0 0 22px #38bdf8;
-      transform: translateY(-50%) scale(1.25);
+      box-shadow: 0 0 0 6px rgba(56, 189, 248, 0.55), 0 0 24px #38bdf8;
+      transform: translateY(-50%) scale(1.26);
     }
 
     .conn-port.port-hit {
       background: #4ade80;
-      box-shadow: 0 0 0 7px rgba(74, 222, 128, 0.55), 0 0 24px #4ade80;
+      box-shadow: 0 0 0 7px rgba(74, 222, 128, 0.55), 0 0 26px #4ade80;
       transform: translateY(-50%) scale(1.28);
     }
 
     /* ============================================================
-       STAGE 1: 3D ANGLED MACBOOK PRO LIVE COMMAND STUDIO (404px)
+       LEFT HERO: WIDE CRISP WHITE-UI MACBOOK PRO (458px)
        ============================================================ */
-    .macbook-stage {
+    .studio-laptop-wrap {
       position: relative;
       z-index: 6;
       display: flex;
       flex-direction: column;
       align-items: center;
-      width: 386px;
-      perspective: 1200px;
+      width: 458px;
     }
 
-    .macbook-3d-shell {
+    .studio-laptop-lid {
       position: relative;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      transform: rotateY(7deg) rotateX(1.5deg);
-      transform-style: preserve-3d;
-      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .macbook-stage:hover .macbook-3d-shell,
-    .macbook-stage:focus-within .macbook-3d-shell {
-      transform: rotateY(0deg) rotateX(0deg);
-    }
-
-    /* Studio Floor Spotlight Glow Under MacBook */
-    .macbook-stage::after {
-      content: "";
-      position: absolute;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 340px;
-      height: 36px;
-      background: radial-gradient(ellipse, rgba(56, 189, 248, 0.34) 0%, rgba(2, 27, 68, 0) 72%);
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    .macbook-lid {
-      position: relative;
-      width: 358px;
-      background: linear-gradient(155deg, #1d3c74 0%, #091833 55%, #050f24 100%);
-      border: 2px solid rgba(148, 197, 255, 0.48);
+      width: 428px;
+      background: linear-gradient(160deg, #1e3a6e 0%, #091731 55%, #040d21 100%);
+      border: 2px solid rgba(148, 197, 255, 0.5);
       border-bottom: none;
-      border-radius: 16px 16px 4px 4px;
-      padding: 13px 8px 8px;
-      box-shadow:
-        0 26px 56px rgba(0, 0, 0, 0.56),
-        inset 0 1px 0 rgba(255, 255, 255, 0.36);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+      border-radius: 18px 18px 4px 4px;
+      padding: 14px 10px 10px;
+      box-shadow: 0 32px 68px rgba(0, 0, 0, 0.54), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.3s ease;
     }
 
-    .macbook-lid.dispatch-glow {
+    .studio-laptop-lid:hover {
+      transform: translateY(-3px);
+    }
+
+    .studio-laptop-lid.dispatch-glow {
       border-color: #7dd3fc;
-      box-shadow: 0 26px 56px rgba(0, 0, 0, 0.56), 0 0 38px rgba(56, 189, 248, 0.46);
+      box-shadow: 0 32px 68px rgba(0, 0, 0, 0.54), 0 0 42px rgba(56, 189, 248, 0.45);
     }
 
-    /* Webcam Notch */
-    .macbook-lid::before {
+    .studio-laptop-lid::before {
       content: "";
       position: absolute;
-      top: 4px;
+      top: 5px;
       left: 50%;
       transform: translateX(-50%);
       width: 5px;
       height: 5px;
       border-radius: 50%;
       background: #38bdf8;
-      box-shadow: 0 0 6px #38bdf8;
     }
 
-    .macbook-screen {
-      position: relative;
-      background: #04132e;
-      border: 1px solid rgba(56, 189, 248, 0.24);
-      border-radius: 8px;
+    /* CRISP BRIGHT WHITE & NAVY SAAS SCREEN (HIGH CONTRAST, SUPER READABLE!) */
+    .studio-laptop-screen {
+      background: #f8fbff;
+      border-radius: 9px;
       overflow: hidden;
       text-align: left;
+      color: #021b44;
     }
 
-    /* Subtle Glass Screen Diagonal Glare */
-    .macbook-screen::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(118deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0) 42%);
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    .mac-topbar {
+    .mac-chrome {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 6px 9px;
-      background: #020c20;
-      border-bottom: 1px solid rgba(56, 189, 248, 0.16);
+      padding: 8px 12px;
+      background: #021b44;
+      color: #ffffff;
     }
 
     .mac-dots {
       display: inline-flex;
-      gap: 4px;
+      gap: 5px;
       flex-shrink: 0;
     }
-
-    .mac-dots span {
-      width: 6.5px;
-      height: 6.5px;
-      border-radius: 50%;
-    }
+    .mac-dots span { width: 7.5px; height: 7.5px; border-radius: 50%; }
     .mac-dots span:nth-child(1) { background: #f87171; }
     .mac-dots span:nth-child(2) { background: #fbbf24; }
     .mac-dots span:nth-child(3) { background: #4ade80; }
@@ -1259,341 +1262,283 @@
     .mac-url {
       flex: 1;
       min-width: 0;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(56, 189, 248, 0.16);
-      border-radius: 5px;
-      padding: 2px 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 6px;
+      padding: 3px 9px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.56rem;
-      color: #bae6fd;
+      font-size: 0.62rem;
+      color: #e0f2fe;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .mac-tps-pill {
+    .mac-live-tps {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.55rem;
+      font-size: 0.61rem;
       font-weight: 800;
       color: #4ade80;
       background: rgba(74, 222, 128, 0.14);
-      border: 1px solid rgba(74, 222, 128, 0.36);
-      padding: 2px 7px;
+      border: 1px solid rgba(74, 222, 128, 0.34);
+      padding: 2px 8px;
       border-radius: 999px;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
 
-    /* Two-Pane SaaS Workspace Inside MacBook */
-    .mac-app-shell {
-      display: grid;
-      grid-template-columns: 40px 1fr;
-      min-height: 274px;
-    }
-
-    .mac-sidebar {
-      background: rgba(2, 12, 32, 0.9);
-      border-right: 1px solid rgba(56, 189, 248, 0.14);
-      padding: 8px 4px;
+    .mac-body-white {
+      padding: 14px 15px 15px;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 7px;
+      gap: 11px;
     }
 
-    .mac-sidebar img {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: #ffffff;
-      padding: 1.5px;
-      object-fit: contain;
-      margin-bottom: 4px;
-    }
-
-    .rail-btn {
-      width: 30px;
-      height: 26px;
-      border-radius: 7px;
-      border: 1px solid transparent;
-      background: rgba(255, 255, 255, 0.05);
-      color: rgba(186, 230, 253, 0.72);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.52rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .rail-btn:hover {
-      border-color: rgba(56, 189, 248, 0.5);
-      color: #ffffff;
-    }
-
-    .rail-btn.active {
-      background: #38bdf8;
-      color: #021b44;
-      box-shadow: 0 0 12px rgba(56, 189, 248, 0.45);
-    }
-
-    .mac-workspace {
-      padding: 9px 11px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .mac-ws-head {
+    .mac-header-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 10px;
     }
 
-    .mac-ws-title strong {
+    .mac-brand-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .mac-brand-left img {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(2, 27, 68, 0.14);
+      padding: 2px;
+      background: #ffffff;
+      object-fit: contain;
+    }
+
+    .mac-brand-left strong {
       display: block;
       font-family: 'Archivo', sans-serif;
-      font-size: 0.82rem;
+      font-size: 0.92rem;
       font-weight: 900;
-      color: #ffffff;
+      color: #021b44;
       line-height: 1.1;
     }
 
-    .mac-ws-title span {
+    .mac-brand-left span {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.54rem;
-      color: #7dd3fc;
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: #0284c7;
     }
 
     .panel-mode-tabs {
       display: inline-flex;
       gap: 2px;
-      padding: 2px;
-      border-radius: 7px;
-      background: rgba(2, 12, 32, 0.85);
-      border: 1px solid rgba(56, 189, 248, 0.22);
+      padding: 3px;
+      border-radius: 9px;
+      background: #e6eefb;
     }
 
     .panel-mode-btn {
       border: none;
       background: transparent;
-      color: rgba(224, 242, 254, 0.65);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.54rem;
-      font-weight: 700;
-      padding: 4px 6px;
-      border-radius: 5px;
+      color: rgba(2, 27, 68, 0.68);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 7px;
       cursor: pointer;
-      transition: all 0.16s ease;
+      transition: all 0.18s ease;
     }
 
     .panel-mode-btn.active {
-      background: #ffffff;
-      color: #021b44;
-    }
-
-    /* Live Mini Telemetry Row + Real-Time Wave Canvas */
-    .mac-metrics-strip {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 7px;
-      background: rgba(8, 34, 80, 0.58);
-      border: 1px solid rgba(56, 189, 248, 0.18);
-      border-radius: 9px;
-      padding: 7px 9px;
-      align-items: center;
-    }
-
-    .mac-stat-col {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-    }
-
-    .mac-stat-item small {
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.5rem;
-      color: rgba(186, 230, 253, 0.65);
-      text-transform: uppercase;
-    }
-
-    .mac-stat-item strong {
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.74rem;
-      font-weight: 800;
+      background: #021b44;
       color: #ffffff;
-      font-variant-numeric: tabular-nums;
     }
 
-    .mac-stat-item.green strong {
-      color: #4ade80;
+    /* Crisp 5-Route Channel Selector Pills Inside Laptop */
+    .mac-channel-row {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
     }
 
-    .mac-wave-box {
-      height: 30px;
-      position: relative;
-      border-left: 1px solid rgba(56, 189, 248, 0.18);
-      padding-left: 7px;
-    }
-
-    #laptopMiniWave {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    /* Interactive Live Message Composer Inside MacBook */
-    .mac-composer-box {
-      background: rgba(2, 12, 32, 0.85);
-      border: 1.2px solid rgba(56, 189, 248, 0.34);
+    .mac-ch-pill {
+      flex: 1;
+      min-width: 66px;
+      background: #ffffff;
+      border: 1.4px solid rgba(2, 27, 68, 0.14);
+      color: #021b44;
       border-radius: 9px;
-      padding: 7px 9px;
+      padding: 6px 6px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .mac-ch-pill:hover {
+      border-color: #021b44;
+    }
+
+    .mac-ch-pill.active {
+      background: #021b44;
+      color: #ffffff;
+      border-color: #021b44;
+      box-shadow: 0 5px 14px rgba(2, 27, 68, 0.2);
+    }
+
+    /* Clean Live Message Composer Input */
+    .mac-input-card {
+      background: #ffffff;
+      border: 1.5px solid rgba(2, 27, 68, 0.16);
+      border-radius: 12px;
+      padding: 9px 11px;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .mac-composer-box:focus-within {
-      border-color: #38bdf8;
-      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
+    .mac-input-card:focus-within {
+      border-color: #0284c7;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
     }
 
-    .mac-composer-top {
+    .mac-input-label {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 4px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.53rem;
-      color: #7dd3fc;
-      font-weight: 700;
-    }
-
-    .mac-composer-input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      outline: none;
-      color: #ffffff;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.71rem;
-      font-weight: 600;
-      line-height: 1.35;
-    }
-
-    .mac-composer-input::placeholder {
-      color: rgba(186, 230, 253, 0.45);
-    }
-
-    /* Live Console Stream Line */
-    .mac-console-line {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.55rem;
-      color: rgba(224, 242, 254, 0.78);
-      background: rgba(255, 255, 255, 0.04);
-      border-radius: 6px;
-      padding: 4px 8px;
-      white-space: nowrap;
-      overflow: hidden;
-    }
-
-    .stream-ok   { color: #4ade80; font-weight: 800; }
-    .stream-warn { color: #fbbf24; font-weight: 800; }
-
-    /* Interactive Action Buttons Row */
-    .mac-action-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.95fr 0.85fr;
-      gap: 5px;
-    }
-
-    .mac-btn-send {
-      background: linear-gradient(135deg, #38bdf8 0%, #7dd3fc 100%);
-      color: #021b44;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 6px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.69rem;
-      font-weight: 900;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(56, 189, 248, 0.36);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .mac-btn-send:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 22px rgba(56, 189, 248, 0.5);
-    }
-
-    .mac-btn-burst {
-      background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 100%);
-      color: #021b44;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 5px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.67rem;
-      font-weight: 900;
-      cursor: pointer;
-      transition: transform 0.16s ease;
-    }
-
-    .mac-btn-burst:hover {
-      transform: translateY(-1px);
-    }
-
-    .mac-btn-fail {
-      background: rgba(255, 255, 255, 0.07);
-      color: #bae6fd;
-      border: 1px solid rgba(56, 189, 248, 0.34);
-      border-radius: 8px;
-      padding: 8px 4px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.58rem;
       font-weight: 700;
-      cursor: pointer;
-      transition: all 0.16s ease;
+      color: #0284c7;
+      margin-bottom: 4px;
     }
 
-    .mac-btn-fail:hover,
-    .mac-btn-fail.running {
-      background: rgba(74, 222, 128, 0.22);
-      border-color: #4ade80;
+    .mac-msg-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      color: #021b44;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.38;
+    }
+
+    /* Live Mini Telemetry Strip Inside White Dashboard */
+    .mac-live-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .mac-kpi-box {
+      background: #eef4ff;
+      border: 1px solid rgba(2, 27, 68, 0.08);
+      border-radius: 10px;
+      padding: 7px 9px;
+    }
+
+    .mac-kpi-box small {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.54rem;
+      font-weight: 700;
+      color: rgba(2, 27, 68, 0.58);
+      text-transform: uppercase;
+    }
+
+    .mac-kpi-box strong {
+      display: block;
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #021b44;
+      margin-top: 1px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mac-kpi-box.green strong {
+      color: #15803d;
+    }
+
+    /* Crisp Primary Actions Inside MacBook */
+    .mac-cta-row {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 8px;
+    }
+
+    .mac-primary-send {
+      background: #021b44;
       color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 10px 22px rgba(2, 27, 68, 0.25);
+      transition: transform 0.18s ease, background 0.18s ease;
     }
 
-    /* Sculpted Brushed Silver-Titanium MacBook Chassis Base */
-    .macbook-base {
+    .mac-primary-send:hover {
+      background: #0a2d6b;
+      transform: translateY(-1px);
+    }
+
+    .mac-burst-btn {
+      background: #e0f2fe;
+      color: #021b44;
+      border: 1.5px solid rgba(2, 132, 199, 0.34);
+      border-radius: 10px;
+      padding: 10px 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease;
+    }
+
+    .mac-burst-btn:hover {
+      background: #bae6fd;
+      transform: translateY(-1px);
+    }
+
+    /* Brushed Silver MacBook Chassis Base */
+    .studio-laptop-base {
       position: relative;
-      width: 386px;
-      height: 15px;
-      background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 34%, #334155 78%, #0f172a 100%);
+      width: 458px;
+      height: 16px;
+      background: linear-gradient(180deg, #e2e8f0 0%, #94a3b8 38%, #334155 82%, #0f172a 100%);
       border-radius: 2px 2px 16px 16px;
-      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      box-shadow: 0 20px 36px rgba(0, 0, 0, 0.56), inset 0 1px 0 rgba(255, 255, 255, 0.85);
     }
 
-    .macbook-base::before {
+    .studio-laptop-base::before {
       content: "";
       position: absolute;
       top: 0;
       left: 50%;
       transform: translateX(-50%);
-      width: 68px;
+      width: 74px;
       height: 4.5px;
       border-radius: 0 0 6px 6px;
       background: #1e293b;
-      box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .stage-caption {
-      margin-top: 11px;
+      margin-top: 12px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 0.67rem;
+      font-size: 0.68rem;
       font-weight: 700;
       color: #7dd3fc;
       letter-spacing: 0.07em;
@@ -1601,139 +1546,158 @@
     }
 
     /* ============================================================
-       STAGE 2: FLOATING CURVED OPTICAL CARRIER RELAYS (234px)
+       CENTER HERO: FLOATING ROTATING ORBITAL OPERATOR CORE
        ============================================================ */
-    .optical-relay-col {
+    .orbital-portal-zone {
       position: relative;
       z-index: 6;
       display: flex;
       flex-direction: column;
-      gap: 13px;
-      width: 224px;
-    }
-
-    .relay-header-tag {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.62rem;
-      font-weight: 700;
-      color: #7dd3fc;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-    }
-
-    .op-relay-pill {
-      position: relative;
-      background: linear-gradient(135deg, rgba(10, 44, 106, 0.9) 0%, rgba(5, 26, 66, 0.94) 100%);
-      border: 1.5px solid rgba(56, 189, 248, 0.24);
-      border-radius: 999px;
-      padding: 9px 14px 9px 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      cursor: pointer;
-      text-align: left;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
-    }
-
-    /* Subtle Spatial Arc Depth Offsets */
-    .op-relay-pill[data-idx="0"],
-    .op-relay-pill[data-idx="4"] { transform: translateX(-8px); }
-    .op-relay-pill[data-idx="2"] { transform: translateX(6px); }
-
-    .op-relay-pill:hover {
-      border-color: rgba(56, 189, 248, 0.78);
-      background: linear-gradient(135deg, rgba(17, 66, 152, 0.96) 0%, rgba(8, 36, 90, 0.96) 100%);
-    }
-
-    .op-relay-pill.active {
-      border-color: #38bdf8;
-      background: linear-gradient(135deg, rgba(19, 76, 174, 0.98) 0%, rgba(9, 41, 102, 0.98) 100%);
-      box-shadow: 0 0 28px rgba(56, 189, 248, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.24);
-    }
-
-    .op-relay-pill.transit-hit {
-      border-color: #ffffff;
-      box-shadow: 0 0 38px rgba(125, 211, 252, 0.78);
-      transform: scale(1.06) !important;
-    }
-
-    .op-relay-pill.warn {
-      background: linear-gradient(135deg, rgba(146, 64, 14, 0.72), rgba(69, 26, 3, 0.9));
-      border-color: #f59e0b;
-      box-shadow: 0 0 26px rgba(245, 158, 11, 0.45);
-    }
-
-    .op-relay-pill.boost {
-      background: linear-gradient(135deg, rgba(21, 128, 61, 0.72), rgba(5, 46, 22, 0.92));
-      border-color: #4ade80;
-      box-shadow: 0 0 32px rgba(74, 222, 128, 0.5);
-    }
-
-    .op-relay-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-    }
-
-    .op-orb {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      display: flex;
       align-items: center;
       justify-content: center;
-      font-family: 'Archivo', sans-serif;
-      font-size: 0.69rem;
-      font-weight: 900;
-      color: #ffffff;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      padding: 16px 12px;
     }
 
-    .op-orb.airtel { background: linear-gradient(135deg, #ef4444, #991b1b); }
-    .op-orb.jio    { background: linear-gradient(135deg, #2563eb, #1e40af); }
-    .op-orb.vi     { background: linear-gradient(135deg, #f59e0b, #dc2626); }
-    .op-orb.bsnl   { background: linear-gradient(135deg, #0284c7, #075985); }
-    .op-orb.global { background: linear-gradient(135deg, #0d9488, #115e59); }
-
-    .op-meta strong {
-      display: block;
-      font-family: 'Archivo', sans-serif;
-      font-size: 0.82rem;
+    .portal-speed-pill {
+      margin-bottom: 18px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      background: rgba(2, 27, 68, 0.88);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
       font-weight: 800;
       color: #ffffff;
-      line-height: 1.12;
-      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      font-variant-numeric: tabular-nums;
+      transition: border-color 0.22s ease, color 0.22s ease;
     }
 
-    .op-meta span {
-      display: block;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.58rem;
+    .portal-speed-pill.boost {
+      border-color: #4ade80;
       color: #4ade80;
-      font-weight: 700;
     }
 
-    .op-relay-pill.warn .op-meta span {
+    .portal-speed-pill.warn {
+      border-color: #f59e0b;
       color: #fbbf24;
     }
 
-    .op-lat-chip {
+    .orbital-core-wrap {
+      position: relative;
+      width: 146px;
+      height: 146px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .orbital-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(56, 189, 248, 0.48);
+      animation: orbitSpin 14s linear infinite;
+      animation-play-state: paused;
+    }
+
+    .orbital-ring.inner {
+      inset: 14px;
+      border-style: solid;
+      border-color: rgba(56, 189, 248, 0.22);
+      border-top-color: #38bdf8;
+      border-right-color: #38bdf8;
+      animation: orbitSpin 7s linear infinite reverse;
+      animation-play-state: paused;
+    }
+
+    .telco-section.in-view .orbital-ring {
+      animation-play-state: running;
+    }
+
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    .orbital-core-hub {
+      position: relative;
+      z-index: 3;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #0c357a 0%, #021b44 100%);
+      border: 2.2px solid #38bdf8;
+      box-shadow: 0 0 38px rgba(56, 189, 248, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .orbital-core-hub.transit-hit {
+      transform: scale(1.12);
+      border-color: #ffffff;
+      box-shadow: 0 0 54px rgba(125, 211, 252, 0.85);
+    }
+
+    .orbital-core-hub.warn {
+      background: linear-gradient(145deg, #92400e, #451a03);
+      border-color: #f59e0b;
+      box-shadow: 0 0 46px rgba(245, 158, 11, 0.65);
+    }
+
+    .orbital-core-hub.boost {
+      background: linear-gradient(145deg, #15803d, #052e16);
+      border-color: #4ade80;
+      box-shadow: 0 0 50px rgba(74, 222, 128, 0.72);
+    }
+
+    .core-op-badge {
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Archivo', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .core-op-badge.airtel { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+    .core-op-badge.jio    { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
+    .core-op-badge.vi     { background: linear-gradient(135deg, #f59e0b, #dc2626); }
+    .core-op-badge.bsnl   { background: linear-gradient(135deg, #0284c7, #0369a1); }
+    .core-op-badge.global { background: linear-gradient(135deg, #0d9488, #0f766e); }
+
+    .core-op-sub {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.58rem;
+      font-weight: 700;
+      color: #e0f2fe;
+      letter-spacing: 0.04em;
+    }
+
+    .portal-hop-caption {
+      margin-top: 16px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.66rem;
-      font-weight: 800;
-      color: #e0f2fe;
-      background: rgba(255, 255, 255, 0.08);
-      padding: 3px 7px;
-      border-radius: 999px;
-      flex-shrink: 0;
+      font-weight: 700;
+      color: rgba(186, 230, 253, 0.85);
+      line-height: 1.5;
+    }
+
+    .portal-hop-caption strong {
+      display: block;
+      color: #ffffff;
+      font-size: 0.75rem;
     }
 
     /* ============================================================
-       STAGE 3: STANDARD FLAGSHIP SMARTPHONE (IMMENSEAIR PROPORTIONS)
+       RIGHT HERO: STANDARD FLAGSHIP IMMENSEAIR SMARTPHONE (312px)
        ============================================================ */
     .phone-stage-3d {
       position: relative;
@@ -1744,20 +1708,6 @@
       width: 312px;
     }
 
-    /* Soft Studio Floor Glow Under Smartphone */
-    .phone-stage-3d::after {
-      content: "";
-      position: absolute;
-      bottom: 22px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 256px;
-      height: 36px;
-      background: radial-gradient(ellipse, rgba(56, 189, 248, 0.3) 0%, rgba(2, 27, 68, 0) 74%);
-      pointer-events: none;
-      z-index: -1;
-    }
-
     .titanium-phone-frame {
       position: relative;
       width: 312px;
@@ -1766,7 +1716,7 @@
       padding: 11px;
       border: 2px solid rgba(148, 197, 255, 0.48);
       box-shadow:
-        0 30px 64px rgba(0, 0, 0, 0.56),
+        0 32px 68px rgba(0, 0, 0, 0.56),
         0 0 36px rgba(56, 189, 248, 0.16),
         inset 0 1px 0 rgba(255, 255, 255, 0.36);
       transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease, box-shadow 0.24s ease;
@@ -1778,7 +1728,7 @@
 
     .titanium-phone-frame.pulse-hit {
       border-color: #4ade80;
-      box-shadow: 0 30px 64px rgba(0, 0, 0, 0.56), 0 0 44px rgba(74, 222, 128, 0.46);
+      box-shadow: 0 32px 68px rgba(0, 0, 0, 0.56), 0 0 46px rgba(74, 222, 128, 0.48);
       animation: phoneHaptic 0.32s ease;
     }
 
@@ -1789,7 +1739,6 @@
       80% { transform: translate3d(1px, 0, 0); }
     }
 
-    /* Authentic ImmenseAir Lockscreen Display */
     .titanium-screen {
       background: linear-gradient(180deg, #eaf2ff 0%, #f7faff 48%, #edf4ff 100%);
       border-radius: 33px;
@@ -1835,19 +1784,13 @@
       transition: all 0.34s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .dynamic-island .di-text {
-      display: none;
-    }
-
+    .dynamic-island .di-text { display: none; }
     .dynamic-island.expanded {
       height: 25px;
       padding: 0 12px;
       box-shadow: 0 6px 16px rgba(2, 27, 68, 0.32);
     }
-
-    .dynamic-island.expanded .di-text {
-      display: inline;
-    }
+    .dynamic-island.expanded .di-text { display: inline; }
 
     .di-dot {
       width: 6px;
@@ -1858,7 +1801,6 @@
       flex-shrink: 0;
     }
 
-    /* Authentic ImmenseAir Lockscreen Clock Header */
     .sms-lock-header {
       text-align: center;
       padding: 16px 0 14px;
@@ -1894,7 +1836,6 @@
       font-weight: 700;
     }
 
-    /* Authentic ImmenseAir Lockscreen Notification Cards */
     .phone-notif-stack {
       display: flex;
       flex-direction: column;
@@ -2040,7 +1981,6 @@
       color: #0284c7;
     }
 
-    /* Realistic Stacked Secondary Notification Card */
     .phone-stack-prev {
       background: rgba(255, 255, 255, 0.88);
       border: 1px solid rgba(2, 27, 68, 0.09);
@@ -2084,7 +2024,6 @@
       overflow: hidden;
     }
 
-    /* Compact Live DLR Receipt Footer + Home Indicator */
     .phone-dlr-receipt {
       margin-top: auto;
       padding-top: 10px;
@@ -2126,28 +2065,14 @@
       margin: 10px auto 0;
     }
 
-    .mobile-flow-bridge {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.34);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 0.69rem;
-      font-weight: 700;
-      color: #7dd3fc;
-    }
-
-    /* Bottom Connected Journey Telemetry Strip */
-    .route-inspector-bar {
+    /* Bottom Clean Proof Strip */
+    .portal-proof-bar {
       position: relative;
       z-index: 6;
-      max-width: 1280px;
-      margin: 30px auto 0;
+      max-width: 1240px;
+      margin: 34px auto 0;
       background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(56, 189, 248, 0.3);
+      border: 1px solid rgba(56, 189, 248, 0.28);
       border-radius: 16px;
       padding: 13px 22px;
       display: flex;
@@ -2634,62 +2559,28 @@
       }
     }
 
-    @media (max-width: 1120px) {
-      .kpi-bar {
-        grid-template-columns: repeat(3, 1fr);
-      }
-      .kpi-item:not(:last-child)::after {
-        display: none;
-      }
-      .industries-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .benefits-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .dev-console-wrapper {
+    @media (max-width: 1080px) {
+      .portal-stage {
         grid-template-columns: 1fr;
-      }
-      .footer-container {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-        @media (max-width: 1080px) {
-      .telco-theater {
-        grid-template-columns: 1fr;
-        gap: 18px;
+        gap: 24px;
         justify-items: center;
       }
-      .telco-beam-canvas,
-      .telco-theater .conn-port {
+      .portal-beam-canvas,
+      .portal-stage .conn-port {
         display: none;
       }
-      .mobile-flow-bridge {
-        display: inline-flex;
-      }
-      .macbook-stage {
+      .studio-laptop-wrap {
         width: 100%;
-        max-width: 404px;
+        max-width: 458px;
       }
-      .macbook-3d-shell,
-      .titanium-phone-frame {
-        transform: none !important;
-      }
-      .macbook-lid {
+      .studio-laptop-lid {
         width: 93%;
       }
-      .macbook-base {
+      .studio-laptop-base {
         width: 100%;
       }
-      .optical-relay-col {
-        width: 100%;
-        max-width: 340px;
-      }
-      .op-relay-pill[data-idx="0"],
-      .op-relay-pill[data-idx="2"],
-      .op-relay-pill[data-idx="4"] {
-        transform: none;
+      .orbital-portal-zone {
+        padding: 4px 0;
       }
     }
 
@@ -3219,196 +3110,137 @@
 
 
   <!-- ==========================================
-       SECTION 3: 3D SPATIAL OPTICAL TELECOM THEATER
+       SECTION 3: ICONIC OPTICAL PORTAL THEATER
        ========================================== -->
   <section class="telco-section" id="routes">
-    <div class="studio-horizon-grid" aria-hidden="true"></div>
+    <div class="telco-floor-glow" aria-hidden="true"></div>
 
     <div class="section-title-wrap">
-      <div class="section-kicker">● INTERACTIVE LIVE TELECOM SIMULATOR — TRY TYPING A MESSAGE</div>
+      <div class="section-kicker">● LIVE DIRECT-TO-HANDSET DELIVERY SIMULATOR</div>
       <h2 class="section-title">Direct Operator Telco Route Map</h2>
       <p class="section-subtitle">
-        Type any message inside the <strong>Immense / Own Panel Laptop</strong> and watch it shoot live through <strong>Direct Tier-1 Operator Lasers</strong> straight onto the <strong>User's Smartphone</strong>.
+        Pick any Tier-1 operator below, type a message inside the <strong>Immense / Own Panel Laptop</strong>, and watch it fire through our <strong>1-Hop Optical Core</strong> straight onto the <strong>User's Smartphone</strong>.
       </p>
     </div>
 
-    <!-- Live 3-Stage Stepper Ribbon -->
-    <div class="theater-live-ribbon" aria-hidden="true">
-      <div class="ribbon-pill active" id="stepChip1">01 · Laptop Console</div>
-      <span class="ribbon-arrow">──►</span>
-      <div class="ribbon-pill" id="stepChip2">02 · 1-Hop Carrier Laser</div>
-      <span class="ribbon-arrow">──►</span>
-      <div class="ribbon-pill" id="stepChip3">03 · Smartphone + Live DLR</div>
+    <!-- TOP FLOATING HORIZONTAL 5-CARRIER DOCK (ZERO CLUTTER IN CENTER!) -->
+    <div class="carrier-dock-wrap">
+      <div class="carrier-dock" role="group" aria-label="Select Tier-1 Carrier">
+        <button type="button" class="carrier-tab active" data-idx="0"><span class="c-dot airtel"></span>Airtel <small>1.38s</small></button>
+        <button type="button" class="carrier-tab" data-idx="1"><span class="c-dot jio"></span>Jio 5G <small>1.24s</small></button>
+        <button type="button" class="carrier-tab" data-idx="2"><span class="c-dot vi"></span>Vi! <small>1.71s</small></button>
+        <button type="button" class="carrier-tab" data-idx="3"><span class="c-dot bsnl"></span>BSNL <small>2.05s</small></button>
+        <button type="button" class="carrier-tab" data-idx="4"><span class="c-dot global"></span>Global 800+ <small>1.92s</small></button>
+      </div>
+      <button type="button" class="dock-failover-btn" id="failoverSimBtn">⚡ Test &lt;5ms Failover</button>
     </div>
 
-    <div class="telco-theater" id="telcoTheater">
-      <!-- 60 FPS Optical Laser Highway & Comet Canvas -->
-      <canvas class="telco-beam-canvas" id="telcoBeamCanvas" aria-hidden="true"></canvas>
+    <!-- MAIN SPACIOUS STAGE: CRISP WHITE-UI MACBOOK -> FLOATING ORBITAL CORE -> STANDARD IPHONE -->
+    <div class="portal-stage" id="portalStage">
+      <canvas class="portal-beam-canvas" id="portalBeamCanvas" aria-hidden="true"></canvas>
 
-      <!-- STAGE 1: 3D ANGLED MACBOOK PRO LIVE CONSOLE -->
-      <div class="macbook-stage">
-        <div class="macbook-3d-shell">
-          <div class="macbook-lid" id="panelNode">
-            <span class="conn-port right" id="portPanelOut"></span>
+      <!-- LEFT HERO: WIDE CRISP WHITE-UI MACBOOK PRO -->
+      <div class="studio-laptop-wrap">
+        <div class="studio-laptop-lid" id="panelNode">
+          <span class="conn-port right" id="portPanelOut"></span>
 
-            <div class="macbook-screen">
-              <div class="mac-topbar">
-                <div class="mac-dots"><span></span><span></span><span></span></div>
-                <div class="mac-url" id="panelEndpointCode">🔒 panel.immensesmart.io/live</div>
-                <span class="mac-tps-pill" id="laptopTpsVal">15,420 TPS</span>
+          <div class="studio-laptop-screen">
+            <div class="mac-chrome">
+              <div class="mac-dots"><span></span><span></span><span></span></div>
+              <div class="mac-url" id="panelEndpointCode">🔒 panel.immensesmart.io/live</div>
+              <span class="mac-live-tps" id="laptopTpsVal">● 15,420 TPS</span>
+            </div>
+
+            <div class="mac-body-white">
+              <div class="mac-header-row">
+                <div class="mac-brand-left">
+                  <img class="iss-logo-img" src="" alt="Immense">
+                  <div>
+                    <strong id="panelTitleText">Immense Smart Panel</strong>
+                    <span id="panelSubText">TRAI DLT Auto-Scrub · 0.4ms</span>
+                  </div>
+                </div>
+                <div class="panel-mode-tabs" role="group" aria-label="Panel Mode">
+                  <button type="button" class="panel-mode-btn active" data-mode="immense">Immense</button>
+                  <button type="button" class="panel-mode-btn" data-mode="own">Own API</button>
+                </div>
               </div>
 
-              <div class="mac-app-shell">
-                <!-- Mini SaaS Channel Rail -->
-                <div class="mac-sidebar">
-                  <img class="iss-logo-img" src="" alt="ISS">
-                  <button type="button" class="rail-btn active" data-ch="sms" title="Bulk SMS OTP">SMS</button>
-                  <button type="button" class="rail-btn" data-ch="rcs" title="Google RCS Card">RCS</button>
-                  <button type="button" class="rail-btn" data-ch="wa" title="WhatsApp Cloud API">WA</button>
+              <!-- Quick Authentic Message Route Pills -->
+              <div class="mac-channel-row" role="group" aria-label="Message Route Type">
+                <button type="button" class="mac-ch-pill active" data-ch="otp">OTP SMS</button>
+                <button type="button" class="mac-ch-pill" data-ch="promo">Promo</button>
+                <button type="button" class="mac-ch-pill" data-ch="txn">Txn SMS</button>
+                <button type="button" class="mac-ch-pill" data-ch="rcs">RCS</button>
+                <button type="button" class="mac-ch-pill" data-ch="wa">WhatsApp</button>
+              </div>
+
+              <!-- Interactive Live Message Composer -->
+              <div class="mac-input-card">
+                <div class="mac-input-label">
+                  <span>LIVE MESSAGE PAYLOAD (EDIT &amp; SEND!)</span>
+                  <span id="composerChTag">VK-IMMENS-S</span>
                 </div>
+                <input
+                  type="text"
+                  id="liveCustomMsgInput"
+                  class="mac-msg-input"
+                  maxlength="115"
+                  value="482910 is your One-Time Password (OTP) for Immense Smart login. Valid for 5 mins."
+                  aria-label="Type a live message to send to the smartphone"
+                />
+              </div>
 
-                <!-- Main Live Workspace -->
-                <div class="mac-workspace">
-                  <div class="mac-ws-head">
-                    <div class="mac-ws-title">
-                      <strong id="panelTitleText">Immense Panel</strong>
-                      <span id="panelSubText">DLT Auto-Scrub · 0.4ms</span>
-                    </div>
-                    <div class="panel-mode-tabs" role="group" aria-label="Panel Mode">
-                      <button type="button" class="panel-mode-btn active" data-mode="immense">Immense</button>
-                      <button type="button" class="panel-mode-btn" data-mode="own">Own API</button>
-                    </div>
-                  </div>
-
-                  <!-- Live Telemetry + Real-Time Mini Wave -->
-                  <div class="mac-metrics-strip">
-                    <div class="mac-stat-col">
-                      <div class="mac-stat-item green">
-                        <small>Delivery</small>
-                        <strong>99.98%</strong>
-                      </div>
-                      <div class="mac-stat-item">
-                        <small>Sent Now</small>
-                        <strong id="laptopSentVal">48,912</strong>
-                      </div>
-                    </div>
-                    <div class="mac-wave-box">
-                      <canvas id="laptopMiniWave" aria-hidden="true"></canvas>
-                    </div>
-                  </div>
-
-                  <!-- Interactive Live Message Composer -->
-                  <div class="mac-composer-box">
-                    <div class="mac-composer-top">
-                      <span>LIVE PAYLOAD (TYPE &amp; SEND!)</span>
-                      <span id="composerChTag">SMS OTP</span>
-                    </div>
-                    <input
-                      type="text"
-                      id="liveCustomMsgInput"
-                      class="mac-composer-input"
-                      maxlength="110"
-                      value="482910 is your One-Time Password (OTP) for Immense Smart login. Valid for 5 mins."
-                      aria-label="Type custom live message to send to phone"
-                    />
-                  </div>
-
-                  <!-- Live Dispatch Log Line -->
-                  <div class="mac-console-line">
-                    <span id="streamText1">VK-IMMENS-S → AIRTEL 5G · 1.38s</span>
-                    <span id="streamBadge1" class="stream-ok">200 OK</span>
-                  </div>
-
-                  <!-- Interactive Trigger Buttons -->
-                  <div class="mac-action-grid">
-                    <button type="button" class="mac-btn-send" id="sendLiveMsgBtn">⚡ Send to Phone</button>
-                    <button type="button" class="mac-btn-burst" id="burstAllBtn">🔥 Burst 5x</button>
-                    <button type="button" class="mac-btn-fail" id="failoverSimBtn">↻ Failover</button>
-                  </div>
+              <!-- Crisp Live Dashboard Metrics -->
+              <div class="mac-live-metrics">
+                <div class="mac-kpi-box green">
+                  <small>Delivery</small>
+                  <strong>99.98%</strong>
                 </div>
+                <div class="mac-kpi-box">
+                  <small>DLT Scrub</small>
+                  <strong>0.4ms</strong>
+                </div>
+                <div class="mac-kpi-box">
+                  <small>Sent Now</small>
+                  <strong id="laptopSentVal">48,912</strong>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="mac-cta-row">
+                <button type="button" class="mac-primary-send" id="sendLiveMsgBtn">⚡ Send Live to Phone →</button>
+                <button type="button" class="mac-burst-btn" id="burstAllBtn">🔥 Burst 5x</button>
               </div>
             </div>
           </div>
-          <div class="macbook-base"></div>
         </div>
+        <div class="studio-laptop-base"></div>
         <div class="stage-caption">STEP 01 · IMMENSE / OWN PANEL LAPTOP</div>
       </div>
 
-      <div class="mobile-flow-bridge">↓ DIRECT 1-HOP OPTICAL SMPP ↓</div>
+      <!-- CENTER HERO: FLOATING ROTATING ORBITAL OPERATOR CORE -->
+      <div class="orbital-portal-zone">
+        <div class="portal-speed-pill" id="portalSpeedPill">⚡ 1.38s · 1-HOP DIRECT</div>
 
-      <!-- STAGE 2: FLOATING CURVED OPTICAL CARRIER RELAYS -->
-      <div class="optical-relay-col" id="opticalRelayCol">
-        <div class="relay-header-tag">STEP 02 · CLICK ANY CARRIER</div>
-
-        <div class="op-relay-pill active" data-idx="0">
-          <span class="conn-port left" id="portOpL0"></span>
-          <span class="conn-port right" id="portOpR0"></span>
-          <div class="op-relay-left">
-            <div class="op-orb airtel">Airtel</div>
-            <div class="op-meta">
-              <strong>Airtel SMPP</strong>
-              <span id="opState0">● 1-HOP LIVE</span>
-            </div>
+        <div class="orbital-core-wrap">
+          <div class="orbital-ring" aria-hidden="true"></div>
+          <div class="orbital-ring inner" aria-hidden="true"></div>
+          <div class="orbital-core-hub" id="orbitalCoreHub">
+            <span class="conn-port left" id="portCoreL"></span>
+            <span class="conn-port right" id="portCoreR"></span>
+            <div class="core-op-badge airtel" id="coreOpBadge">Airtel</div>
+            <span class="core-op-sub" id="coreOpSub">SMPP v3.4</span>
           </div>
-          <span class="op-lat-chip">1.38s</span>
         </div>
 
-        <div class="op-relay-pill" data-idx="1">
-          <span class="conn-port left" id="portOpL1"></span>
-          <span class="conn-port right" id="portOpR1"></span>
-          <div class="op-relay-left">
-            <div class="op-orb jio">Jio</div>
-            <div class="op-meta">
-              <strong>Jio 5G Bind</strong>
-              <span id="opState1">● 1-HOP LIVE</span>
-            </div>
-          </div>
-          <span class="op-lat-chip">1.24s</span>
-        </div>
-
-        <div class="op-relay-pill" data-idx="2">
-          <span class="conn-port left" id="portOpL2"></span>
-          <span class="conn-port right" id="portOpR2"></span>
-          <div class="op-relay-left">
-            <div class="op-orb vi">Vi!</div>
-            <div class="op-meta">
-              <strong>Vi! Priority</strong>
-              <span id="opState2">● ACTIVE BIND</span>
-            </div>
-          </div>
-          <span class="op-lat-chip">1.71s</span>
-        </div>
-
-        <div class="op-relay-pill" data-idx="3">
-          <span class="conn-port left" id="portOpL3"></span>
-          <span class="conn-port right" id="portOpR3"></span>
-          <div class="op-relay-left">
-            <div class="op-orb bsnl">BSNL</div>
-            <div class="op-meta">
-              <strong>BSNL India</strong>
-              <span id="opState3">● TIER-3 REACH</span>
-            </div>
-          </div>
-          <span class="op-lat-chip">2.05s</span>
-        </div>
-
-        <div class="op-relay-pill" data-idx="4">
-          <span class="conn-port left" id="portOpL4"></span>
-          <span class="conn-port right" id="portOpR4"></span>
-          <div class="op-relay-left">
-            <div class="op-orb global">GLB</div>
-            <div class="op-meta">
-              <strong>Global 800+</strong>
-              <span id="opState4">● 200+ NATIONS</span>
-            </div>
-          </div>
-          <span class="op-lat-chip">1.92s</span>
+        <div class="portal-hop-caption">
+          <strong id="coreOpTitle">Airtel Direct SMPP</strong>
+          <span id="coreOpMeta">0 Broker Hops · Mumbai/Delhi Bind</span>
         </div>
       </div>
 
-      <div class="mobile-flow-bridge">↓ INSTANT HANDSET DELIVERY + DLR ↓</div>
-
-      <!-- STAGE 3: STANDARD FLAGSHIP SMARTPHONE (IMMENSEAIR LOCKSCREEN STYLE) -->
+      <!-- RIGHT HERO: STANDARD FLAGSHIP IMMENSEAIR SMARTPHONE (312px) -->
       <div class="phone-stage-3d">
         <div class="titanium-phone-frame" id="userPhoneFrame">
           <span class="conn-port left" id="portPhoneIn"></span>
@@ -3422,7 +3254,6 @@
               <span>5G · 100%</span>
             </div>
 
-            <!-- Authentic Lockscreen Clock Header -->
             <div class="sms-lock-header">
               <div class="sms-lock-clock">09:41</div>
               <div class="sms-lock-date">
@@ -3431,7 +3262,6 @@
               </div>
             </div>
 
-            <!-- Authentic Live Lockscreen Notification Stack -->
             <div class="phone-notif-stack">
               <div class="phone-msg-card" id="phoneMsgCard">
                 <div class="phone-msg-head">
@@ -3455,7 +3285,6 @@
                 </div>
               </div>
 
-              <!-- Stacked Previous Notification -->
               <div class="phone-stack-prev">
                 <div class="stack-prev-top">
                   <div class="stack-prev-brand">
@@ -3469,7 +3298,6 @@
                 </div>
               </div>
 
-              <!-- Live DLR Receipt + Home Indicator -->
               <div class="phone-dlr-receipt">
                 <div class="dlr-pill">
                   <strong><span id="dlrTitle">✓ DELIVERED TO HANDSET</span><span class="dlr-code">200 OK</span></strong>
@@ -3484,14 +3312,14 @@
       </div>
     </div>
 
-    <!-- Connected Journey Telemetry Bar -->
-    <div class="route-inspector-bar">
+    <!-- Bottom Clean Journey Telemetry Strip -->
+    <div class="portal-proof-bar">
       <div class="inspector-left">
         <span class="failover-dot"></span>
-        <span id="inspectorText">LIVE LASER PATH: Immense Panel Laptop ──► Airtel SMPP (1-Hop) ──► User Smartphone in 1.38s</span>
+        <span id="inspectorText">CONNECTED PATH: Immense Smart Panel ──► Airtel Direct SMPP (1-Hop) ──► User Smartphone in 1.38s</span>
       </div>
       <div class="inspector-right">
-        <span id="inspectorRight">DELIVERED VIA AIRTEL 5G ✓</span>
+        <span id="inspectorRight">0 BROKER HOPS · DLT VERIFIED ✓</span>
         <span class="live-deliv-count" id="liveDelivCount">TODAY: 1,428,904</span>
       </div>
     </div>
@@ -4427,21 +4255,28 @@
   </script>
 
   <!-- ==========================================
-       3D SPATIAL OPTICAL TELECOM THEATER ENGINE (60 FPS)
+       ICONIC OPTICAL PORTAL THEATER ENGINE (60 FPS)
        ========================================== -->
   <script>
     (function() {
       const section = document.getElementById("routes");
-      const theater = document.getElementById("telcoTheater");
-      const canvas = document.getElementById("telcoBeamCanvas");
-      const miniWaveCanvas = document.getElementById("laptopMiniWave");
-      if (!section || !theater || !canvas) return;
+      const stage = document.getElementById("portalStage");
+      const canvas = document.getElementById("portalBeamCanvas");
+      if (!section || !stage || !canvas) return;
       const ctx = canvas.getContext("2d");
-      const mCtx = miniWaveCanvas ? miniWaveCanvas.getContext("2d") : null;
 
       const panelNode = document.getElementById("panelNode");
       const portPanelOut = document.getElementById("portPanelOut");
+      const portCoreL = document.getElementById("portCoreL");
+      const portCoreR = document.getElementById("portCoreR");
       const portPhoneIn = document.getElementById("portPhoneIn");
+      const orbitalHub = document.getElementById("orbitalCoreHub");
+      const coreOpBadge = document.getElementById("coreOpBadge");
+      const coreOpSub = document.getElementById("coreOpSub");
+      const coreOpTitle = document.getElementById("coreOpTitle");
+      const coreOpMeta = document.getElementById("coreOpMeta");
+      const speedPill = document.getElementById("portalSpeedPill");
+
       const phoneFrame = document.getElementById("userPhoneFrame");
       const phoneIsland = document.getElementById("phoneDynamicIsland");
       const phoneDiText = document.getElementById("phoneDiText");
@@ -4459,9 +4294,6 @@
       const phonePrevBody = document.getElementById("phonePrevBody");
       const dlrTitle = document.getElementById("dlrTitle");
       const dlrDetail = document.getElementById("dlrDetail");
-      const inspectorText = document.getElementById("inspectorText");
-      const inspectorRight = document.getElementById("inspectorRight");
-      const liveDelivCount = document.getElementById("liveDelivCount");
 
       const panelTitleText = document.getElementById("panelTitleText");
       const panelSubText = document.getElementById("panelSubText");
@@ -4470,51 +4302,37 @@
       const laptopSentVal = document.getElementById("laptopSentVal");
       const composerChTag = document.getElementById("composerChTag");
       const customInput = document.getElementById("liveCustomMsgInput");
-      const streamText1 = document.getElementById("streamText1");
-      const streamBadge1 = document.getElementById("streamBadge1");
+      const inspectorText = document.getElementById("inspectorText");
+      const inspectorRight = document.getElementById("inspectorRight");
+      const liveDelivCount = document.getElementById("liveDelivCount");
 
       const sendBtn = document.getElementById("sendLiveMsgBtn");
       const burstBtn = document.getElementById("burstAllBtn");
       const failoverBtn = document.getElementById("failoverSimBtn");
-      const step1 = document.getElementById("stepChip1");
-      const step2 = document.getElementById("stepChip2");
-      const step3 = document.getElementById("stepChip3");
 
+      const carrierTabs = Array.from(document.querySelectorAll(".carrier-tab"));
       const modeBtns = Array.from(document.querySelectorAll(".panel-mode-btn"));
-      const railBtns = Array.from(document.querySelectorAll(".rail-btn"));
-      const opCards = Array.from(document.querySelectorAll(".op-relay-pill"));
+      const chBtns = Array.from(document.querySelectorAll(".mac-ch-pill"));
 
       const operators = [
-        { name: "Airtel SMPP", short: "AIRTEL 5G", lat: "1.38s", color: "#38bdf8" },
-        { name: "Jio 5G Bind", short: "JIO 5G",    lat: "1.24s", color: "#60a5fa" },
-        { name: "Vi! Priority",short: "VI! 4G+",   lat: "1.71s", color: "#fbbf24" },
-        { name: "BSNL India",  short: "BSNL",      lat: "2.05s", color: "#38bdf8" },
-        { name: "Global 800+", short: "GLOBAL",    lat: "1.92s", color: "#2dd4bf" }
+        { cls: "airtel", badge: "Airtel", name: "Airtel Direct SMPP", short: "AIRTEL 5G", sub: "SMPP v3.4", lat: "1.38s", meta: "0 Broker Hops · Mumbai/Delhi Bind", color: "#38bdf8" },
+        { cls: "jio",    badge: "Jio",    name: "Jio 5G / 4G Bind",   short: "JIO 5G",    sub: "5G DIRECT", lat: "1.24s", meta: "Ultra-Low Latency Optical Bind",   color: "#60a5fa" },
+        { cls: "vi",     badge: "Vi!",    name: "Vi! Priority Route", short: "VI! 4G+",   sub: "FAILOVER",  lat: "1.71s", meta: "Active-Active Instant Backup",     color: "#fbbf24" },
+        { cls: "bsnl",   badge: "BSNL",   name: "BSNL Pan-India",     short: "BSNL",      sub: "TIER-3",    lat: "2.05s", meta: "Deep Pan-India Rural & Metro",     color: "#38bdf8" },
+        { cls: "global", badge: "GLB",    name: "Global 800+ Hops",   short: "GLOBAL",    sub: "200+ NAT",  lat: "1.92s", meta: "Direct International Carrier Grid",color: "#2dd4bf" }
       ];
 
       const presets = {
-        sms: [
-          { sender: "VK-IMMENS-S", tag: "OTP · 1.38s",    chip: "Copy 482910", text: "482910 is your One-Time Password (OTP) for Immense Smart login. Valid for 5 mins." },
-          { sender: "AX-IMMENS-P", tag: "Promotional",    chip: "Use FEST25",  text: "Festive Sale! Get flat 25% OFF on your next order. Use code FEST25 👉 immense.in/offers" },
-          { sender: "AD-IMMENS-T", tag: "Transactional",  chip: "Track Order", text: "Order #ISS-84920 (Rs. 2,499) is confirmed & packed for dispatch." },
-          { sender: "AX-IMMENS-S", tag: "Personalized",   chip: "Claim VIP",   text: "Hi Rahul, your VIP voucher RAHUL20 (20% OFF) expires on 18 Nov!" }
-        ],
-        rcs: [
-          { sender: "Immense Smart", tag: "GOOGLE RCS", chip: "Shop Offer ↗",   headline: "Festive VIP Drop · 25% OFF",    text: "Tap below to claim flat 25% OFF with code FEST25 inside verified Google RCS." },
-          { sender: "Immense Fin",   tag: "GOOGLE RCS", chip: "Activate 1-Tap", headline: "Pre-Approved ₹5,00,000 Limit",  text: "Zero paperwork limit upgrade ready on your account. Tap to activate instantly." },
-          { sender: "Immense Air",   tag: "GOOGLE RCS", chip: "View Boarding",  headline: "Flight 6E-204 · Gate 14B",      text: "Check-in confirmed · Seat 12A · Live terminal alerts active via RCS." }
-        ],
-        wa: [
-          { sender: "Immense Official", tag: "WhatsApp API", chip: "Pay via UPI ↗", text: "Hi Rahul! Your order #ISS-84920 is ready — complete checkout with 15% OFF via WhatsApp Pay." },
-          { sender: "Immense Support",  tag: "WhatsApp API", chip: "Track Live ↗",  text: "Shipment #ISS-7894 is out for delivery today! Tap to open live tracking map." },
-          { sender: "Immense Care",     tag: "WhatsApp API", chip: "View Token",    text: "Your appointment is confirmed for today at 4:30 PM · Priority Token #A14." }
-        ]
+        otp:   { ch: "sms", sender: "VK-IMMENS-S", tag: "OTP · 1.38s",    chip: "Copy 482910",   text: "482910 is your One-Time Password (OTP) for Immense Smart login. Valid for 5 mins." },
+        promo: { ch: "sms", sender: "AX-IMMENS-P", tag: "Promotional",    chip: "Use FEST25",    text: "Festive Sale! Get flat 25% OFF on your next order. Use code FEST25 👉 immense.in/offers" },
+        txn:   { ch: "sms", sender: "AD-IMMENS-T", tag: "Transactional",  chip: "Track Order",   text: "Order #ISS-84920 (Rs. 2,499) is confirmed & packed for dispatch." },
+        rcs:   { ch: "rcs", sender: "Immense Smart", tag: "GOOGLE RCS",   chip: "Shop Offer ↗",  headline: "Festive VIP Drop · 25% OFF", text: "Tap below to claim flat 25% OFF with code FEST25 inside verified Google RCS." },
+        wa:    { ch: "wa",  sender: "Immense Official", tag: "WhatsApp",  chip: "Pay via UPI ↗", text: "Hi Rahul! Your order #ISS-84920 is ready — checkout with 15% OFF via WhatsApp Pay." }
       };
 
       let activeOp = 0;
-      let activeCh = "sms";
+      let activePresetKey = "otp";
       let panelMode = "immense";
-      let seqIdx = 0;
       let userTypedCustom = false;
       let simFailover = false;
       let inView = false;
@@ -4525,26 +4343,15 @@
       let delivTotal = 1428904;
 
       let prevSender = "AD-IMMENS-T";
-      let prevLat = "1m ago";
       let prevBody = "Order #ISS-84920 (Rs. 2,499) is confirmed & packed for dispatch.";
 
-      // Cached Port Coordinates (ZERO layout reads inside rAF!)
       let cw = 0, ch = 0, dpr = 1;
-      let ports = null;
-      let wavePhase = 0;
-      let waveBoost = 0;
-
-      // Active Luminous Comets & Sonar Ripples
+      let pts = null;
       const comets = [];
       const ripples = [];
-      const ambientDots = [0, 1, 2, 3, 4].map((i) => ({ op: i, t: i * 0.21, leg: i % 2 }));
-
-      function setStepper(stage) {
-        [step1, step2, step3].forEach((el) => el.classList.remove("active", "done"));
-        if (stage === 1) step1.classList.add("active");
-        else if (stage === 2) { step1.classList.add("done"); step2.classList.add("active"); }
-        else if (stage === 3) { step1.classList.add("done"); step2.classList.add("done"); step3.classList.add("done"); }
-      }
+      // 3 silky optical fiber strands (top curve, center straight-slight, bottom curve)
+      const strandOffsets = [-34, 0, 34];
+      const ambientDots = [0, 1, 2, 3, 4, 5].map((i) => ({ strand: i % 3, leg: i < 3 ? 0 : 1, t: (i * 0.31) % 1 }));
 
       function escapeHtml(str) {
         return str.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -4555,9 +4362,32 @@
         return safe.replace(/(\b\d{4,6}\b|#[A-Z0-9-]+|Rs\.\s?[\d,]+|₹[\d,]+|25%\s?OFF|20%\s?OFF|15%\s?OFF|FEST25|RAHUL20|Rahul)/gi, "<strong>$1</strong>");
       }
 
+      function syncCoreUI(idx, mode) {
+        const op = operators[idx];
+        coreOpBadge.className = "core-op-badge " + op.cls;
+        coreOpBadge.textContent = op.badge;
+        coreOpSub.textContent = mode === "warn" ? "CONGESTED" : (mode === "boost" ? "3.8ms SWITCH" : op.sub);
+        coreOpTitle.textContent = op.name;
+        coreOpMeta.textContent = mode === "boost" ? "Instant Failover Active · 0 Dropped" : op.meta;
+
+        orbitalHub.classList.remove("warn", "boost");
+        speedPill.classList.remove("warn", "boost");
+        if (mode === "warn") {
+          orbitalHub.classList.add("warn");
+          speedPill.classList.add("warn");
+          speedPill.textContent = "⚠ AIRTEL CONGESTED · SWITCHING...";
+        } else if (mode === "boost") {
+          orbitalHub.classList.add("boost");
+          speedPill.classList.add("boost");
+          speedPill.textContent = "⚡ 3.8ms REROUTED TO JIO 5G";
+        } else {
+          speedPill.textContent = "⚡ " + op.lat + " · 1-HOP DIRECT";
+        }
+      }
+
       function measurePorts() {
-        if (window.innerWidth <= 1120) { ports = null; return; }
-        const rect = theater.getBoundingClientRect();
+        if (window.innerWidth <= 1080) { pts = null; return; }
+        const rect = stage.getBoundingClientRect();
         if (rect.width < 200) return;
 
         dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -4566,58 +4396,45 @@
         canvas.width = Math.round(cw * dpr);
         canvas.height = Math.round(ch * dpr);
 
-        if (miniWaveCanvas) {
-          const mr = miniWaveCanvas.getBoundingClientRect();
-          if (mr.width > 10) {
-            miniWaveCanvas.width = Math.round(mr.width * dpr);
-            miniWaveCanvas.height = Math.round(mr.height * dpr);
-          }
-        }
-
         function pt(el) {
           const r = el.getBoundingClientRect();
           return { x: r.left - rect.left + r.width * 0.5, y: r.top - rect.top + r.height * 0.5 };
         }
-
-        const pOut = pt(portPanelOut);
-        const pIn = pt(portPhoneIn);
-        const ops = [];
-        for (let i = 0; i < 5; i++) {
-          ops.push({
-            L: pt(document.getElementById("portOpL" + i)),
-            R: pt(document.getElementById("portOpR" + i))
-          });
-        }
-        ports = { pOut, pIn, ops };
-      }
-
-      function cubicPt(a, b, t) {
-        const dx = Math.abs(b.x - a.x) * 0.54;
-        const c1x = a.x + dx, c1y = a.y;
-        const c2x = b.x - dx, c2y = b.y;
-        const mt = 1 - t;
-        return {
-          x: mt*mt*mt*a.x + 3*mt*mt*t*c1x + 3*mt*t*t*c2x + t*t*t*b.x,
-          y: mt*mt*mt*a.y + 3*mt*mt*t*c1y + 3*mt*t*t*c2y + t*t*t*b.y
+        pts = {
+          pOut: pt(portPanelOut),
+          cL: pt(portCoreL),
+          cR: pt(portCoreR),
+          pIn: pt(portPhoneIn)
         };
       }
 
-      function drawBezier(a, b) {
-        const dx = Math.abs(b.x - a.x) * 0.54;
+      function strandPt(a, b, offsetY, t) {
+        const mx = (a.x + b.x) * 0.5;
+        const my = (a.y + b.y) * 0.5 + offsetY;
+        const mt = 1 - t;
+        return {
+          x: mt * mt * a.x + 2 * mt * t * mx + t * t * b.x,
+          y: mt * mt * a.y + 2 * mt * t * my + t * t * b.y
+        };
+      }
+
+      function drawStrand(a, b, offsetY) {
+        const mx = (a.x + b.x) * 0.5;
+        const my = (a.y + b.y) * 0.5 + offsetY;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
-        ctx.bezierCurveTo(a.x + dx, a.y, b.x - dx, b.y, b.x, b.y);
+        ctx.quadraticCurveTo(mx, my, b.x, b.y);
         ctx.stroke();
       }
 
       function spawnRipple(x, y, color) {
-        ripples.push({ x, y, r: 5, maxR: 34, alpha: 0.95, color });
+        ripples.push({ x, y, r: 6, maxR: 42, alpha: 0.95, color });
       }
 
       function deliverToSmartphone(opIdx, msgObj, isFailover) {
         const op = operators[opIdx];
         phonePrevSender.textContent = prevSender;
-        phonePrevMeta.textContent = prevLat;
+        phonePrevMeta.textContent = "1m ago";
         phonePrevBody.textContent = prevBody;
 
         phoneMsgCard.classList.add("entering");
@@ -4630,7 +4447,7 @@
           phoneChannelTag.textContent = msgObj.tag;
           phoneMsgBody.innerHTML = formatMessageHtml(msgObj.text);
           phoneActionChip.textContent = msgObj.chip;
-          phoneActionMeta.textContent = op.lat + " · ✓✓";
+          phoneActionMeta.textContent = op.lat + " · DLT ✓✓";
 
           if (msgObj.ch === "rcs" && msgObj.headline) {
             phoneRcsHeadline.textContent = msgObj.headline;
@@ -4640,16 +4457,14 @@
           }
 
           dlrTitle.textContent = isFailover ? "⚡ FAILOVER DELIVERED (3.8ms)" : "✓ DELIVERED TO HANDSET";
-          dlrDetail.textContent = "Route: " + op.name + " · " + op.lat + " · 0 Hops";
+          dlrDetail.textContent = "Route: " + op.name + " · " + op.lat + " · DLT OK";
 
           prevSender = msgObj.sender;
-          prevLat = "1m ago";
           prevBody = msgObj.text;
 
           delivTotal += 1;
           liveDelivCount.textContent = "TODAY: " + delivTotal.toLocaleString("en-IN");
 
-          // Expand Dynamic Island + Haptic Shake!
           phoneDiText.textContent = (isFailover ? "⚡ REROUTED · " : "✓ ") + op.short + " · " + op.lat;
           phoneIsland.classList.add("expanded");
           phoneMsgCard.classList.remove("entering");
@@ -4658,82 +4473,69 @@
           phoneFrame.classList.add("pulse-hit");
           portPhoneIn.classList.add("port-hit");
 
-          streamText1.textContent = msgObj.sender + " → " + op.short + " · " + op.lat;
-          streamBadge1.textContent = isFailover ? "3.8ms ⚡" : "200 OK";
-          streamBadge1.className = "stream-ok";
-
-          const srcLabel = panelMode === "immense" ? "Immense Panel Laptop" : "Own SMPP / API Laptop";
+          const srcLabel = panelMode === "immense" ? "Immense Smart Panel" : "Own SMPP / API Panel";
           inspectorText.textContent = isFailover
             ? "AUTO-FAILOVER (3.8ms): Airtel Congested ──► Instant Switch to Jio 5G ──► Delivered to Smartphone!"
-            : "LIVE LASER PATH: " + srcLabel + " ──► " + op.name + " (1-Hop) ──► User Smartphone in " + op.lat;
-          inspectorRight.textContent = isFailover ? "0 DROPPED ✓" : "DELIVERED VIA " + op.short + " ✓";
+            : "CONNECTED PATH: " + srcLabel + " ──► " + op.name + " (1-Hop) ──► User Smartphone in " + op.lat;
+          inspectorRight.textContent = isFailover ? "0 DROPPED · FAILOVER OK ✓" : "DELIVERED VIA " + op.short + " ✓";
 
           setTimeout(() => {
             phoneFrame.classList.remove("pulse-hit");
             portPhoneIn.classList.remove("port-hit");
           }, 520);
-          setTimeout(() => {
-            phoneIsland.classList.remove("expanded");
-          }, 1700);
+          setTimeout(() => phoneIsland.classList.remove("expanded"), 1700);
         }, 110);
       }
 
       function buildPayload(useCustomText) {
-        const list = presets[activeCh];
-        const preset = list[seqIdx % list.length];
-        seqIdx++;
+        const base = presets[activePresetKey];
         const typed = customInput ? customInput.value.trim() : "";
-        const text = (useCustomText && typed.length > 0) ? typed : preset.text;
+        const text = (useCustomText && typed.length > 0) ? typed : base.text;
         return {
-          ch: activeCh,
-          sender: (useCustomText && userTypedCustom) ? (panelMode === "immense" ? "VK-IMMENS-S" : "AX-YOURAPP") : preset.sender,
-          tag: preset.tag,
-          chip: preset.chip,
-          headline: preset.headline || null,
+          ch: base.ch,
+          sender: (useCustomText && userTypedCustom) ? (panelMode === "immense" ? "VK-IMMENS-S" : "AX-YOURAPP") : base.sender,
+          tag: base.tag,
+          chip: base.chip,
+          headline: base.headline || null,
           text
         };
       }
 
-      function fireComet(opIdx, opts) {
+      function launchOpticalComet(opIdx, opts) {
         const options = opts || {};
         const payload = options.payload || buildPayload(!!options.useCustom);
+        const strand = options.strand !== undefined ? options.strand : 1;
         const color = options.isFailover ? "#4ade80" : "#38bdf8";
 
-        if (!options.silentSelect) {
+        if (!options.keepTab) {
           activeOp = opIdx;
-          opCards.forEach((c, i) => {
-            c.classList.remove("active", "warn", "boost");
-            if (i === opIdx) c.classList.add(options.isFailover ? "boost" : "active");
+          carrierTabs.forEach((t, i) => {
+            t.classList.remove("active", "warn", "boost");
+            if (i === opIdx) t.classList.add(options.isFailover ? "boost" : "active");
           });
+          syncCoreUI(opIdx, options.isFailover ? "boost" : "normal");
         }
 
         laptopSent += 1;
         laptopSentVal.textContent = laptopSent.toLocaleString("en-IN");
-        waveBoost = 1;
-        setStepper(1);
-
         panelNode.classList.add("dispatch-glow");
         portPanelOut.classList.add("port-flash");
-        streamText1.textContent = activeCh.toUpperCase() + " → " + operators[opIdx].short + " · DLT 0.4ms";
-        streamBadge1.textContent = options.isFailover ? "REROUTE" : "FLYING ⚡";
-        streamBadge1.className = "stream-ok";
-
         setTimeout(() => {
           panelNode.classList.remove("dispatch-glow");
           portPanelOut.classList.remove("port-flash");
         }, 280);
 
-        if (!ports) {
-          setStepper(3);
+        if (!pts) {
           deliverToSmartphone(opIdx, payload, !!options.isFailover);
           return;
         }
 
         comets.push({
           opIdx,
+          strand,
           leg: 0,
           t: 0,
-          speed: options.speed || 0.032,
+          speed: options.speed || 0.036,
           color,
           isFailover: !!options.isFailover,
           payload,
@@ -4741,181 +4543,126 @@
         });
       }
 
-      // Main 60 FPS Optical Laser Canvas Loop
       function renderFrame() {
         if (!inView) { animId = null; return; }
 
-        // 1. Draw Laptop Live Mini Waveform
-        if (mCtx && miniWaveCanvas.width > 10) {
-          const mw = miniWaveCanvas.width / dpr;
-          const mh = miniWaveCanvas.height / dpr;
-          mCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-          mCtx.clearRect(0, 0, mw, mh);
-
-          wavePhase += 0.075 + waveBoost * 0.08;
-          waveBoost *= 0.94;
-
-          mCtx.beginPath();
-          for (let x = 0; x <= mw; x += 3) {
-            const amp = 5 + waveBoost * 5.5;
-            const y = mh * 0.54 + Math.sin(x * 0.14 + wavePhase) * amp + Math.cos(x * 0.29 - wavePhase * 0.7) * 2.5;
-            if (x === 0) mCtx.moveTo(x, y);
-            else mCtx.lineTo(x, y);
-          }
-          mCtx.strokeStyle = "#38bdf8";
-          mCtx.lineWidth = 1.8;
-          mCtx.stroke();
-
-          mCtx.lineTo(mw, mh);
-          mCtx.lineTo(0, mh);
-          mCtx.closePath();
-          const mg = mCtx.createLinearGradient(0, 0, 0, mh);
-          mg.addColorStop(0, "rgba(56, 189, 248, 0.34)");
-          mg.addColorStop(1, "rgba(56, 189, 248, 0)");
-          mCtx.fillStyle = mg;
-          mCtx.fill();
-        }
-
-        // 2. Draw Optical Fiber Conduits + Comets + Sonar Rings
-        if (ports && cw > 0) {
+        if (pts && cw > 0) {
           ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
           ctx.clearRect(0, 0, cw, ch);
 
-          // Draw Base & Active Fiber Tubes
-          for (let i = 0; i < 5; i++) {
-            const opL = ports.ops[i].L;
-            const opR = ports.ops[i].R;
-            const isWarn = simFailover && i === 0;
-            const isBoost = simFailover && i === 1;
-            const isActive = (!simFailover && i === activeOp);
+          const beamColor = simFailover ? "rgba(74, 222, 128, 0.85)" : "rgba(56, 189, 248, 0.85)";
+          const haloColor = simFailover ? "rgba(74, 222, 128, 0.22)" : "rgba(56, 189, 248, 0.22)";
 
-            // Soft Halo on Active/Boost route
-            if (isActive || isBoost) {
+          // Draw 3 Silky Optical Fiber Strands (Laptop -> Orbital Core -> Smartphone)
+          strandOffsets.forEach((off, idx) => {
+            const isCenter = idx === 1;
+
+            if (isCenter) {
               ctx.save();
-              ctx.strokeStyle = isBoost ? "rgba(74, 222, 128, 0.24)" : "rgba(56, 189, 248, 0.22)";
-              ctx.lineWidth = 9;
+              ctx.strokeStyle = haloColor;
+              ctx.lineWidth = 11;
               ctx.lineCap = "round";
-              drawBezier(ports.pOut, opL);
-              drawBezier(opR, ports.pIn);
+              drawStrand(pts.pOut, pts.cL, off);
+              drawStrand(pts.cR, pts.pIn, off);
               ctx.restore();
             }
 
-            // Core Fiber Tube
             ctx.save();
-            if (isWarn) {
-              ctx.strokeStyle = "rgba(245, 158, 11, 0.65)";
-              ctx.setLineDash([6, 6]);
-              ctx.lineWidth = 2.2;
-            } else if (isBoost) {
-              ctx.strokeStyle = "rgba(74, 222, 128, 0.92)";
-              ctx.lineWidth = 2.8;
-            } else if (isActive) {
-              ctx.strokeStyle = "rgba(56, 189, 248, 0.88)";
-              ctx.lineWidth = 2.6;
-            } else {
-              ctx.strokeStyle = "rgba(56, 189, 248, 0.22)";
-              ctx.lineWidth = 1.8;
-            }
-            drawBezier(ports.pOut, opL);
-            drawBezier(opR, ports.pIn);
+            ctx.strokeStyle = isCenter ? beamColor : "rgba(56, 189, 248, 0.28)";
+            ctx.lineWidth = isCenter ? 2.8 : 1.6;
+            drawStrand(pts.pOut, pts.cL, off);
+            drawStrand(pts.cR, pts.pIn, off);
             ctx.restore();
-          }
+          });
 
-          // Subtle Ambient Traffic Droplets along all 5 cables
+          // Continuous Ambient Plasma Droplets
           ambientDots.forEach((d) => {
-            if (simFailover && d.op === 0) return;
-            d.t += 0.009;
+            d.t += 0.011;
             if (d.t >= 1) { d.t = 0; d.leg = d.leg === 0 ? 1 : 0; }
-            const a = d.leg === 0 ? ports.pOut : ports.ops[d.op].R;
-            const b = d.leg === 0 ? ports.ops[d.op].L : ports.pIn;
-            const pt = cubicPt(a, b, d.t);
+            const a = d.leg === 0 ? pts.pOut : pts.cR;
+            const b = d.leg === 0 ? pts.cL : pts.pIn;
+            const pt = strandPt(a, b, strandOffsets[d.strand], d.t);
             ctx.beginPath();
-            ctx.arc(pt.x, pt.y, 2.3, 0, Math.PI * 2);
-            ctx.fillStyle = d.op === activeOp ? "rgba(255,255,255,0.85)" : "rgba(125,211,252,0.45)";
+            ctx.arc(pt.x, pt.y, d.strand === 1 ? 3 : 2.1, 0, Math.PI * 2);
+            ctx.fillStyle = d.strand === 1 ? "rgba(255, 255, 255, 0.9)" : "rgba(125, 211, 252, 0.55)";
             ctx.fill();
           });
 
-          // Active High-Speed Luminous Comets with Trailing Tails
-          for (let idx = comets.length - 1; idx >= 0; idx--) {
-            const c = comets[idx];
+          // High-Speed Luminous Comets
+          for (let i = comets.length - 1; i >= 0; i--) {
+            const c = comets[i];
             c.t += c.speed;
 
-            const a = c.leg === 0 ? ports.pOut : ports.ops[c.opIdx].R;
-            const b = c.leg === 0 ? ports.ops[c.opIdx].L : ports.pIn;
-
-            // Failover Bounce Logic on Airtel Congestion
-            if (c.isCongestedTest && c.leg === 0 && c.t >= 0.82) {
-              const hitPt = cubicPt(a, b, 0.82);
-              spawnRipple(hitPt.x, hitPt.y, "#f59e0b");
-              comets.splice(idx, 1);
-              // Launch instant emerald failover comet on Jio (1)
-              fireComet(1, { isFailover: true, speed: 0.036, useCustom: true });
-              continue;
-            }
+            const a = c.leg === 0 ? pts.pOut : pts.cR;
+            const b = c.leg === 0 ? pts.cL : pts.pIn;
+            const off = strandOffsets[c.strand];
 
             if (c.t >= 1) {
               if (c.leg === 0) {
-                // Operator Relay Hit!
+                if (c.isFailoverProbe) {
+                  spawnRipple(pts.cL.x, pts.cL.y, "#f59e0b");
+                  comets.splice(i, 1);
+                  // Instant 3.8ms Switch to Jio 5G Emerald Beam!
+                  carrierTabs[0].classList.add("warn");
+                  carrierTabs[1].classList.add("boost");
+                  syncCoreUI(1, "boost");
+                  launchOpticalComet(1, { isFailover: true, strand: 1, speed: 0.04, useCustom: true, keepTab: true });
+                  continue;
+                }
                 c.leg = 1;
                 c.t = 0;
-                const hit = ports.ops[c.opIdx].L;
-                spawnRipple(hit.x, hit.y, c.color);
-                setStepper(2);
-                const card = opCards[c.opIdx];
-                card.classList.add("transit-hit");
-                setTimeout(() => card.classList.remove("transit-hit"), 260);
+                spawnRipple(pts.cL.x, pts.cL.y, c.color);
+                orbitalHub.classList.add("transit-hit");
+                setTimeout(() => orbitalHub.classList.remove("transit-hit"), 260);
               } else {
-                // Smartphone Impact!
-                spawnRipple(ports.pIn.x, ports.pIn.y, "#4ade80");
-                setStepper(3);
+                spawnRipple(pts.pIn.x, pts.pIn.y, "#4ade80");
                 if (c.deliverOnEnd) {
                   deliverToSmartphone(c.opIdx, c.payload, c.isFailover);
                 }
-                comets.splice(idx, 1);
+                comets.splice(i, 1);
                 continue;
               }
             }
 
-            // Draw Multi-Segment Glowing Tail
-            const steps = 11;
-            for (let s = steps; s >= 0; s--) {
+            // Glowing Tail
+            const tailSteps = 12;
+            for (let s = tailSteps; s >= 0; s--) {
               const tt = Math.max(0, c.t - s * 0.024);
-              const pt = cubicPt(a, b, tt);
-              const ratio = 1 - s / steps;
+              const pt = strandPt(a, b, off, tt);
+              const ratio = 1 - s / tailSteps;
               ctx.beginPath();
-              ctx.arc(pt.x, pt.y, 2 + ratio * 4.5, 0, Math.PI * 2);
+              ctx.arc(pt.x, pt.y, 2 + ratio * 5, 0, Math.PI * 2);
               ctx.fillStyle = s === 0 ? "#ffffff" : c.color;
-              ctx.globalAlpha = s === 0 ? 1 : ratio * 0.55;
+              ctx.globalAlpha = s === 0 ? 1 : ratio * 0.58;
               ctx.fill();
             }
             ctx.globalAlpha = 1;
 
-            // Outer Luminous Head Halo
-            const head = cubicPt(a, b, Math.min(1, c.t));
-            const hg = ctx.createRadialGradient(head.x, head.y, 1, head.x, head.y, 16);
-            hg.addColorStop(0, "rgba(255, 255, 255, 0.98)");
-            hg.addColorStop(0.4, c.color);
+            const head = strandPt(a, b, off, Math.min(1, c.t));
+            const hg = ctx.createRadialGradient(head.x, head.y, 1, head.x, head.y, 18);
+            hg.addColorStop(0, "rgba(255, 255, 255, 1)");
+            hg.addColorStop(0.42, c.color);
             hg.addColorStop(1, "rgba(56, 189, 248, 0)");
             ctx.beginPath();
-            ctx.arc(head.x, head.y, 16, 0, Math.PI * 2);
+            ctx.arc(head.x, head.y, 18, 0, Math.PI * 2);
             ctx.fillStyle = hg;
             ctx.fill();
           }
 
           // Expanding Sonar Ripples
-          for (let rIdx = ripples.length - 1; rIdx >= 0; rIdx--) {
-            const rp = ripples[rIdx];
-            rp.r += 1.65;
-            rp.alpha *= 0.91;
+          for (let r = ripples.length - 1; r >= 0; r--) {
+            const rp = ripples[r];
+            rp.r += 1.85;
+            rp.alpha *= 0.9;
             if (rp.alpha < 0.04 || rp.r >= rp.maxR) {
-              ripples.splice(rIdx, 1);
+              ripples.splice(r, 1);
               continue;
             }
             ctx.beginPath();
             ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
             ctx.strokeStyle = rp.color;
             ctx.globalAlpha = rp.alpha;
-            ctx.lineWidth = 2.2;
+            ctx.lineWidth = 2.4;
             ctx.stroke();
             ctx.globalAlpha = 1;
           }
@@ -4924,142 +4671,147 @@
         animId = requestAnimationFrame(renderFrame);
       }
 
-      // Track Custom Typing inside Laptop
-      if (customInput) {
-        customInput.addEventListener("input", () => { userTypedCustom = true; });
-        customInput.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            if (!simFailover) fireComet(activeOp, { useCustom: true });
-          }
-        });
-      }
-
-      // Sidebar Channel Buttons (SMS / RCS / WhatsApp)
-      railBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          railBtns.forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          activeCh = btn.getAttribute("data-ch");
-          userTypedCustom = false;
-          const first = presets[activeCh][0];
-          if (composerChTag) composerChTag.textContent = first.tag;
-          if (customInput) customInput.value = first.text;
-          if (!simFailover) fireComet(activeOp, { useCustom: true });
+      // Top Carrier Dock Click
+      carrierTabs.forEach((tab, idx) => {
+        tab.addEventListener("click", () => {
+          if (simFailover) return;
+          launchOpticalComet(idx, { useCustom: true, strand: 1 });
         });
       });
 
-      // Panel Mode Switcher (Immense vs Own API)
+      // Route Type Pills Inside MacBook (OTP / Promo / Txn / RCS / WhatsApp)
+      chBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          chBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activePresetKey = btn.getAttribute("data-ch");
+          userTypedCustom = false;
+          const p = presets[activePresetKey];
+          composerChTag.textContent = p.sender;
+          customInput.value = p.text;
+          if (!simFailover) launchOpticalComet(activeOp, { useCustom: true, strand: 1 });
+        });
+      });
+
+      // Panel Mode Toggle (Immense vs Own API)
       modeBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
           modeBtns.forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           panelMode = btn.getAttribute("data-mode");
           if (panelMode === "immense") {
-            panelTitleText.textContent = "Immense Panel";
-            panelSubText.textContent = "DLT Auto-Scrub · 0.4ms";
+            panelTitleText.textContent = "Immense Smart Panel";
+            panelSubText.textContent = "TRAI DLT Auto-Scrub · 0.4ms";
             panelEndpointCode.textContent = "🔒 panel.immensesmart.io/live";
           } else {
-            panelTitleText.textContent = "Own SMPP / API";
-            panelSubText.textContent = "SMPP v3.4 · Direct Webhook";
+            panelTitleText.textContent = "Your Own SMPP / API";
+            panelSubText.textContent = "SMPP v3.4 Bind · Direct Webhook";
             panelEndpointCode.textContent = "⚡ smpp://yourcrm.io:2775";
           }
-          if (!simFailover) fireComet(activeOp, { useCustom: true });
+          if (!simFailover) launchOpticalComet(activeOp, { useCustom: true, strand: 1 });
         });
       });
 
-      // Click Any Carrier Relay -> Fire Live Comet Through It
-      opCards.forEach((card, i) => {
-        card.addEventListener("click", () => {
-          if (simFailover) return;
-          fireComet(i, { useCustom: true });
-        });
+      // Custom Input Typing & Enter key
+      customInput.addEventListener("input", () => { userTypedCustom = true; });
+      customInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (!simFailover) launchOpticalComet(activeOp, { useCustom: true, strand: 1 });
+        }
       });
 
-      // Click "⚡ Send to Phone"
+      // Send Live Message
       sendBtn.addEventListener("click", () => {
         if (simFailover) return;
-        fireComet(activeOp, { useCustom: true });
+        launchOpticalComet(activeOp, { useCustom: true, strand: 1 });
       });
 
-      // Click "🔥 Burst 5x" -> Launch 5 Simultaneous Comets Across ALL Operators!
+      // Burst 5x Across All 3 Optical Strands!
       burstBtn.addEventListener("click", () => {
         if (simFailover) return;
+        const strands = [0, 2, 1, 0, 2];
         for (let i = 0; i < 5; i++) {
           setTimeout(() => {
-            fireComet(i, {
+            launchOpticalComet(i, {
               useCustom: i === 4,
-              speed: 0.036 + i * 0.002,
-              silentSelect: i !== 4,
+              strand: strands[i],
+              speed: 0.04 + i * 0.002,
+              keepTab: i !== 4,
               deliverOnEnd: i === 4
             });
           }, i * 85);
         }
       });
 
-      // Click "↻ Failover" -> Amber Congestion Bounce Airtel -> Instant Emerald Reroute Jio 5G!
+      // Failover <5ms Simulator
       failoverBtn.addEventListener("click", () => {
         if (simFailover) return;
         simFailover = true;
         failoverBtn.classList.add("running");
-        failoverBtn.textContent = "⚡ 3.8ms...";
+        failoverBtn.textContent = "⚡ Switching Airtel → Jio (3.8ms)...";
 
-        opCards.forEach((c) => c.classList.remove("active", "warn", "boost"));
-        opCards[0].classList.add("warn");
-        document.getElementById("opState0").textContent = "⚠ CONGESTED";
-        opCards[1].classList.add("boost");
-        document.getElementById("opState1").textContent = "⚡ REROUTED";
+        carrierTabs.forEach((t) => t.classList.remove("active", "warn", "boost"));
+        carrierTabs[0].classList.add("warn");
+        syncCoreUI(0, "warn");
 
-        streamText1.textContent = "AIRTEL CONGESTED → JIO 5G";
-        streamBadge1.textContent = "3.8ms ⚡";
-        streamBadge1.className = "stream-warn";
-
-        if (ports) {
+        if (pts) {
           comets.push({
             opIdx: 0,
+            strand: 1,
             leg: 0,
             t: 0,
-            speed: 0.036,
+            speed: 0.038,
             color: "#f59e0b",
-            isCongestedTest: true,
+            isFailoverProbe: true,
             deliverOnEnd: false
           });
         } else {
+          syncCoreUI(1, "boost");
           deliverToSmartphone(1, buildPayload(true), true);
         }
 
         setTimeout(() => {
           simFailover = false;
           failoverBtn.classList.remove("running");
-          failoverBtn.textContent = "↻ Failover";
-          document.getElementById("opState0").textContent = "● 1-HOP LIVE";
-          document.getElementById("opState1").textContent = "● 1-HOP LIVE";
-          opCards.forEach((c, i) => {
-            c.classList.remove("warn", "boost", "active");
-            if (i === 0) c.classList.add("active");
+          failoverBtn.textContent = "⚡ Test <5ms Failover";
+          carrierTabs.forEach((t, i) => {
+            t.classList.remove("warn", "boost", "active");
+            if (i === 0) t.classList.add("active");
           });
+          syncCoreUI(0, "normal");
         }, 4200);
       });
 
-      // Live Ticking TPS & Auto-Demo When Visible (Pauses Off-Screen!)
+      // Live Ticking TPS & Gentle Auto-Demo (Pauses Off-Screen!)
       setInterval(() => {
         if (!inView) return;
         laptopTps = Math.max(14200, Math.min(16900, laptopTps + Math.round((Math.random() - 0.46) * 240)));
-        laptopTpsVal.textContent = laptopTps.toLocaleString("en-IN") + " TPS";
+        laptopTpsVal.textContent = "● " + laptopTps.toLocaleString("en-IN") + " TPS";
         laptopSent += Math.floor(6 + Math.random() * 14);
         laptopSentVal.textContent = laptopSent.toLocaleString("en-IN");
       }, 1500);
 
+      const cycleKeys = ["otp", "promo", "txn", "rcs", "wa"];
+      let cycleIdx = 0;
       setInterval(() => {
         if (!inView || simFailover || document.activeElement === customInput) return;
-        const nextOp = (activeOp + 1) % 3;
-        fireComet(nextOp, { useCustom: userTypedCustom });
-      }, 4600);
+        cycleIdx = (cycleIdx + 1) % cycleKeys.length;
+        const nextOp = cycleIdx % 3;
+        if (!userTypedCustom) {
+          activePresetKey = cycleKeys[cycleIdx];
+          chBtns.forEach((b) => b.classList.toggle("active", b.getAttribute("data-ch") === activePresetKey));
+          const p = presets[activePresetKey];
+          composerChTag.textContent = p.sender;
+          customInput.value = p.text;
+        }
+        launchOpticalComet(nextOp, { useCustom: true, strand: 1 });
+      }, 4800);
 
-      // Pause Everything Off-Screen via IntersectionObserver
       if ("IntersectionObserver" in window) {
         const obs = new IntersectionObserver((entries) => {
           inView = entries[0].isIntersecting;
+          section.classList.toggle("in-view", inView);
           if (inView) {
             measurePorts();
             if (!animId) animId = requestAnimationFrame(renderFrame);
@@ -5068,6 +4820,7 @@
         obs.observe(section);
       } else {
         inView = true;
+        section.classList.add("in-view");
         measurePorts();
         animId = requestAnimationFrame(renderFrame);
       }
